@@ -1,0 +1,782 @@
+{
+  "app_meta": {
+    "title": "SIPANDU PLTD",
+    "subtitle": "SISTEM PANDUAN CERDAS",
+    "company": "PT Sumberdaya Sewatama",
+    "site": "PLTD Tarakan",
+    "credit": "by Rayhan Hidayat",
+    "version": "2.0.0"
+  },
+  "credentials": {
+    "operator": {
+      "user": "PLTD",
+      "pass": "Operator",
+      "role": "Operator",
+      "access": "Read & AI Q&A"
+    },
+    "trainer": {
+      "user": "PLTD",
+      "pass": "Trainer",
+      "role": "Trainer",
+      "access": "Read & Training Mode"
+    },
+    "developer": {
+      "user": "Rayhan",
+      "pass": "4000555",
+      "role": "Developer",
+      "access": "All Access (CRUD Database & Format)"
+    }
+  },
+  "documents": [
+    {
+      "id": "BO-01",
+      "category": "Basic Operator",
+      "icon": "book",
+      "file_name": "1. Pengoperasian Genset.pdf",
+      "doc_code": "BO-OPR-001",
+      "title": "Pengoperasian Genset PLTD",
+      "summary": "Prosedur persiapan pre-start, pengecekan level oli, air radiator, bahan bakar, baterai, start manual/auto, sinkronisasi paralel, pembebanan bertahap, serta normal & emergency shutdown.",
+      "sections": [
+        {
+          "heading": "1. Pemeriksaan Awal (Pre-Start Check)",
+          "content": "Periksa level pelumas (dipstick), level coolant radiator, ketersediaan bahan bakar di daily tank, posisi valve bahan bakar terbuka, kondisi baterai & tegangan charger, serta pastikan area engine bebas dari benda asing dan LOTO sudah dilepas."
+        },
+        {
+          "heading": "2. Start & Pemanasan (Warming Up)",
+          "content": "Posisikan ECS ke Manual Start atau Auto sesuai kebutuhan operasi. Pantau tekanan oli pelumas segera setelah engine running, periksa kebocoran fluida/gas buang, dan biarkan idle/warming up sebelum pembebanan."
+        },
+        {
+          "heading": "3. Pembebanan & Operasi Paralel",
+          "content": "Pastikan tegangan dan frekuensi nominal tercapai (400V / 50Hz), masukkan breaker beban secara bertahap, catat parameter operasi di logsheet tiap jam, dan pantau suhu water jacket serta exhaust."
+        },
+        {
+          "heading": "4. Prosedur Stop (Normal & Emergency)",
+          "content": "Turunkan beban secara bertahap, lepas breaker beban, lakukan cooling down selama 3–5 menit tanpa beban sebelum memposisikan ECS ke STOP. Gunakan Emergency Stop hanya pada kondisi bahaya kritis."
+        }
+      ],
+      "tags": [
+        "pengoperasian genset",
+        "pre-start",
+        "warming up",
+        "cooling down",
+        "logsheet",
+        "breaker"
+      ]
+    },
+    {
+      "id": "BO-02",
+      "category": "Basic Operator",
+      "icon": "bolt",
+      "file_name": "2. Power Plant (ke2).pdf",
+      "doc_code": "BO-PWR-002",
+      "title": "Sistem Pembangkit Listrik Tenaga Diesel (Power Plant)",
+      "summary": "Konsep dasar sistem pembangkitan PLTD, alur energi mekanik ke listrik, sistem distribusi busbar, proteksi kelistrikan, serta koordinasi operasi antar unit pembangkit.",
+      "sections": [
+        {
+          "heading": "1. Prinsip Kerja PLTD",
+          "content": "Energi kimia bahan bakar solar diubah menjadi energi mekanik oleh diesel engine (prime mover) untuk memutar rotor generator sehingga menghasilkan energi listrik AC 3 fasa."
+        },
+        {
+          "heading": "2. Sistem Utama & Pendukung",
+          "content": "Terdiri atas Main Generating Unit (Engine + Alternator), Sistem Bahan Bakar (Storage Tank, FTS, Daily Tank), Sistem Pendingin (Radiator/Cooling Tower), Sistem Pelumasan, Panel Kontrol (EMCP), dan Cubicle/Switchgear."
+        },
+        {
+          "heading": "3. Operasi Paralel & Load Sharing",
+          "content": "Syarat paralel: urutan fasa sama, tegangan sama, frekuensi sama, dan sudut fasa sefasa. Pembagian beban aktif (kW) diatur oleh governor, sedangkan beban reaktif (kVAR) diatur oleh AVR."
+        }
+      ],
+      "tags": [
+        "power plant",
+        "pltd",
+        "busbar",
+        "paralel",
+        "load sharing",
+        "switchgear"
+      ]
+    },
+    {
+      "id": "BO-03",
+      "category": "Basic Operator",
+      "icon": "clipboard",
+      "file_name": "Handbook Operator PLTD.pdf",
+      "doc_code": "BO-HBK-003",
+      "title": "Handbook Operator PLTD Caterpillar 3500 Series",
+      "summary": "Panduan harian operator unit pembangkit listrik tenaga diesel (PLTD) Caterpillar 3500 Series di lingkungan kerja PT Sumberdaya Sewatama.",
+      "sections": [
+        {
+          "heading": "1. Tugas & Tanggung Jawab Operator Shift",
+          "content": "Melaksanakan serah terima shift, patrol check rutin setiap jam, pencatatan parameter mesin & generator, pemantauan FTS, serta pelaporan anomali kepada supervisor/maintenance."
+        },
+        {
+          "heading": "2. Batas Parameter Operasi Normal CAT 3516",
+          "content": "Pantau tekanan oli pelumas normal, suhu coolant water jacket di bawah batas alarm/shutdown (107 C / 225 F), tegangan baterai 24 VDC, serta frekuensi 50 Hz."
+        },
+        {
+          "heading": "3. Keselamatan Kerja & LOTO",
+          "content": "Wajib menggunakan APD lengkap (safety shoes, helmet, ear muff/plug, safety glass, sarung tangan) serta memastikan prosedur LOTO diterapkan sebelum pekerjaan pemeliharaan."
+        }
+      ],
+      "tags": [
+        "handbook operator",
+        "caterpillar 3500",
+        "patrol check",
+        "shift",
+        "apd",
+        "loto"
+      ]
+    },
+    {
+      "id": "BO-04",
+      "category": "Basic Operator",
+      "icon": "file-alert",
+      "file_name": "DAR.pdf",
+      "doc_code": "BO-DAR-004",
+      "title": "Daily Activity Report (DAR) & Pelaporan Operasional",
+      "summary": "Format pencatatan aktivitas harian operator, jam operasi (running hours), konsumsi bahan bakar, status kesiapan unit, dan laporan kejadian/gangguan di site.",
+      "sections": [
+        {
+          "heading": "1. Pencatatan Running Hours & Produksi kWh",
+          "content": "Catat stand hour meter awal dan akhir shift, produksi energi (kWh), pemakaian sendiri (PS), serta beban puncak dan beban terendah."
+        },
+        {
+          "heading": "2. Monitoring Bahan Bakar & Pelumas",
+          "content": "Catat stand flowmeter FTS, transfer bahan bakar dari storage ke daily tank, serta penambahan (top-up) oli pelumas maupun air premix radiator."
+        },
+        {
+          "heading": "3. Pelaporan Gangguan & Tindak Lanjut",
+          "content": "Setiap alarm, derating, atau unscheduled shutdown wajib dicatat waktu kejadiannya, kode alarm/CID-FMI pada EMCP, tindakan awal operator, dan status koordinasi dengan tim maintenance."
+        }
+      ],
+      "tags": [
+        "dar",
+        "daily activity report",
+        "running hours",
+        "flowmeter",
+        "laporan harian"
+      ]
+    },
+    {
+      "id": "TM-01",
+      "category": "Technical Modules",
+      "icon": "engine",
+      "file_name": "Training Basic Engine (Komponen Komponen).pdf",
+      "doc_code": "TM-ENG-001",
+      "title": "Training Basic Engine (Komponen-Komponen)",
+      "summary": "Prinsip kerja diesel 4 langkah, konstruksi komponen utama engine (block, liner, piston, crankshaft, camshaft, turbocharger), dan 5 sistem utama pendukung operasi diesel engine.",
+      "sections": [
+        {
+          "heading": "1. Prinsip Kerja Diesel Engine 4 Langkah (4-Stroke)",
+          "content": "1) Intake (Langkah Isap): Piston bergerak dari TMA ke TMB, intake valve terbuka menghisap udara bersih masuk ke ruang bakar. 2) Compression (Langkah Kompresi): Piston bergerak dari TMB ke TMA, kedua katup tertutup sehingga udara terkompresi dan bersuhu tinggi. 3) Power (Langkah Usaha): Injector menyemprotkan kabut solar bertekanan tinggi sehingga terjadi pembakaran spontan mendorong piston ke TMB. 4) Exhaust (Langkah Buang): Exhaust valve terbuka dan piston mendorong gas sisa pembakaran keluar."
+        },
+        {
+          "heading": "2. Komponen Utama Struktur & Mekanikal Engine",
+          "content": "1) Cylinder Block & Cylinder Liner (wet liner dengan O-ring seal penahan coolant). 2) Cylinder Head, Intake/Exhaust Valve, Valve Spring, Rocker Arm, Push Rod, dan Camshaft. 3) Piston (crown, compression ring & oil control ring), Piston Pin, dan Connecting Rod. 4) Crankshaft, Main Bearing, Thrust Bearing, Vibration Damper, dan Flywheel + Ring Gear (tempat pembacaan sensor MPU). 5) Oil Pan (Carter) & Front/Rear Housing."
+        },
+        {
+          "heading": "3. Lima Sistem Utama Pendukung Diesel Engine",
+          "content": "1) Sistem Pelumas (Lubricating System): Oil pan, oil pump, oil cooler, oil filter, bypass valve, dan piston cooling jet. 2) Sistem Pendingin (Cooling System): Water pump, thermostat, radiator core, fan, aftercooler, dan jacket water passage. 3) Sistem Bahan Bakar (Fuel System): Daily tank, FTS, fuel transfer pump, primary & secondary fuel filter, injector (MUI/EUI), dan return line. 4) Sistem Udara Masuk & Gas Buang (Air Induction & Exhaust): Pre-cleaner, air filter, turbocharger, aftercooler, dan muffler. 5) Sistem Start & Pengisian Battery (Starting & Charging): Battery 24 VDC, disconnecting switch, starting motor, dan alternator charger."
+        },
+        {
+          "heading": "4. Pemeriksaan Komponen Kritis Basic Engine oleh Operator",
+          "content": "Pastikan tidak ada kebocoran oli/coolant/fuel pada sambungan pipa & gasket, periksa restriction indicator air filter, cek kekencangan V-belt & kondisi selang radiator, pantau blow-by crankcase, serta catat tekanan oli dan suhu water jacket setiap jam di logsheet."
+        }
+      ],
+      "tags": [
+        "basic engine",
+        "komponen engine",
+        "4 langkah",
+        "intake",
+        "compression",
+        "power",
+        "exhaust",
+        "piston",
+        "crankshaft",
+        "camshaft",
+        "cylinder liner",
+        "turbocharger",
+        "aftercooler",
+        "5 sistem utama",
+        "injector"
+      ]
+    },
+    {
+      "id": "TM-02",
+      "category": "Technical Modules",
+      "icon": "zap",
+      "file_name": "7. Basic Generator (Ke2).pdf",
+      "pdf_path": "dokumen/7. Basic Generator (Ke2).pdf",
+      "doc_code": "TM-GEN-002",
+      "title": "Basic Generator Caterpillar (SRCV, SRSE, SRCR, SR 4)",
+      "summary": "Model generator CAT, 3 syarat pembangkitan AC generator, konstruksi Main & Exciter/PMPE, komponen paralel, serta hubungan Star/Wye.",
+      "sections": [
+        {
+          "heading": "1. Syarat Mutlak AC Generator",
+          "content": "Tiga syarat pembangkitan listrik: 1) Konduktor (main stator), 2) Magnetic Field (main rotor yang mendapat eksitasi), dan 3) Relative Motion (perpotongan konduktor dan medan magnet dari putaran prime mover)."
+        },
+        {
+          "heading": "2. Model & Konstruksi Generator CAT",
+          "content": "Model CAT meliputi SRCV, SRSE, SRCR, dan SR 4. Terdiri dari Main Stator, Main Rotor, Exciter Stator, Exciter Rotor, Rotating Rectifier, serta PMPE (Permanent Magnet Pilot Exciter) untuk suplai eksitasi stabil."
+        },
+        {
+          "heading": "3. Hubungan Bintang (Star / Wye Connection)",
+          "content": "Pada hubungan Star/Wye: Vp-n = 0.58 x Vp-p dan Vp-p = 1.732 x Vp-n (contoh sistem 400 V phase-to-phase menghasilkan 220 V / 232 V phase-to-neutral)."
+        }
+      ],
+      "tags": [
+        "basic generator",
+        "sr 4",
+        "srcv",
+        "srse",
+        "srcr",
+        "pmpe",
+        "star",
+        "wye",
+        "0.58",
+        "1.732"
+      ]
+    },
+    {
+      "id": "TM-03",
+      "category": "Technical Modules",
+      "icon": "cpu",
+      "file_name": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf",
+      "pdf_path": "dokumen/Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf",
+      "doc_code": "TM-EMCP-003",
+      "title": "Electronic Module Control Panel (EMCP I, II, II+, III)",
+      "summary": "Fungsi GSC, Relay Module (K1–K8), mode operasi ECS, Service Mode (OP1–OP10), kode alarm AL1–AL15, setpoint OP5, serta kode diagnostik CID/FMI.",
+      "sections": [
+        {
+          "heading": "1. Alarm Mode vs Shutdown Mode",
+          "content": "Pada Alarm Mode: lampu alarm berkedip (flashing), kode CID/FMI tampil saat tombol alarm code ditekan, dan engine tetap running serta masih bisa di-start. Pada Shutdown Mode: lampu fault shutdown menyala, kode CID/FMI tampil di upper display GSC, dan engine langsung shutdown."
+        },
+        {
+          "heading": "2. Service Mode (OP1 – OP10) & Fault Log",
+          "content": "Posisikan ECS ke OFF/RESET, tekan SERVICE MODE hingga SERV berkedip. OP1 menampilkan fault log (kapasitas maksimal 12 diagnostic; jika lebih, data lama otomatis terhapus). Untuk clearing fault log di OP4, masukkan password di OP3 terlebih dahulu lalu tahan ENTER 2 detik pada kode berkedip di OP4."
+        },
+        {
+          "heading": "3. Kode Alarm & Diagnostik Penting",
+          "content": "AL1 = High Water Temperature (setpoint OP5 – P015 pada 107 C / 225 F). CID 100 = Pressure Sensor (Engine Oil). CID 190 = Speed Sensor (Engine). FMI 2 = incorrect signal, FMI 3 = voltage above normal, FMI 4 = voltage below normal."
+        }
+      ],
+      "tags": [
+        "emcp",
+        "gsc",
+        "al1",
+        "op1",
+        "op3",
+        "op4",
+        "op5",
+        "p015",
+        "cid 100",
+        "cid 190",
+        "fmi",
+        "12 diagnostic"
+      ]
+    },
+    {
+      "id": "TM-04",
+      "category": "Technical Modules",
+      "icon": "gauge",
+      "file_name": "Microsoft Word - Bab III Governor (1).pdf",
+      "pdf_path": "dokumen/Microsoft Word - Bab III Governor (1).pdf",
+      "doc_code": "TM-GOV-004",
+      "title": "Governor System (Mechanical, MUI 2301/2301A & EUI/ECM)",
+      "summary": "Perbandingan mechanical dan electrical governor, penyetelan Magnetic Pick Up (MPU), actuator, sensor ECM, serta mode Droop & Isochronous.",
+      "sections": [
+        {
+          "heading": "1. Penyetelan & Pengukuran Magnetic Pick Up (MPU)",
+          "content": "Lepas sensor MPU, bersihkan ujungnya, pasang hingga menyentuh puncak gigi ring gear, lalu putar berlawanan arah jarum jam sebesar 270 derajat (3/4 putaran) dan kencangkan locknut. Tahanan kumparan MPU normal: 100 s/d 350 ohm. Tegangan output saat running minimal 2 VAC."
+        },
+        {
+          "heading": "2. Operasi Paralel (Droop vs Isochronous)",
+          "content": "Mode Isochronous mempertahankan frekuensi konstan pada berbagai beban (digunakan pada operasi tunggal atau master frekuensi). Mode Droop menurunkan kecepatan/frekuensi secara proporsional terhadap kenaikan beban untuk pembagian beban stabil saat paralel multi-unit."
+        }
+      ],
+      "tags": [
+        "governor",
+        "mpu",
+        "magnetic pick up",
+        "270 derajat",
+        "100-350 ohm",
+        "2 vac",
+        "droop",
+        "isochronous",
+        "2301a",
+        "ecm"
+      ]
+    },
+    {
+      "id": "WI-01",
+      "category": "Work Instruction (WI)",
+      "icon": "wrench",
+      "file_name": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf",
+      "pdf_path": "dokumen/0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf",
+      "doc_code": "SS/WI004/ABO/012 (Rev. 02)",
+      "title": "WI PM 3000 Penggantian Coolant Radiator Genset CAT & Mitsubishi",
+      "summary": "Panduan teknis penggantian cairan pendingin radiator setiap 3.000 jam operasi (±10%) untuk mencegah kerusakan engine.",
+      "sections": [
+        {
+          "heading": "1. Interval & Persiapan Keselamatan (LOTO)",
+          "content": "Dilakukan setiap 3.000 jam ± 10% atau prematur jika coolant terkontaminasi/drain. Stop engine, tunggu suhu air pendingin <= 50 C sebelum mengendurkan cap radiator. Pasang LOTO pada switch ECS (OFF) dan disconnecting switch battery (OFF/Open)."
+        },
+        {
+          "heading": "2. Tes Proteksi Water Level (Rotary Lamp)",
+          "content": "Drain coolant hingga di bawah level low sensor water level, lalu coba start engine. Jika proteksi normal, engine tidak dapat di-start dan rotary lamp menyala."
+        },
+        {
+          "heading": "3. Syarat Air Baku, Debit & Dosis SCA",
+          "content": "Gunakan air baku (utamakan air isi ulang) dengan pH 5.5 – 9.0 dan TDS maksimal 340 ppm (340 mg/L). Debit pengisian maksimal 19 liter/menit. Dosis SCA: 5% dari total kapasitas coolant untuk CAT (Tabel 5.3.1) dan 3 liter (0.75%) untuk Mitsubishi."
+        },
+        {
+          "heading": "4. Pengisian Bertahap & Top Up Premix",
+          "content": "Hentikan pengisian saat level air 13 cm di bawah lubang pengisian, pantau 3 menit dan tambah jika turun agar udara terjebak keluar. Untuk top-up harian gunakan air premix (misal 1 galon 19 L + 0.95 L SCA)."
+        }
+      ],
+      "tags": [
+        "wi",
+        "pm 3000",
+        "coolant",
+        "radiator",
+        "50 c",
+        "ph 5.5-9.0",
+        "tds 340",
+        "19 liter",
+        "sca 5%",
+        "13 cm",
+        "3 menit",
+        "ss/wi004/abo/012"
+      ]
+    },
+    {
+      "id": "WI-02",
+      "category": "Work Instruction (WI)",
+      "icon": "filter",
+      "file_name": "0924_SS_WI_ABO_FTS (1).pdf",
+      "pdf_path": "dokumen/0924_SS_WI_ABO_FTS (1).pdf",
+      "doc_code": "SS/WI009/ABO/012 (Rev. 01)",
+      "title": "WI Operasional dan Penggantian Filter FTS (Fuel Treatment Sewatama)",
+      "summary": "Urutan kerja pengoperasian harian dan penggantian elemen filter RVMF dan RVFS pada sistem Fuel Treatment Sewatama.",
+      "sections": [
+        {
+          "heading": "1. Kriteria Penggantian & Isolasi LOTO",
+          "content": "Ganti elemen filter saat Differential Pressure Gauge (DPG) pada vessel RVMF atau RVFS mencapai maksimal 15 Psi. Pindahkan selector panel fuel pump ke OFF, pasang LOTO, tutup valve inlet & outlet, buang tekanan udara lewat vent valve atas, dan drain fuel vessel."
+        },
+        {
+          "heading": "2. Spesifikasi Elemen & Pemasangan Groove",
+          "content": "Vessel RVMF menggunakan elemen tipe DFO. Vessel RVFS menggunakan 2 elemen: HOCP (diameter luar 8 inch) dan HSP (diameter luar 4 inch). Pastikan dudukan dan groove bersih serta elemen duduk sempurna agar tidak terjadi bypass/penyaringan tidak maksimal."
+        },
+        {
+          "heading": "3. Pengoperasian & Frekuensi VSD",
+          "content": "Setelah ganti filter, isi vessel perlahan (VSD minimal 24 Hz jika memakai pompa) dengan vent valve terbuka sampai penuh lalu buka valve outlet. Pada operasi harian: buka valve inlet & outlet, jalankan pompa VSD minimal 25 Hz, dan lakukan drain air di tabung 1 & 2 sebanyak 1x per hari."
+        }
+      ],
+      "tags": [
+        "wi",
+        "fts",
+        "filter",
+        "dpg",
+        "15 psi",
+        "rvmf",
+        "rvfs",
+        "dfo",
+        "hocp",
+        "hsp",
+        "vsd",
+        "24 hz",
+        "25 hz",
+        "ss/wi009/abo/012"
+      ]
+    }
+  ],
+  "offline_qa": [
+    {
+      "id": "QA-01",
+      "category": "EMCP & Alarm",
+      "keywords": [
+        "al1",
+        "high water temperature",
+        "suhu air tinggi",
+        "shutdown",
+        "op5",
+        "p015",
+        "107"
+      ],
+      "question": "Muncul kode AL1 di upper display GSC dan unit shutdown, apa artinya?",
+      "answer": "AL1 adalah kode shutdown High Water Temperature. Suhu air pendingin engine mencapai batas setpoint high water jacket (107 °C / 225 °F pada OP5 – P015), sehingga GSC memutus operasi (shutdown) engine dan menampilkan AL1.",
+      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
+    },
+    {
+      "id": "QA-02",
+      "category": "EMCP & Alarm",
+      "keywords": [
+        "alarm mode",
+        "shutdown mode",
+        "bedanya alarm dan shutdown",
+        "flashing"
+      ],
+      "question": "Apa perbedaan respons GSC saat Alarm Mode dibanding Shutdown Mode?",
+      "answer": "Pada Alarm Mode: lampu alarm berkedip (flashing), kode CID/FMI muncul saat tombol alarm code ditekan, dan engine tetap running serta masih bisa di-start. Pada Shutdown Mode: lampu fault shutdown menyala aktif, kode CID/FMI langsung tampil di upper display, dan engine langsung shutdown.",
+      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
+    },
+    {
+      "id": "QA-03",
+      "category": "EMCP & Diagnostic",
+      "keywords": [
+        "memori fault log",
+        "12 diagnostic",
+        "batas diagnostic",
+        "terhapus"
+      ],
+      "question": "Berapa kapasitas maksimal fault log di GSC dan apa yang terjadi jika penuh?",
+      "answer": "Memori GSC menampung maksimal 12 diagnostic code. Jika jumlah fault melebihi 12, diagnostic code yang tersimpan paling awal akan terhapus otomatis.",
+      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
+    },
+    {
+      "id": "QA-04",
+      "category": "EMCP & Service Mode",
+      "keywords": [
+        "service mode",
+        "op1",
+        "op3",
+        "op4",
+        "hapus fault",
+        "clearing",
+        "password"
+      ],
+      "question": "Bagaimana cara melihat fault log (OP1) dan menghapusnya (OP4) di EMCP?",
+      "answer": "Posisikan ECS ke OFF/RESET, tekan tombol SERVICE MODE hingga muncul SERV berkedip dan OP1 di layar bawah. Tekan SELECT lalu SCROLL RIGHT untuk membaca fault log. Untuk menghapus di OP4, masukkan password terlebih dahulu di menu OP3, masuk ke OP4, pilih kode hingga berkedip, lalu tekan dan tahan ENTER selama 2 detik.",
+      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
+    },
+    {
+      "id": "QA-05",
+      "category": "EMCP & Diagnostic",
+      "keywords": [
+        "cid 100",
+        "cid 190",
+        "fmi",
+        "oil pressure",
+        "speed sensor"
+      ],
+      "question": "Apa arti kode diagnostik CID 100 dan CID 190 pada EMCP II+?",
+      "answer": "CID 100 adalah Pressure Sensor (Engine Oil) dan CID 190 adalah Speed Sensor (Engine). Keterangan FMI: FMI 2 = incorrect signal, FMI 3 = voltage above normal, FMI 4 = voltage below normal.",
+      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
+    },
+    {
+      "id": "QA-06",
+      "category": "Governor & MPU",
+      "keywords": [
+        "mpu",
+        "magnetic pick up",
+        "air gap",
+        "270",
+        "350 ohm",
+        "2 vac"
+      ],
+      "question": "Berapa standar air gap, tahanan, dan tegangan output Magnetic Pick Up (MPU)?",
+      "answer": "Air gap MPU disetel dengan memutar sensor hingga menyentuh puncak gigi ring gear lalu diputar balik berlawanan jarum jam sebesar 270° (3/4 putaran) dan dikunci locknut. Tahanan normal kumparan 100 s/d 350 ohm, dengan tegangan output saat engine running minimal 2 VAC.",
+      "reference_file": "Microsoft Word - Bab III Governor (1).pdf"
+    },
+    {
+      "id": "QA-07",
+      "category": "WI FTS",
+      "keywords": [
+        "dpg",
+        "15 psi",
+        "ganti filter fts",
+        "rvmf",
+        "rvfs"
+      ],
+      "question": "Kapan filter FTS (RVMF dan RVFS) wajib diganti?",
+      "answer": "Elemen filter wajib diganti apabila Differential Pressure Gauge (DPG) pada masing-masing vessel (RVMF maupun RVFS) sudah mencapai angka maksimal 15 Psi.",
+      "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"
+    },
+    {
+      "id": "QA-08",
+      "category": "WI FTS",
+      "keywords": [
+        "dfo",
+        "hocp",
+        "hsp",
+        "8 inch",
+        "4 inch",
+        "groove"
+      ],
+      "question": "Apa tipe elemen filter pada RVMF & RVFS dan apa dampaknya jika terganjal di groove?",
+      "answer": "RVMF menggunakan elemen tipe DFO. RVFS berisi dua elemen: HOCP (diameter luar 8 inch) dan HSP (diameter luar 4 inch). Jika filter tidak duduk rata di groove atau terganjal kotoran, penyaringan tidak maksimal dan performa FTS turun drastis.",
+      "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"
+    },
+    {
+      "id": "QA-09",
+      "category": "WI FTS",
+      "keywords": [
+        "vsd",
+        "24 hz",
+        "25 hz",
+        "valve outlet",
+        "drain harian fts"
+      ],
+      "question": "Berapa setting VSD pompa FTS dan prosedur operasi hariannya?",
+      "answer": "Saat pengisian vessel setelah ganti filter (bila tanpa tekanan gravitasi), set VSD pompa minimal 24 Hz. Saat operasi harian, buka valve inlet & outlet dan set VSD minimal 25 Hz. Pastikan valve outlet terbuka ke tangki harian agar tekanan vessel tidak melebihi batas desain, serta lakukan drain air di tabung 1 & 2 sebanyak 1x per hari.",
+      "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"
+    },
+    {
+      "id": "QA-10",
+      "category": "WI PM 3000 Radiator",
+      "keywords": [
+        "pm 3000",
+        "3000 jam",
+        "50 c",
+        "tutup radiator",
+        "cap radiator"
+      ],
+      "question": "Kapan PM 3000 coolant radiator dilakukan dan syarat suhu membuka cap radiator?",
+      "answer": "PM 3000 dilaksanakan setiap 3.000 jam operasi (± 10%) atau prematur bila terjadi kontaminasi/drain coolant. Cap radiator hanya boleh dibuka saat engine stop dan suhu air pendingin sudah <= 50 °C.",
+      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"
+    },
+    {
+      "id": "QA-11",
+      "category": "WI PM 3000 Radiator",
+      "keywords": [
+        "ph",
+        "tds",
+        "340 ppm",
+        "19 liter",
+        "sca",
+        "air baku"
+      ],
+      "question": "Apa syarat kualitas air baku, debit pengisian, dan dosis SCA pada PM 3000?",
+      "answer": "Air baku (utamakan air isi ulang) wajib memiliki pH 5.5 – 9.0 dan TDS maksimal 340 ppm (340 mg/L). Debit pengisian maksimal 19 liter/menit. Dosis SCA adalah 5% dari total kapasitas coolant untuk engine CAT (Tabel 5.3.1) dan 3 liter (0.75%) untuk engine Mitsubishi.",
+      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"
+    },
+    {
+      "id": "QA-12",
+      "category": "WI PM 3000 Radiator",
+      "keywords": [
+        "13 cm",
+        "3 menit",
+        "3516 ta",
+        "480",
+        "24 liter",
+        "kapasitas"
+      ],
+      "question": "Bagaimana prosedur pengisian agar udara tidak terjebak & berapa kapasitas 3516 TA Open?",
+      "answer": "Hentikan pengisian saat level coolant 13 cm di bawah lubang pengisian, pantau selama 3 menit, dan tambahkan air jika permukaan turun agar udara keluar. Untuk CAT 3516 TA (YAS) Open 1825 kVA (Original CAT), kapasitasnya 233 L (engine) + 247 L (radiator) = 480 L total dengan 24 L SCA.",
+      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"
+    },
+    {
+      "id": "QA-13",
+      "category": "Basic Generator",
+      "keywords": [
+        "syarat ac generator",
+        "star",
+        "wye",
+        "0.58",
+        "1.732",
+        "tegangan fasa"
+      ],
+      "question": "Apa 3 syarat pembangkitan AC Generator dan rumus tegangan hubungan Star (Wye)?",
+      "answer": "Tiga syarat mutlak AC generator: 1) Konduktor (main stator), 2) Magnetic Field (main rotor tereksitasi), dan 3) Relative Motion (putaran prime mover). Pada hubungan Star/Wye: Vp-n = 0.58 × Vp-p dan Vp-p = 1.732 × Vp-n.",
+      "reference_file": "7. Basic Generator (Ke2).pdf"
+    },
+    {
+      "id": "QA-14",
+      "category": "Basic Engine",
+      "keywords": [
+        "4 langkah",
+        "5 sistem",
+        "intake",
+        "compression",
+        "power",
+        "exhaust",
+        "basic engine"
+      ],
+      "question": "Sebutkan 4 langkah kerja diesel dan 5 sistem utama pada Basic Engine!",
+      "answer": "Empat langkah diesel engine: Intake, Compression, Power, dan Exhaust. Lima sistem utama: 1) Sistem Pelumas, 2) Sistem Pendingin, 3) Sistem Bahan Bakar, 4) Sistem Udara Masuk & Gas Buang, 5) Sistem Start Unit & Pengisian Battery.",
+      "reference_file": "Training Basic Engine (Komponen Komponen).pdf"
+    },
+    {
+      "id": "QA-15",
+      "category": "Basic Operator",
+      "keywords": [
+        "cooling down",
+        "warming up",
+        "pre-start",
+        "dar",
+        "serah terima shift"
+      ],
+      "question": "Apa langkah wajib operator sebelum start dan sebelum mematikan genset secara normal?",
+      "answer": "Sebelum start: lakukan pre-start check (level oli, coolant, bahan bakar, baterai, pastikan LOTO terlepas). Sebelum normal stop: turunkan beban bertahap, lepas breaker, lakukan cooling down tanpa beban 3–5 menit sebelum posisi ECS STOP.",
+      "reference_file": "1. Pengoperasian Genset.pdf"
+    },
+    {
+      "id": "QA-16",
+      "category": "Basic Engine",
+      "keywords": [
+        "komponen utama engine",
+        "piston",
+        "crankshaft",
+        "camshaft",
+        "cylinder liner",
+        "flywheel"
+      ],
+      "question": "Apa saja komponen utama struktur mekanikal pada Basic Engine?",
+      "answer": "Komponen utama mekanikal diesel engine meliputi: Cylinder Block & Cylinder Liner, Cylinder Head beserta mekanisme katup (Valve, Rocker Arm, Push Rod, Camshaft), Piston beserta Compression & Oil Ring, Connecting Rod, Crankshaft, Main & Thrust Bearing, Vibration Damper, Flywheel + Ring Gear, serta Oil Pan.",
+      "reference_file": "Training Basic Engine (Komponen Komponen).pdf"
+    },
+    {
+      "id": "QA-17",
+      "category": "Basic Engine",
+      "keywords": [
+        "fungsi sistem pelumas",
+        "fungsi oli",
+        "piston cooling jet",
+        "pelumasan"
+      ],
+      "question": "Apa fungsi utama Sistem Pelumas (Lubricating System) pada diesel engine?",
+      "answer": "Sistem pelumas berfungsi mengurangi gesekan antar komponen bergerak (bearing, liner, camshaft), mendinginkan bagian dalam mesin (termasuk melalui piston cooling jet), membersihkan gram/kotoran menuju filter, serta membantu penyekatan antara ring piston dan dinding liner.",
+      "reference_file": "Training Basic Engine (Komponen Komponen).pdf"
+    }
+  ],
+  "coolant_table": [
+    {
+      "no": 1,
+      "prefix": "3516 TA (YAS)",
+      "type": "Container",
+      "kva": 1825,
+      "engine": 233,
+      "radiator": 160,
+      "total": 393,
+      "sca": 20,
+      "ac_rad": "-",
+      "ac_sca": "-",
+      "maker": "ORCA",
+      "spec": "6 Row"
+    },
+    {
+      "no": 2,
+      "prefix": "3516 TA (YAS)",
+      "type": "Container",
+      "kva": 1825,
+      "engine": 233,
+      "radiator": 240,
+      "total": 473,
+      "sca": 24,
+      "ac_rad": "-",
+      "ac_sca": "-",
+      "maker": "AAI",
+      "spec": "9 Row"
+    },
+    {
+      "no": 3,
+      "prefix": "3516 BTA (YAT)",
+      "type": "Container",
+      "kva": 2000,
+      "engine": 233,
+      "radiator": 215,
+      "total": 448,
+      "sca": 22,
+      "ac_rad": 115,
+      "ac_sca": 6,
+      "maker": "PERFEX",
+      "spec": "JW 8 Row, AC 4 Row"
+    },
+    {
+      "no": 4,
+      "prefix": "3516 BHD (YAW)",
+      "type": "-",
+      "kva": 2275,
+      "engine": 233,
+      "radiator": 215,
+      "total": 448,
+      "sca": 22,
+      "ac_rad": 130,
+      "ac_sca": 7,
+      "maker": "PERFEX",
+      "spec": "JW 8 Row, AC 5 Row"
+    },
+    {
+      "no": 5,
+      "prefix": "3516 BTA (YAT)",
+      "type": "-",
+      "kva": 2000,
+      "engine": 233,
+      "radiator": 206,
+      "total": 439,
+      "sca": 22,
+      "ac_rad": 116,
+      "ac_sca": 6,
+      "maker": "AAI",
+      "spec": "-"
+    },
+    {
+      "no": 6,
+      "prefix": "3516 TA (YAS)",
+      "type": "Open",
+      "kva": 1825,
+      "engine": 233,
+      "radiator": 247,
+      "total": 480,
+      "sca": 24,
+      "ac_rad": "-",
+      "ac_sca": "-",
+      "maker": "Original CAT",
+      "spec": "-"
+    },
+    {
+      "no": 7,
+      "prefix": "3516 TA (CMD, ZAL, 25Z)",
+      "type": "Open",
+      "kva": 1825,
+      "engine": 233,
+      "radiator": 247,
+      "total": 480,
+      "sca": 24,
+      "ac_rad": "-",
+      "ac_sca": "-",
+      "maker": "Original CAT",
+      "spec": "-"
+    },
+    {
+      "no": 8,
+      "prefix": "3516 BTA (FDN, 7RN)",
+      "type": "Open",
+      "kva": 2000,
+      "engine": 233,
+      "radiator": 247,
+      "total": 480,
+      "sca": 24,
+      "ac_rad": "-",
+      "ac_sca": "-",
+      "maker": "Original CAT",
+      "spec": "-"
+    },
+    {
+      "no": 9,
+      "prefix": "SR-16PTA Mits",
+      "type": "Open",
+      "kva": 1500,
+      "engine": "-",
+      "radiator": "-",
+      "total": 0,
+      "sca": 3,
+      "ac_rad": "-",
+      "ac_sca": "-",
+      "maker": "-",
+      "spec": "-"
+    },
+    {
+      "no": 10,
+      "prefix": "SR-16PTA Mits",
+      "type": "Container",
+      "kva": 1500,
+      "engine": 170,
+      "radiator": 175,
+      "total": 345,
+      "sca": 3,
+      "ac_rad": "-",
+      "ac_sca": "-",
+      "maker": "-",
+      "spec": "-"
+    }
+  ]
+}

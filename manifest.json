@@ -1,0 +1,18 @@
+{
+  "name": "SIPANDU PLTD — Sistem Panduan Cerdas",
+  "short_name": "SIPANDU PLTD",
+  "description": "Sistem Panduan Cerdas Berbasis WI, Basic Engine & Troubleshoot - PT Sumberdaya Sewatama",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071120",
+  "theme_color": "#0B192C",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "logo-sipandu.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
