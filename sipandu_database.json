@@ -5,7 +5,13 @@
     "company": "PT Sumberdaya Sewatama",
     "site": "PLTD Tarakan",
     "credit": "by Rayhan Hidayat",
-    "version": "2.0.0"
+    "version": "2.3.0",
+    "ai_provider": "gemini",
+    "ai_model": "gemini-3.8-flash",
+    "ai_api_key": "",
+    "ai_endpoint": "",
+    "sync_url": "",
+    "sync_token": ""
   },
   "credentials": {
     "operator": {
@@ -29,29 +35,167 @@
   },
   "documents": [
     {
-      "id": "BO-01",
-      "category": "Basic Operator",
-      "icon": "book",
-      "file_name": "1. Pengoperasian Genset.pdf",
-      "doc_code": "BO-OPR-001",
-      "title": "Pengoperasian Genset PLTD",
-      "summary": "Prosedur persiapan pre-start, pengecekan level oli, air radiator, bahan bakar, baterai, start manual/auto, sinkronisasi paralel, pembebanan bertahap, serta normal & emergency shutdown.",
+      "id": "RP-01",
+      "category": "Rules perusahaan",
+      "sub_system": "",
+      "file_name": "E-Book Peraturan Perusahaan 2026-2028.pdf",
+      "pdf_path": "E-Book Peraturan Perusahaan 2026-2028.pdf",
+      "doc_code": "PP-2026-2028",
+      "title": "E-Book Peraturan Perusahaan (2026–2028)",
+      "summary": "Pedoman karyawan dan ketentuan peraturan perusahaan PT Sumberdaya Sewatama periode 2026–2028 meliputi hak, kewajiban, disiplin kerja, dan tata tertib.",
       "sections": [
         {
-          "heading": "1. Pemeriksaan Awal (Pre-Start Check)",
-          "content": "Periksa level pelumas (dipstick), level coolant radiator, ketersediaan bahan bakar di daily tank, posisi valve bahan bakar terbuka, kondisi baterai & tegangan charger, serta pastikan area engine bebas dari benda asing dan LOTO sudah dilepas."
+          "heading": "1. Pedoman Karyawan & Tata Tertib",
+          "content": "Mengatur ketentuan hubungan kerja, disiplin kehadiran, etika kerja, serta kepatuhan terhadap aturan operasional dan keselamatan di lingkungan kerja PT Sumberdaya Sewatama."
         },
         {
-          "heading": "2. Start & Pemanasan (Warming Up)",
-          "content": "Posisikan ECS ke Manual Start atau Auto sesuai kebutuhan operasi. Pantau tekanan oli pelumas segera setelah engine running, periksa kebocoran fluida/gas buang, dan biarkan idle/warming up sebelum pembebanan."
+          "heading": "2. Hak, Kewajiban & Sanksi",
+          "content": "Menjelaskan hak-hak normatif dan fasilitas pekerja, kewajiban pelaksanaan tugas sesuai arahan/SOP, serta mekanisme pembinaan dan penegakan aturan perusahaan."
+        }
+      ],
+      "tags": [
+        "peraturan perusahaan",
+        "rules",
+        "2026",
+        "2028",
+        "pedoman karyawan",
+        "disiplin"
+      ]
+    },
+    {
+      "id": "RP-02",
+      "category": "Rules perusahaan",
+      "sub_system": "",
+      "file_name": "Golden Rules 2021.pdf",
+      "pdf_path": "Golden Rules 2021.pdf",
+      "doc_code": "HSE-GR-2021",
+      "title": "Golden Rules Keselamatan Kerja (2021)",
+      "summary": "Aturan emas keselamatan dan kesehatan kerja (HSE) wajib yang harus dipatuhi seluruh pekerja di area operasi dan pemeliharaan pembangkit.",
+      "sections": [
+        {
+          "heading": "1. Kepatuhan Mutlak Keselamatan",
+          "content": "Golden Rules menjadi batas keselamatan non-negosiasi di lapangan, mencakup pengendalian energi berbahaya (LOTO), bekerja di ketinggian/area bertegangan, dan penggunaan APD yang tepat."
         },
         {
-          "heading": "3. Pembebanan & Operasi Paralel",
-          "content": "Pastikan tegangan dan frekuensi nominal tercapai (400V / 50Hz), masukkan breaker beban secara bertahap, catat parameter operasi di logsheet tiap jam, dan pantau suhu water jacket serta exhaust."
+          "heading": "2. Stop Work Authority",
+          "content": "Setiap personel berhak dan wajib menghentikan pekerjaan apabila ditemukan kondisi tidak aman atau potensi bahaya yang belum terkendali."
+        }
+      ],
+      "tags": [
+        "golden rules",
+        "hse",
+        "keselamatan",
+        "loto",
+        "apd",
+        "aturan emas"
+      ]
+    },
+    {
+      "id": "RP-03",
+      "category": "Rules perusahaan",
+      "sub_system": "",
+      "file_name": "Job Desk.TP Genset Operator.pdf",
+      "pdf_path": "Job Desk.TP Genset Operator.pdf",
+      "doc_code": "JD-TP-OPR",
+      "title": "Job Desk TP Genset Operator",
+      "summary": "Uraian tugas pokok, tanggung jawab, dan ruang lingkup kerja Trainee / TP Genset Operator pada pengoperasian unit pembangkit.",
+      "sections": [
+        {
+          "heading": "1. Ruang Lingkup Tugas TP Operator",
+          "content": "Melaksanakan pembelajaran terarah di bawah bimbingan operator senior/trainer, melakukan patrol check, membantu pencatatan parameter, serta menerapkan standar K3 di area genset."
         },
         {
-          "heading": "4. Prosedur Stop (Normal & Emergency)",
-          "content": "Turunkan beban secara bertahap, lepas breaker beban, lakukan cooling down selama 3–5 menit tanpa beban sebelum memposisikan ECS ke STOP. Gunakan Emergency Stop hanya pada kondisi bahaya kritis."
+          "heading": "2. Batas Kewenangan & Pelaporan",
+          "content": "Melaporkan setiap temuan abnormal, alarm, atau perubahan kondisi operasi kepada operator penanggung jawab/shift leader sebelum mengambil tindakan lanjutan."
+        }
+      ],
+      "tags": [
+        "job desk",
+        "tp genset operator",
+        "trainee",
+        "tanggung jawab",
+        "operator"
+      ]
+    },
+    {
+      "id": "WI-01",
+      "category": "Work Instruction (WI)",
+      "sub_system": "",
+      "file_name": "0924_SS_WI_ABO_FTS (1).pdf",
+      "pdf_path": "0924_SS_WI_ABO_FTS (1).pdf",
+      "doc_code": "SS/WI009/ABO/012 (Rev. 01)",
+      "title": "WI ABO FTS (Operasional & Penggantian Filter Fuel Treatment Sewatama)",
+      "summary": "Instruksi kerja pengoperasian harian dan penggantian elemen filter RVMF & RVFS pada sistem Fuel Treatment Sewatama.",
+      "sections": [
+        {
+          "heading": "1. Kriteria Penggantian & Isolasi LOTO",
+          "content": "Ganti elemen filter saat Differential Pressure Gauge (DPG) pada vessel RVMF atau RVFS mencapai maksimal 15 Psi. Matikan pompa, pasang LOTO, tutup valve inlet & outlet, buang udara lewat vent valve, dan drain vessel."
+        },
+        {
+          "heading": "2. Spesifikasi Elemen & Operasi VSD",
+          "content": "RVMF memakai elemen tipe DFO; RVFS memakai HOCP (OD 8 inch) dan HSP (OD 4 inch). Pastikan duduk rata di groove, isi vessel perlahan (VSD min 24 Hz), dan pada operasi harian jalankan VSD min 25 Hz serta drain air tabung 1 & 2 sebanyak 1x/hari."
+        }
+      ],
+      "tags": [
+        "wi",
+        "fts",
+        "wi abo fts",
+        "filter",
+        "dpg",
+        "15 psi",
+        "rvmf",
+        "rvfs",
+        "vsd"
+      ]
+    },
+    {
+      "id": "WI-02",
+      "category": "Work Instruction (WI)",
+      "sub_system": "",
+      "file_name": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf",
+      "pdf_path": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf",
+      "doc_code": "SS/WI004/ABO/012 (Rev. 02)",
+      "title": "WI ABO PM3 Pergantian Coolant Radiator",
+      "summary": "Instruksi kerja penggantian cairan pendingin radiator setiap 3.000 jam operasi (±10%) termasuk syarat air baku, debit isi, dan dosis SCA.",
+      "sections": [
+        {
+          "heading": "1. Persiapan LOTO & Suhu Buka Cap",
+          "content": "Dilakukan setiap 3.000 jam ± 10% atau saat terjadi kontaminasi/drain. Pastikan engine stop, suhu air pendingin <= 50 °C sebelum membuka cap radiator, dan pasang LOTO."
+        },
+        {
+          "heading": "2. Air Baku, Debit, SCA & Tes Water Level",
+          "content": "Air baku pH 5.5–9.0, TDS maks 340 ppm, debit isi maks 19 L/menit, dan dosis SCA 5% dari total kapasitas coolant CAT (atau 3 L untuk Mitsubishi). Hentikan pengisian 13 cm di bawah lubang isi, tunggu 3 menit, dan uji alarm/rotary lamp low water level."
+        }
+      ],
+      "tags": [
+        "wi",
+        "pm3",
+        "wi abo pm3",
+        "coolant",
+        "radiator",
+        "50 c",
+        "ph",
+        "tds 340",
+        "sca 5%"
+      ]
+    },
+    {
+      "id": "BO-01",
+      "category": "Basic Operator",
+      "sub_system": "",
+      "file_name": "1. Pengoperasian Genset (Ke2).pdf",
+      "pdf_path": "1. Pengoperasian Genset (Ke2).pdf",
+      "doc_code": "BO-OPR-001",
+      "title": "Pengoperasian Genset",
+      "summary": "Prosedur pre-start check, start manual/auto, pemanasan (warming up), pembebanan/paralel, dan normal/emergency shutdown genset.",
+      "sections": [
+        {
+          "heading": "1. Pre-Start, Start & Pembebanan",
+          "content": "Cek level oli, coolant, fuel, baterai, dan pastikan LOTO lepas sebelum start. Pantau oil pressure saat running, capai tegangan/frekuensi nominal, dan naikkan beban bertahap."
+        },
+        {
+          "heading": "2. Cooling Down & Shutdown",
+          "content": "Turunkan beban bertahap, lepas breaker, jalankan cooling down tanpa beban 3–5 menit sebelum posisi STOP. Emergency stop hanya untuk bahaya darurat."
         }
       ],
       "tags": [
@@ -59,582 +203,909 @@
         "pre-start",
         "warming up",
         "cooling down",
-        "logsheet",
-        "breaker"
+        "paralel",
+        "shutdown"
       ]
     },
     {
       "id": "BO-02",
       "category": "Basic Operator",
-      "icon": "bolt",
+      "sub_system": "",
       "file_name": "2. Power Plant (ke2).pdf",
+      "pdf_path": "2. Power Plant (ke2).pdf",
       "doc_code": "BO-PWR-002",
-      "title": "Sistem Pembangkit Listrik Tenaga Diesel (Power Plant)",
-      "summary": "Konsep dasar sistem pembangkitan PLTD, alur energi mekanik ke listrik, sistem distribusi busbar, proteksi kelistrikan, serta koordinasi operasi antar unit pembangkit.",
+      "title": "Power Plant",
+      "summary": "Konsep sistem pembangkitan PLTD, alur daya dari genset ke busbar/trafo/distribusi, serta sinkronisasi dan pembagian beban (kW & kVAR).",
       "sections": [
         {
-          "heading": "1. Prinsip Kerja PLTD",
-          "content": "Energi kimia bahan bakar solar diubah menjadi energi mekanik oleh diesel engine (prime mover) untuk memutar rotor generator sehingga menghasilkan energi listrik AC 3 fasa."
+          "heading": "1. Alur Sistem Pembangkitan PLTD",
+          "content": "Mesin diesel menggerakkan alternator untuk menghasilkan listrik AC 3 fasa yang diteruskan melalui panel kontrol/TR, trafo step-up, dan switchgear/busbar ke sistem distribusi."
         },
         {
-          "heading": "2. Sistem Utama & Pendukung",
-          "content": "Terdiri atas Main Generating Unit (Engine + Alternator), Sistem Bahan Bakar (Storage Tank, FTS, Daily Tank), Sistem Pendingin (Radiator/Cooling Tower), Sistem Pelumasan, Panel Kontrol (EMCP), dan Cubicle/Switchgear."
-        },
-        {
-          "heading": "3. Operasi Paralel & Load Sharing",
-          "content": "Syarat paralel: urutan fasa sama, tegangan sama, frekuensi sama, dan sudut fasa sefasa. Pembagian beban aktif (kW) diatur oleh governor, sedangkan beban reaktif (kVAR) diatur oleh AVR."
+          "heading": "2. Paralel, Governor & AVR",
+          "content": "Syarat paralel: tegangan, frekuensi, urutan fasa, dan sudut fasa sama. Governor mengatur beban aktif (kW), sedangkan AVR mengatur tegangan dan beban reaktif (kVAR)."
         }
       ],
       "tags": [
         "power plant",
         "pltd",
         "busbar",
-        "paralel",
-        "load sharing",
-        "switchgear"
+        "trafo",
+        "governor",
+        "avr",
+        "paralel"
       ]
     },
     {
       "id": "BO-03",
       "category": "Basic Operator",
-      "icon": "clipboard",
-      "file_name": "Handbook Operator PLTD.pdf",
-      "doc_code": "BO-HBK-003",
-      "title": "Handbook Operator PLTD Caterpillar 3500 Series",
-      "summary": "Panduan harian operator unit pembangkit listrik tenaga diesel (PLTD) Caterpillar 3500 Series di lingkungan kerja PT Sumberdaya Sewatama.",
-      "sections": [
-        {
-          "heading": "1. Tugas & Tanggung Jawab Operator Shift",
-          "content": "Melaksanakan serah terima shift, patrol check rutin setiap jam, pencatatan parameter mesin & generator, pemantauan FTS, serta pelaporan anomali kepada supervisor/maintenance."
-        },
-        {
-          "heading": "2. Batas Parameter Operasi Normal CAT 3516",
-          "content": "Pantau tekanan oli pelumas normal, suhu coolant water jacket di bawah batas alarm/shutdown (107 C / 225 F), tegangan baterai 24 VDC, serta frekuensi 50 Hz."
-        },
-        {
-          "heading": "3. Keselamatan Kerja & LOTO",
-          "content": "Wajib menggunakan APD lengkap (safety shoes, helmet, ear muff/plug, safety glass, sarung tangan) serta memastikan prosedur LOTO diterapkan sebelum pekerjaan pemeliharaan."
-        }
-      ],
-      "tags": [
-        "handbook operator",
-        "caterpillar 3500",
-        "patrol check",
-        "shift",
-        "apd",
-        "loto"
-      ]
-    },
-    {
-      "id": "BO-04",
-      "category": "Basic Operator",
-      "icon": "file-alert",
+      "sub_system": "",
       "file_name": "DAR.pdf",
-      "doc_code": "BO-DAR-004",
-      "title": "Daily Activity Report (DAR) & Pelaporan Operasional",
-      "summary": "Format pencatatan aktivitas harian operator, jam operasi (running hours), konsumsi bahan bakar, status kesiapan unit, dan laporan kejadian/gangguan di site.",
+      "pdf_path": "DAR.pdf",
+      "doc_code": "BO-DAR-003",
+      "title": "DAR (Daily Activity Report)",
+      "summary": "Pencatatan aktivitas harian operator meliputi running hours, produksi kWh, pemakaian fuel/oli/coolant, serta laporan gangguan/anomali unit.",
       "sections": [
         {
-          "heading": "1. Pencatatan Running Hours & Produksi kWh",
-          "content": "Catat stand hour meter awal dan akhir shift, produksi energi (kWh), pemakaian sendiri (PS), serta beban puncak dan beban terendah."
+          "heading": "1. Pencatatan Operasi & Konsumsi Fluida",
+          "content": "Catat hour meter, produksi kWh, transfer fuel/flowmeter, serta penambahan oli dan coolant secara akurat setiap shift."
         },
         {
-          "heading": "2. Monitoring Bahan Bakar & Pelumas",
-          "content": "Catat stand flowmeter FTS, transfer bahan bakar dari storage ke daily tank, serta penambahan (top-up) oli pelumas maupun air premix radiator."
-        },
-        {
-          "heading": "3. Pelaporan Gangguan & Tindak Lanjut",
-          "content": "Setiap alarm, derating, atau unscheduled shutdown wajib dicatat waktu kejadiannya, kode alarm/CID-FMI pada EMCP, tindakan awal operator, dan status koordinasi dengan tim maintenance."
+          "heading": "2. Pelaporan Gangguan",
+          "content": "Catat waktu kejadian, beban unit, kode alarm/fault, serta tindakan yang dilakukan untuk serah terima shift dan tindak lanjut maintenance."
         }
       ],
       "tags": [
         "dar",
         "daily activity report",
         "running hours",
-        "flowmeter",
+        "kwh",
         "laporan harian"
       ]
     },
     {
-      "id": "TM-01",
-      "category": "Technical Modules",
-      "icon": "engine",
-      "file_name": "Training Basic Engine (Komponen Komponen).pdf",
-      "doc_code": "TM-ENG-001",
-      "title": "Training Basic Engine (Komponen-Komponen)",
-      "summary": "Prinsip kerja diesel 4 langkah, konstruksi komponen utama engine (block, liner, piston, crankshaft, camshaft, turbocharger), dan 5 sistem utama pendukung operasi diesel engine.",
+      "id": "BO-04",
+      "category": "Basic Operator",
+      "sub_system": "",
+      "file_name": "4. Condition Monitoring (Ke2).pdf",
+      "pdf_path": "4. Condition Monitoring (Ke2).pdf",
+      "doc_code": "BO-CM-004",
+      "title": "Condition Monitoring",
+      "summary": "Pemantauan kondisi operasi unit melalui pembacaan parameter, inspeksi visual, getaran/suara, dan tren data untuk deteksi dini kerusakan.",
       "sections": [
         {
-          "heading": "1. Prinsip Kerja Diesel Engine 4 Langkah (4-Stroke)",
-          "content": "1) Intake (Langkah Isap): Piston bergerak dari TMA ke TMB, intake valve terbuka menghisap udara bersih masuk ke ruang bakar. 2) Compression (Langkah Kompresi): Piston bergerak dari TMB ke TMA, kedua katup tertutup sehingga udara terkompresi dan bersuhu tinggi. 3) Power (Langkah Usaha): Injector menyemprotkan kabut solar bertekanan tinggi sehingga terjadi pembakaran spontan mendorong piston ke TMB. 4) Exhaust (Langkah Buang): Exhaust valve terbuka dan piston mendorong gas sisa pembakaran keluar."
+          "heading": "1. Parameter & Inspeksi Lapangan",
+          "content": "Pantau tekanan oli, suhu water jacket & exhaust, tegangan/arus/frekuensi, serta periksa kebocoran, vibrasi, suara abnormal, dan restriksi filter."
         },
         {
-          "heading": "2. Komponen Utama Struktur & Mekanikal Engine",
-          "content": "1) Cylinder Block & Cylinder Liner (wet liner dengan O-ring seal penahan coolant). 2) Cylinder Head, Intake/Exhaust Valve, Valve Spring, Rocker Arm, Push Rod, dan Camshaft. 3) Piston (crown, compression ring & oil control ring), Piston Pin, dan Connecting Rod. 4) Crankshaft, Main Bearing, Thrust Bearing, Vibration Damper, dan Flywheel + Ring Gear (tempat pembacaan sensor MPU). 5) Oil Pan (Carter) & Front/Rear Housing."
-        },
-        {
-          "heading": "3. Lima Sistem Utama Pendukung Diesel Engine",
-          "content": "1) Sistem Pelumas (Lubricating System): Oil pan, oil pump, oil cooler, oil filter, bypass valve, dan piston cooling jet. 2) Sistem Pendingin (Cooling System): Water pump, thermostat, radiator core, fan, aftercooler, dan jacket water passage. 3) Sistem Bahan Bakar (Fuel System): Daily tank, FTS, fuel transfer pump, primary & secondary fuel filter, injector (MUI/EUI), dan return line. 4) Sistem Udara Masuk & Gas Buang (Air Induction & Exhaust): Pre-cleaner, air filter, turbocharger, aftercooler, dan muffler. 5) Sistem Start & Pengisian Battery (Starting & Charging): Battery 24 VDC, disconnecting switch, starting motor, dan alternator charger."
-        },
-        {
-          "heading": "4. Pemeriksaan Komponen Kritis Basic Engine oleh Operator",
-          "content": "Pastikan tidak ada kebocoran oli/coolant/fuel pada sambungan pipa & gasket, periksa restriction indicator air filter, cek kekencangan V-belt & kondisi selang radiator, pantau blow-by crankcase, serta catat tekanan oli dan suhu water jacket setiap jam di logsheet."
+          "heading": "2. Analisis Tren & Tindakan Dini",
+          "content": "Bandingkan data dengan kondisi normal/baseline untuk mendeteksi penyimpangan dini sebelum memicu alarm atau shutdown."
         }
       ],
       "tags": [
-        "basic engine",
-        "komponen engine",
-        "4 langkah",
-        "intake",
-        "compression",
-        "power",
-        "exhaust",
-        "piston",
-        "crankshaft",
-        "camshaft",
-        "cylinder liner",
-        "turbocharger",
-        "aftercooler",
-        "5 sistem utama",
-        "injector"
+        "condition monitoring",
+        "patrol check",
+        "logsheet",
+        "vibrasi",
+        "kebocoran",
+        "tren"
       ]
     },
     {
-      "id": "TM-02",
-      "category": "Technical Modules",
-      "icon": "zap",
-      "file_name": "7. Basic Generator (Ke2).pdf",
-      "pdf_path": "dokumen/7. Basic Generator (Ke2).pdf",
-      "doc_code": "TM-GEN-002",
-      "title": "Basic Generator Caterpillar (SRCV, SRSE, SRCR, SR 4)",
-      "summary": "Model generator CAT, 3 syarat pembangkitan AC generator, konstruksi Main & Exciter/PMPE, komponen paralel, serta hubungan Star/Wye.",
+      "id": "BO-05",
+      "category": "Basic Operator",
+      "sub_system": "",
+      "file_name": "Handbook Operator - Final 16032023.pdf",
+      "pdf_path": "Handbook Operator - Final 16032023.pdf",
+      "doc_code": "BO-HBK-005",
+      "title": "Handbook Operator",
+      "summary": "Buku panduan kerja operator PLTD mengenai standar keselamatan, rutinitas shift, pengoperasian unit, pencatatan, dan penanganan anomali.",
       "sections": [
         {
-          "heading": "1. Syarat Mutlak AC Generator",
-          "content": "Tiga syarat pembangkitan listrik: 1) Konduktor (main stator), 2) Magnetic Field (main rotor yang mendapat eksitasi), dan 3) Relative Motion (perpotongan konduktor dan medan magnet dari putaran prime mover)."
+          "heading": "1. Rutinitas Shift & Keselamatan",
+          "content": "Melaksanakan serah terima shift, menggunakan APD, menerapkan LOTO, dan melakukan pengecekan unit sesuai prosedur."
         },
         {
-          "heading": "2. Model & Konstruksi Generator CAT",
-          "content": "Model CAT meliputi SRCV, SRSE, SRCR, dan SR 4. Terdiri dari Main Stator, Main Rotor, Exciter Stator, Exciter Rotor, Rotating Rectifier, serta PMPE (Permanent Magnet Pilot Exciter) untuk suplai eksitasi stabil."
-        },
-        {
-          "heading": "3. Hubungan Bintang (Star / Wye Connection)",
-          "content": "Pada hubungan Star/Wye: Vp-n = 0.58 x Vp-p dan Vp-p = 1.732 x Vp-n (contoh sistem 400 V phase-to-phase menghasilkan 220 V / 232 V phase-to-neutral)."
+          "heading": "2. Penanganan Kondisi Tidak Normal",
+          "content": "Merespons alarm/penyimpangan parameter secara cepat dan aman serta melaporkannya sesuai alur komunikasi site."
         }
       ],
       "tags": [
+        "handbook operator",
+        "operator",
+        "shift",
+        "apd",
+        "loto",
+        "prosedur"
+      ]
+    },
+    {
+      "id": "BO-06",
+      "category": "Basic Operator",
+      "sub_system": "",
+      "file_name": "Job Description Assistant Operator Genset.pdf",
+      "pdf_path": "Job Description Assistant Operator Genset.pdf",
+      "doc_code": "JD-ASOP-006",
+      "title": "Job Description Asisten Operator",
+      "summary": "Tugas dan tanggung jawab Assistant Operator (Asop) Genset dalam mendukung pengoperasian, pencatatan data, monitoring, dan PM level 1 & 3.",
+      "sections": [
+        {
+          "heading": "1. Dukungan Operasi & Pencatatan",
+          "content": "Membantu pengoperasian genset & peralatan pendukung sesuai SOP/WI serta mencatat data operasi/inspeksi harian (DIR/DAR)."
+        },
+        {
+          "heading": "2. Monitoring, PM & HSE",
+          "content": "Memonitor dan melaporkan kondisi tidak wajar, mendukung pelaksanaan PM level 1 & 3, serta mematuhi standar K3/HSE."
+        }
+      ],
+      "tags": [
+        "job description asisten operator",
+        "asop",
+        "assistant operator",
+        "tugas",
+        "tanggung jawab"
+      ]
+    },
+    {
+      "id": "BE-01",
+      "category": "Basic Engine",
+      "sub_system": "",
+      "file_name": "5. Basic Engine (Ke2).pdf",
+      "pdf_path": "5. Basic Engine (Ke2).pdf",
+      "doc_code": "BE-ENG-001",
+      "title": "File Basic Engine",
+      "summary": "Prinsip kerja diesel 4 langkah (intake, compression, power, exhaust), komponen utama engine, serta 5 sistem utama pendukung mesin diesel.",
+      "sections": [
+        {
+          "heading": "1. Siklus Diesel 4 Langkah",
+          "content": "Terdiri dari Intake (isap udara), Compression (kompresi udara bertekanan/bersuhu tinggi), Power (injeksi solar & pembakaran mendorong piston), dan Exhaust (buang gas sisa)."
+        },
+        {
+          "heading": "2. Komponen Utama & 5 Sistem Engine",
+          "content": "Mencakup cylinder block, liner, piston, crankshaft, camshaft, valve train, turbocharger, serta 5 sistem utama: pelumas, pendingin, bahan bakar, udara masuk & gas buang, dan start/charging."
+        }
+      ],
+      "tags": [
+        "file basic engine",
+        "basic engine",
+        "4 langkah",
+        "komponen engine",
+        "5 sistem"
+      ]
+    },
+    {
+      "id": "BE-02",
+      "category": "Basic Engine",
+      "sub_system": "",
+      "file_name": "Training Basic Engine (Lubricating & Coolant System).pdf",
+      "pdf_path": "Training Basic Engine (Lubricating & Coolant System).pdf",
+      "doc_code": "BE-TRN-002",
+      "title": "Training Basic Engine",
+      "summary": "Materi pelatihan dasar engine dengan fokus pada sistem pelumasan (lubricating system), sistem pendingin (cooling system), dan komponen terkait.",
+      "sections": [
+        {
+          "heading": "1. Sistem Pelumasan & Pendingin",
+          "content": "Membahas fungsi oli dan coolant, aliran pelumasan & pendinginan pada komponen engine, serta pengecekan rutin yang menjaga keandalan mesin."
+        },
+        {
+          "heading": "2. Pencegahan Overheat & Keausan",
+          "content": "Menekankan pentingnya level fluida tepat, kebersihan jalur/filter/radiator, serta deteksi dini kebocoran atau penurunan tekanan/suhu."
+        }
+      ],
+      "tags": [
+        "training basic engine",
+        "lubricating system",
+        "cooling system",
+        "pelumas",
+        "pendingin"
+      ]
+    },
+    {
+      "id": "BE-03",
+      "category": "Basic Engine",
+      "sub_system": "",
+      "file_name": "pretest_operator_genset_soal_dan_jawaban.pdf",
+      "pdf_path": "pretest_operator_genset_soal_dan_jawaban.pdf",
+      "doc_code": "BE-PRE-003",
+      "title": "Pretest Operator",
+      "summary": "Bank soal pilihan ganda dan esai beserta kunci jawaban untuk evaluasi materi dasar operator, basic engine, generator, PM, dan troubleshooting.",
+      "sections": [
+        {
+          "heading": "1. Latihan Evaluasi Teknis",
+          "content": "Mencakup walk-around, pre-start check, langkah kerja diesel, komponen engine, syarat paralel, PM500/PM2000/PM3000, dan analisis gangguan parameter."
+        },
+        {
+          "heading": "2. Kunci Jawaban & Pembahasan Singkat",
+          "content": "Membantu operator/trainee menguji pemahaman konsep dan prosedur sebelum praktik maupun asesmen kompetensi."
+        }
+      ],
+      "tags": [
+        "pretest operator",
+        "soal dan jawaban",
+        "evaluasi",
+        "latihan soal",
+        "asop"
+      ]
+    },
+    {
+      "id": "SE-COOL",
+      "category": "System Engine",
+      "sub_system": "Cooling system",
+      "file_name": "6. 5 System Engine (Ke2).pdf & Materi pelatihan level 1 _ Basic Engine _.pdf",
+      "pdf_path": "Materi pelatihan level 1 _ Basic Engine _.pdf#page=38",
+      "doc_code": "SYS-ENG-COOL",
+      "title": "Cooling system — 5 System Engine & Materi Pelatihan Level 1",
+      "summary": "Ringkasan khusus Cooling System: menyerap dan membuang panas pembakaran serta gesekan melalui water pump, thermostat, radiator, aftercooler, dan coolant/SCA.",
+      "sections": [
+        {
+          "heading": "1. Ringkasan Fungsi & Aliran Cooling System",
+          "content": "Cooling system menjaga temperatur kerja engine tetap optimal dengan mensirkulasikan coolant melalui water jacket, thermostat, radiator/heat exchanger, dan aftercooler."
+        },
+        {
+          "heading": "2. Komponen & Pengecekan (Materi Level 1 & 5 System)",
+          "content": "Meliputi water pump, thermostat/regulator, radiator core & cap, fan/belt, serta coolant & SCA. Periksa level coolant, kebocoran hose/clamp, dan cegah overheat maupun kavitasi/endapan."
+        }
+      ],
+      "tags": [
+        "system engine",
+        "cooling system",
+        "pendingin",
+        "radiator",
+        "thermostat",
+        "water pump",
+        "materi pelatih level 1"
+      ]
+    },
+    {
+      "id": "SE-LUB",
+      "category": "System Engine",
+      "sub_system": "Lubrication system",
+      "file_name": "6. 5 System Engine (Ke2).pdf & Materi pelatihan level 1 _ Basic Engine _.pdf",
+      "pdf_path": "Materi pelatihan level 1 _ Basic Engine _.pdf#page=52",
+      "doc_code": "SYS-ENG-LUB",
+      "title": "Lubrication system — 5 System Engine & Materi Pelatihan Level 1",
+      "summary": "Ringkasan khusus Lubrication System: melumasi permukaan bergerak, mendinginkan komponen (termasuk piston cooling jet), membersihkan kotoran, dan mencegah keausan/karat.",
+      "sections": [
+        {
+          "heading": "1. Ringkasan Fungsi Lubrication System",
+          "content": "Menyediakan film pelumas bertekanan untuk mengurangi gesekan antar komponen bergerak, menyerap panas internal engine, serta membawa partikel kotoran ke filter."
+        },
+        {
+          "heading": "2. Komponen & Pengecekan (Materi Level 1 & 5 System)",
+          "content": "Meliputi oil pan, oil pump, pressure regulating/bypass valve, oil cooler, oil filter, dan piston cooling jet. Pantau level dipstick, tekanan oli, dan kebersihan/kualitas oli."
+        }
+      ],
+      "tags": [
+        "system engine",
+        "lubrication system",
+        "pelumas",
+        "oli",
+        "oil pump",
+        "oil filter",
+        "piston cooling jet",
+        "materi pelatih level 1"
+      ]
+    },
+    {
+      "id": "SE-FUEL",
+      "category": "System Engine",
+      "sub_system": "Fuel system",
+      "file_name": "6. 5 System Engine (Ke2).pdf & Materi pelatihan level 1 _ Basic Engine _.pdf",
+      "pdf_path": "Materi pelatihan level 1 _ Basic Engine _.pdf#page=75",
+      "doc_code": "SYS-ENG-FUEL",
+      "title": "Fuel system — 5 System Engine & Materi Pelatihan Level 1",
+      "summary": "Ringkasan khusus Fuel System: menyuplai bahan bakar solar yang bersih, bertekanan, dan terukur ke ruang bakar dengan jumlah serta timing pembakaran yang tepat.",
+      "sections": [
+        {
+          "heading": "1. Ringkasan Fungsi Fuel System",
+          "content": "Mengalirkan, menyaring kotoran/air, menaikkan tekanan, dan menginjeksikan bahan bakar (fuel) secara presisi ke silinder sesuai kebutuhan beban dan putaran engine."
+        },
+        {
+          "heading": "2. Komponen & Pengecekan (Materi Level 1 & 5 System)",
+          "content": "Meliputi tank/daily tank, fuel transfer pump, primary & secondary filter/water separator, injection pump/unit injector, governor/rack, dan return line. Periksa kebocoran, posisi valve, dan kebersihan bahan bakar."
+        }
+      ],
+      "tags": [
+        "system engine",
+        "fuel system",
+        "bahan bakar",
+        "solar",
+        "injector",
+        "transfer pump",
+        "materi pelatih level 1"
+      ]
+    },
+    {
+      "id": "SE-AIR",
+      "category": "System Engine",
+      "sub_system": "Air Inlet & Exhaust system",
+      "file_name": "6. 5 System Engine (Ke2).pdf & Materi pelatihan level 1 _ Basic Engine _.pdf",
+      "pdf_path": "Materi pelatihan level 1 _ Basic Engine _.pdf#page=107",
+      "doc_code": "SYS-ENG-AIR",
+      "title": "Air Inlet & Exhaust system — 5 System Engine & Materi Pelatihan Level 1",
+      "summary": "Ringkasan khusus Air Inlet & Exhaust System: menyaring dan mengompresikan udara masuk untuk pembakaran serta menyalurkan dan meredam gas buang keluar engine.",
+      "sections": [
+        {
+          "heading": "1. Ringkasan Fungsi Air Inlet & Exhaust",
+          "content": "Sisi pemasukan udara menyaring debu, menaikkan densitas udara lewat turbocharger, dan mendinginkannya di aftercooler; sisi buang menyalurkan gas sisa pembakaran keluar melalui manifold, turbin turbo, dan muffler."
+        },
+        {
+          "heading": "2. Komponen & Pengecekan (Materi Level 1 & 5 System)",
+          "content": "Meliputi air cleaner & restriction indicator, turbocharger, aftercooler, intake/exhaust valve, exhaust manifold, dan exhaust pipe/muffler. Periksa kebocoran gas buang, kondisi filter udara, dan suhu exhaust."
+        }
+      ],
+      "tags": [
+        "system engine",
+        "air inlet",
+        "exhaust system",
+        "udara masuk",
+        "gas buang",
+        "turbocharger",
+        "air cleaner",
+        "materi pelatih level 1"
+      ]
+    },
+    {
+      "id": "SE-ELEC",
+      "category": "System Engine",
+      "sub_system": "Electrical System",
+      "file_name": "6. 5 System Engine (Ke2).pdf & Materi pelatihan level 1 _ Basic Engine _.pdf",
+      "pdf_path": "Materi pelatihan level 1 _ Basic Engine _.pdf#page=122",
+      "doc_code": "SYS-ENG-ELEC",
+      "title": "Electrical System — 5 System Engine & Materi Pelatihan Level 1",
+      "summary": "Ringkasan khusus Electrical System pada engine: menyediakan daya start awal (starting system) serta mengisi kembali baterai saat mesin berjalan (charging system) dan mendukung monitoring/kontrol.",
+      "sections": [
+        {
+          "heading": "1. Starting System & Charging System",
+          "content": "Starting system menyalurkan arus baterai ke starting motor untuk memutar engine hingga mencapai putaran start; charging system (alternator charger) mengisi ulang baterai saat engine beroperasi."
+        },
+        {
+          "heading": "2. Komponen & Pengecekan (Materi Level 1 & 5 System)",
+          "content": "Meliputi battery, battery disconnect switch, starting motor, solenoid/relay, charging alternator, wiring/terminal, serta sensor/panel kontrol engine. Periksa tegangan baterai, kekencangan terminal, dan sabuk/belt alternator."
+        }
+      ],
+      "tags": [
+        "system engine",
+        "electrical system",
+        "starting system",
+        "charging system",
+        "baterai",
+        "alternator",
+        "starter",
+        "materi pelatih level 1"
+      ]
+    },
+    {
+      "id": "BG-01",
+      "category": "Basic Generator",
+      "sub_system": "",
+      "file_name": "7. Basic Generator (Ke2).pdf",
+      "pdf_path": "7. Basic Generator (Ke2).pdf",
+      "doc_code": "BG-GEN-001",
+      "title": "File Basic Generator",
+      "summary": "Prinsip pembangkitan listrik AC, 3 syarat pembangkitan (konduktor, medan magnet, relative motion), tipe generator CAT, dan hubungan Star/Wye.",
+      "sections": [
+        {
+          "heading": "1. Prinsip & Syarat Pembangkitan",
+          "content": "Membutuhkan konduktor, medan magnet, dan gerakan relatif (relative motion) antara keduanya untuk menginduksikan tegangan AC pada stator."
+        },
+        {
+          "heading": "2. Konstruksi & Hubungan Fasa",
+          "content": "Terdiri dari main stator, main rotor, exciter, dan sistem eksitasi/AVR. Pada hubungan Star/Wye berlaku hubungan tegangan fasa-netral dan fasa-fasa."
+        }
+      ],
+      "tags": [
+        "file basic generator",
         "basic generator",
-        "sr 4",
-        "srcv",
-        "srse",
-        "srcr",
-        "pmpe",
+        "generator",
         "star",
         "wye",
-        "0.58",
-        "1.732"
+        "eksitasi",
+        "avr"
       ]
     },
     {
-      "id": "TM-03",
-      "category": "Technical Modules",
-      "icon": "cpu",
+      "id": "BG-02",
+      "category": "Basic Generator",
+      "sub_system": "",
       "file_name": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf",
-      "pdf_path": "dokumen/Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf",
-      "doc_code": "TM-EMCP-003",
-      "title": "Electronic Module Control Panel (EMCP I, II, II+, III)",
-      "summary": "Fungsi GSC, Relay Module (K1–K8), mode operasi ECS, Service Mode (OP1–OP10), kode alarm AL1–AL15, setpoint OP5, serta kode diagnostik CID/FMI.",
+      "pdf_path": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf",
+      "doc_code": "BG-EMCP-002",
+      "title": "Bab 2 Electronic Modul",
+      "summary": "Pengoperasian panel kontrol modul elektronik (EMCP/GSC), mode operasi, pembacaan alarm & shutdown, service mode, serta kode diagnostik.",
       "sections": [
         {
-          "heading": "1. Alarm Mode vs Shutdown Mode",
-          "content": "Pada Alarm Mode: lampu alarm berkedip (flashing), kode CID/FMI tampil saat tombol alarm code ditekan, dan engine tetap running serta masih bisa di-start. Pada Shutdown Mode: lampu fault shutdown menyala, kode CID/FMI tampil di upper display GSC, dan engine langsung shutdown."
+          "heading": "1. Mode Kontrol & Alarm/Shutdown",
+          "content": "Membedakan indikasi peringatan (alarm) dan penghentian proteksi (shutdown) pada modul kontrol elektronik beserta pembacaan parameter operasi."
         },
         {
-          "heading": "2. Service Mode (OP1 – OP10) & Fault Log",
-          "content": "Posisikan ECS ke OFF/RESET, tekan SERVICE MODE hingga SERV berkedip. OP1 menampilkan fault log (kapasitas maksimal 12 diagnostic; jika lebih, data lama otomatis terhapus). Untuk clearing fault log di OP4, masukkan password di OP3 terlebih dahulu lalu tahan ENTER 2 detik pada kode berkedip di OP4."
-        },
-        {
-          "heading": "3. Kode Alarm & Diagnostik Penting",
-          "content": "AL1 = High Water Temperature (setpoint OP5 – P015 pada 107 C / 225 F). CID 100 = Pressure Sensor (Engine Oil). CID 190 = Speed Sensor (Engine). FMI 2 = incorrect signal, FMI 3 = voltage above normal, FMI 4 = voltage below normal."
+          "heading": "2. Diagnostik & Service Mode",
+          "content": "Panduan membaca riwayat fault/diagnostic, memeriksa sinyal sensor, dan melakukan reset/pengecekan sesuai prosedur modul."
         }
       ],
       "tags": [
+        "bab 2 electronic modul",
+        "electronic modul",
         "emcp",
         "gsc",
-        "al1",
-        "op1",
-        "op3",
-        "op4",
-        "op5",
-        "p015",
-        "cid 100",
-        "cid 190",
-        "fmi",
-        "12 diagnostic"
+        "alarm",
+        "shutdown",
+        "cid",
+        "fmi"
       ]
     },
     {
-      "id": "TM-04",
-      "category": "Technical Modules",
-      "icon": "gauge",
+      "id": "BG-03",
+      "category": "Basic Generator",
+      "sub_system": "",
       "file_name": "Microsoft Word - Bab III Governor (1).pdf",
-      "pdf_path": "dokumen/Microsoft Word - Bab III Governor (1).pdf",
-      "doc_code": "TM-GOV-004",
-      "title": "Governor System (Mechanical, MUI 2301/2301A & EUI/ECM)",
-      "summary": "Perbandingan mechanical dan electrical governor, penyetelan Magnetic Pick Up (MPU), actuator, sensor ECM, serta mode Droop & Isochronous.",
+      "pdf_path": "Microsoft Word - Bab III Governor (1).pdf",
+      "doc_code": "BG-GOV-003",
+      "title": "Bab 3 Governor",
+      "summary": "Pengaturan kecepatan putaran engine & frekuensi (Hz), komponen governor/actuator/MPU, serta mode operasi isochronous dan droop saat paralel.",
       "sections": [
         {
-          "heading": "1. Penyetelan & Pengukuran Magnetic Pick Up (MPU)",
-          "content": "Lepas sensor MPU, bersihkan ujungnya, pasang hingga menyentuh puncak gigi ring gear, lalu putar berlawanan arah jarum jam sebesar 270 derajat (3/4 putaran) dan kencangkan locknut. Tahanan kumparan MPU normal: 100 s/d 350 ohm. Tegangan output saat running minimal 2 VAC."
+          "heading": "1. Pengendalian Putaran & Frekuensi",
+          "content": "Governor mengatur suplai bahan bakar untuk mempertahankan putaran engine (RPM) dan frekuensi listrik (Hz) sesuai perubahan beban."
         },
         {
-          "heading": "2. Operasi Paralel (Droop vs Isochronous)",
-          "content": "Mode Isochronous mempertahankan frekuensi konstan pada berbagai beban (digunakan pada operasi tunggal atau master frekuensi). Mode Droop menurunkan kecepatan/frekuensi secara proporsional terhadap kenaikan beban untuk pembagian beban stabil saat paralel multi-unit."
+          "heading": "2. Sensor MPU & Mode Droop / Isochronous",
+          "content": "Mencakup pemeriksaan sensor kecepatan (MPU), penyetelan air gap/tahanan/sinyal, serta pemilihan mode isochronous atau droop saat operasi paralel."
         }
       ],
       "tags": [
+        "bab 3 governor",
         "governor",
         "mpu",
-        "magnetic pick up",
-        "270 derajat",
-        "100-350 ohm",
-        "2 vac",
+        "frekuensi",
         "droop",
         "isochronous",
-        "2301a",
-        "ecm"
+        "paralel"
       ]
     },
     {
-      "id": "WI-01",
-      "category": "Work Instruction (WI)",
-      "icon": "wrench",
-      "file_name": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf",
-      "pdf_path": "dokumen/0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf",
-      "doc_code": "SS/WI004/ABO/012 (Rev. 02)",
-      "title": "WI PM 3000 Penggantian Coolant Radiator Genset CAT & Mitsubishi",
-      "summary": "Panduan teknis penggantian cairan pendingin radiator setiap 3.000 jam operasi (±10%) untuk mencegah kerusakan engine.",
+      "id": "MT-01",
+      "category": "Maintenance",
+      "sub_system": "",
+      "file_name": "3. Preventive Maintenance (PM) (Ke2).pdf",
+      "pdf_path": "3. Preventive Maintenance (PM) (Ke2).pdf",
+      "doc_code": "MT-PM-001",
+      "title": "Preventive Maintenance",
+      "summary": "Jadwal dan langkah perawatan pencegahan berkala berdasarkan jam operasi (running hours) untuk menjaga keandalan dan mencegah kerusakan mendadak.",
       "sections": [
         {
-          "heading": "1. Interval & Persiapan Keselamatan (LOTO)",
-          "content": "Dilakukan setiap 3.000 jam ± 10% atau prematur jika coolant terkontaminasi/drain. Stop engine, tunggu suhu air pendingin <= 50 C sebelum mengendurkan cap radiator. Pasang LOTO pada switch ECS (OFF) dan disconnecting switch battery (OFF/Open)."
+          "heading": "1. Perawatan Terencana Berbasis Jam Operasi",
+          "content": "Meliputi pemeriksaan, penyetelan, pengambilan sampel fluida, dan penggantian suku cadang/fluida berkala sesuai interval PM."
         },
         {
-          "heading": "2. Tes Proteksi Water Level (Rotary Lamp)",
-          "content": "Drain coolant hingga di bawah level low sensor water level, lalu coba start engine. Jika proteksi normal, engine tidak dapat di-start dan rotary lamp menyala."
-        },
-        {
-          "heading": "3. Syarat Air Baku, Debit & Dosis SCA",
-          "content": "Gunakan air baku (utamakan air isi ulang) dengan pH 5.5 – 9.0 dan TDS maksimal 340 ppm (340 mg/L). Debit pengisian maksimal 19 liter/menit. Dosis SCA: 5% dari total kapasitas coolant untuk CAT (Tabel 5.3.1) dan 3 liter (0.75%) untuk Mitsubishi."
-        },
-        {
-          "heading": "4. Pengisian Bertahap & Top Up Premix",
-          "content": "Hentikan pengisian saat level air 13 cm di bawah lubang pengisian, pantau 3 menit dan tambah jika turun agar udara terjebak keluar. Untuk top-up harian gunakan air premix (misal 1 galon 19 L + 0.95 L SCA)."
+          "heading": "2. Keselamatan & Pencatatan Hasil PM",
+          "content": "Terapkan LOTO sebelum bekerja, gunakan material/part sesuai spesifikasi, dan catat temuan serta pekerjaan yang telah dilakukan."
         }
       ],
       "tags": [
-        "wi",
-        "pm 3000",
-        "coolant",
-        "radiator",
-        "50 c",
-        "ph 5.5-9.0",
-        "tds 340",
-        "19 liter",
-        "sca 5%",
-        "13 cm",
-        "3 menit",
-        "ss/wi004/abo/012"
+        "preventive maintenance",
+        "pm",
+        "perawatan",
+        "running hours",
+        "loto"
       ]
     },
     {
-      "id": "WI-02",
-      "category": "Work Instruction (WI)",
-      "icon": "filter",
-      "file_name": "0924_SS_WI_ABO_FTS (1).pdf",
-      "pdf_path": "dokumen/0924_SS_WI_ABO_FTS (1).pdf",
-      "doc_code": "SS/WI009/ABO/012 (Rev. 01)",
-      "title": "WI Operasional dan Penggantian Filter FTS (Fuel Treatment Sewatama)",
-      "summary": "Urutan kerja pengoperasian harian dan penggantian elemen filter RVMF dan RVFS pada sistem Fuel Treatment Sewatama.",
+      "id": "MT-02",
+      "category": "Maintenance",
+      "sub_system": "",
+      "file_name": "Job Description Assistant Tachnician.pdf",
+      "pdf_path": "Job Description Assistant Tachnician.pdf",
+      "doc_code": "JD-ATECH-002",
+      "title": "Job Description Asisten Technician",
+      "summary": "Uraian tugas dan tanggung jawab Assistant Technician dalam pelaksanaan preventive maintenance, perbaikan, pemeriksaan komponen, dan keselamatan kerja.",
       "sections": [
         {
-          "heading": "1. Kriteria Penggantian & Isolasi LOTO",
-          "content": "Ganti elemen filter saat Differential Pressure Gauge (DPG) pada vessel RVMF atau RVFS mencapai maksimal 15 Psi. Pindahkan selector panel fuel pump ke OFF, pasang LOTO, tutup valve inlet & outlet, buang tekanan udara lewat vent valve atas, dan drain fuel vessel."
+          "heading": "1. Pelaksanaan PM & Perbaikan Teknis",
+          "content": "Membantu teknisi/supervisor dalam kegiatan pemeliharaan terjadwal maupun perbaikan komponen mekanikal/elektrikal unit pembangkit."
         },
         {
-          "heading": "2. Spesifikasi Elemen & Pemasangan Groove",
-          "content": "Vessel RVMF menggunakan elemen tipe DFO. Vessel RVFS menggunakan 2 elemen: HOCP (diameter luar 8 inch) dan HSP (diameter luar 4 inch). Pastikan dudukan dan groove bersih serta elemen duduk sempurna agar tidak terjadi bypass/penyaringan tidak maksimal."
-        },
-        {
-          "heading": "3. Pengoperasian & Frekuensi VSD",
-          "content": "Setelah ganti filter, isi vessel perlahan (VSD minimal 24 Hz jika memakai pompa) dengan vent valve terbuka sampai penuh lalu buka valve outlet. Pada operasi harian: buka valve inlet & outlet, jalankan pompa VSD minimal 25 Hz, dan lakukan drain air di tabung 1 & 2 sebanyak 1x per hari."
+          "heading": "2. Alat Kerja, K3 & Laporan Pekerjaan",
+          "content": "Menjaga kerapihan tools/area kerja, mematuhi prosedur K3/LOTO, serta melaporkan kondisi komponen dan hasil pekerjaan secara akurat."
         }
       ],
       "tags": [
-        "wi",
-        "fts",
+        "job description asisten technician",
+        "assistant technician",
+        "asisten teknisi",
+        "maintenance",
+        "tugas"
+      ]
+    },
+    {
+      "id": "MT-03",
+      "category": "Maintenance",
+      "sub_system": "",
+      "file_name": "9. Troubleshooting Log (Ke2).pdf",
+      "pdf_path": "9. Troubleshooting Log (Ke2).pdf",
+      "doc_code": "MT-TS-003",
+      "title": "Troubleshooting",
+      "summary": "Pencatatan gejala gangguan dan langkah pelacakan masalah teknis secara sistematis pada unit pembangkit sebelum dan sesudah perbaikan.",
+      "sections": [
+        {
+          "heading": "1. Pencatatan Gejala & Kondisi Operasi",
+          "content": "Dokumentasikan waktu kejadian, beban, kode alarm/indikasi, dan perubahan parameter sebelum terjadinya gangguan."
+        },
+        {
+          "heading": "2. Isolasi Penyebab & Verifikasi",
+          "content": "Lakukan pengecekan berurutan dari yang paling sederhana/visual hingga sistem terkait, lalu verifikasi normalnya unit setelah perbaikan."
+        }
+      ],
+      "tags": [
+        "troubleshooting",
+        "gangguan",
+        "pelacakan masalah",
+        "alarm",
+        "overheat",
+        "sulit start"
+      ]
+    },
+    {
+      "id": "MT-04",
+      "category": "Maintenance",
+      "sub_system": "",
+      "file_name": "8. Contamination Control (Ke2).pdf",
+      "pdf_path": "8. Contamination Control (Ke2).pdf",
+      "doc_code": "MT-CC-004",
+      "title": "Contamination Control",
+      "summary": "Pengendalian kontaminan (debu, air, partikel asing, dan tercampurnya fluida) pada bahan bakar, pelumas, dan sistem pendingin.",
+      "sections": [
+        {
+          "heading": "1. Sumber & Dampak Kontaminasi",
+          "content": "Kontaminan masuk melalui wadah terbuka, selang/corong kotor, kondensasi air, atau penggantian filter yang kurang bersih sehingga mempercepat keausan."
+        },
+        {
+          "heading": "2. Praktik Pengendalian di Lapangan",
+          "content": "Gunakan wadah/corong bersih berlabel khusus, tutup rapat penyimpanan fluida, lakukan drain berkala, dan pastikan pemasangan filter tepat."
+        }
+      ],
+      "tags": [
+        "contamination control",
+        "kontaminasi",
+        "fluida",
+        "air",
+        "debu",
         "filter",
-        "dpg",
-        "15 psi",
-        "rvmf",
-        "rvfs",
-        "dfo",
-        "hocp",
-        "hsp",
-        "vsd",
-        "24 hz",
-        "25 hz",
-        "ss/wi009/abo/012"
+        "oli",
+        "solar"
+      ]
+    },
+    {
+      "id": "PN-01",
+      "category": "Part Number",
+      "sub_system": "",
+      "file_name": "PART BOOK YAS.pdf",
+      "pdf_path": "PART BOOK YAS.pdf",
+      "doc_code": "PB-YAS-001",
+      "title": "Part Book Yas",
+      "summary": "Katalog suku cadang dan gambar letak komponen Caterpillar 3516 Generator Set seri YAS. Gunakan kolom pencarian Part Number di bawah untuk langsung melihat halaman & letak komponen.",
+      "sections": [
+        {
+          "heading": "1. Penelusuran Part Number & Letak Komponen",
+          "content": "Gunakan pencarian Part Number atau nama komponen (misalnya: gasket oil drain turbo, cylinder block, oil filter, aftercooler) untuk melihat nomor part, kelompok letak komponen, dan pratinjau halaman PDF."
+        },
+        {
+          "heading": "2. Kelengkapan Data Pemesanan Suku Cadang",
+          "content": "Pastikan mencocokkan Serial Number unit, Part Number, dan deskripsi komponen sebelum pengajuan pengadaan atau penggantian."
+        }
+      ],
+      "tags": [
+        "part book yas",
+        "part number",
+        "yas",
+        "katalog part",
+        "komponen",
+        "gasket oil drain turbo",
+        "turbo"
+      ]
+    },
+    {
+      "id": "PN-02",
+      "category": "Part Number",
+      "sub_system": "",
+      "file_name": "Part Book Seri YAT.pdf",
+      "pdf_path": "Part Book Seri YAT.pdf",
+      "doc_code": "PB-YAT-002",
+      "title": "Part Book Yat",
+      "summary": "Katalog suku cadang dan gambar letak komponen Caterpillar seri YAT. Gunakan kolom pencarian Part Number di bawah untuk langsung melihat halaman & letak komponen.",
+      "sections": [
+        {
+          "heading": "1. Penelusuran Part Number Seri YAT",
+          "content": "Cari kode part atau nama komponen untuk menemukan posisi komponen, kelompok rakitan, dan membuka pratinjau halaman buku suku cadang seri YAT."
+        },
+        {
+          "heading": "2. Verifikasi Komponen & Letak Pemasangan",
+          "content": "Periksa susunan gasket, seal, pipa, dan rakitan terkait agar pemasangan presisi dan bebas kebocoran."
+        }
+      ],
+      "tags": [
+        "part book yat",
+        "part number",
+        "yat",
+        "katalog part",
+        "komponen",
+        "gasket oil drain turbo",
+        "turbo"
       ]
     }
   ],
   "offline_qa": [
     {
-      "id": "QA-01",
-      "category": "EMCP & Alarm",
-      "keywords": [
-        "al1",
-        "high water temperature",
-        "suhu air tinggi",
-        "shutdown",
-        "op5",
-        "p015",
-        "107"
-      ],
-      "question": "Muncul kode AL1 di upper display GSC dan unit shutdown, apa artinya?",
-      "answer": "AL1 adalah kode shutdown High Water Temperature. Suhu air pendingin engine mencapai batas setpoint high water jacket (107 °C / 225 °F pada OP5 – P015), sehingga GSC memutus operasi (shutdown) engine dan menampilkan AL1.",
-      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
-    },
-    {
-      "id": "QA-02",
-      "category": "EMCP & Alarm",
-      "keywords": [
-        "alarm mode",
-        "shutdown mode",
-        "bedanya alarm dan shutdown",
-        "flashing"
-      ],
-      "question": "Apa perbedaan respons GSC saat Alarm Mode dibanding Shutdown Mode?",
-      "answer": "Pada Alarm Mode: lampu alarm berkedip (flashing), kode CID/FMI muncul saat tombol alarm code ditekan, dan engine tetap running serta masih bisa di-start. Pada Shutdown Mode: lampu fault shutdown menyala aktif, kode CID/FMI langsung tampil di upper display, dan engine langsung shutdown.",
-      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
-    },
-    {
-      "id": "QA-03",
-      "category": "EMCP & Diagnostic",
-      "keywords": [
-        "memori fault log",
-        "12 diagnostic",
-        "batas diagnostic",
-        "terhapus"
-      ],
-      "question": "Berapa kapasitas maksimal fault log di GSC dan apa yang terjadi jika penuh?",
-      "answer": "Memori GSC menampung maksimal 12 diagnostic code. Jika jumlah fault melebihi 12, diagnostic code yang tersimpan paling awal akan terhapus otomatis.",
-      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
-    },
-    {
-      "id": "QA-04",
-      "category": "EMCP & Service Mode",
-      "keywords": [
-        "service mode",
-        "op1",
-        "op3",
-        "op4",
-        "hapus fault",
-        "clearing",
-        "password"
-      ],
-      "question": "Bagaimana cara melihat fault log (OP1) dan menghapusnya (OP4) di EMCP?",
-      "answer": "Posisikan ECS ke OFF/RESET, tekan tombol SERVICE MODE hingga muncul SERV berkedip dan OP1 di layar bawah. Tekan SELECT lalu SCROLL RIGHT untuk membaca fault log. Untuk menghapus di OP4, masukkan password terlebih dahulu di menu OP3, masuk ke OP4, pilih kode hingga berkedip, lalu tekan dan tahan ENTER selama 2 detik.",
-      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
-    },
-    {
-      "id": "QA-05",
-      "category": "EMCP & Diagnostic",
-      "keywords": [
-        "cid 100",
-        "cid 190",
-        "fmi",
-        "oil pressure",
-        "speed sensor"
-      ],
-      "question": "Apa arti kode diagnostik CID 100 dan CID 190 pada EMCP II+?",
-      "answer": "CID 100 adalah Pressure Sensor (Engine Oil) dan CID 190 adalah Speed Sensor (Engine). Keterangan FMI: FMI 2 = incorrect signal, FMI 3 = voltage above normal, FMI 4 = voltage below normal.",
-      "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
-    },
-    {
-      "id": "QA-06",
-      "category": "Governor & MPU",
-      "keywords": [
-        "mpu",
-        "magnetic pick up",
-        "air gap",
-        "270",
-        "350 ohm",
-        "2 vac"
-      ],
-      "question": "Berapa standar air gap, tahanan, dan tegangan output Magnetic Pick Up (MPU)?",
-      "answer": "Air gap MPU disetel dengan memutar sensor hingga menyentuh puncak gigi ring gear lalu diputar balik berlawanan jarum jam sebesar 270° (3/4 putaran) dan dikunci locknut. Tahanan normal kumparan 100 s/d 350 ohm, dengan tegangan output saat engine running minimal 2 VAC.",
-      "reference_file": "Microsoft Word - Bab III Governor (1).pdf"
-    },
-    {
-      "id": "QA-07",
-      "category": "WI FTS",
+      "id": "QA-FTS-01",
+      "category": "Work Instruction (WI) — FTS",
       "keywords": [
         "dpg",
         "15 psi",
-        "ganti filter fts",
+        "ganti filter",
         "rvmf",
-        "rvfs"
+        "rvfs",
+        "fts"
       ],
-      "question": "Kapan filter FTS (RVMF dan RVFS) wajib diganti?",
-      "answer": "Elemen filter wajib diganti apabila Differential Pressure Gauge (DPG) pada masing-masing vessel (RVMF maupun RVFS) sudah mencapai angka maksimal 15 Psi.",
-      "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"
+      "question": "Kapan elemen filter pada vessel RVMF dan RVFS di sistem FTS wajib diganti?",
+      "answer": "• Batas ganti filter: saat Differential Pressure Gauge (DPG) pada vessel RVMF atau RVFS mencapai maksimal 15 Psi.\n• Isolasi & LOTO: matikan pompa, pasang LOTO, tutup valve inlet dan outlet, buang udara lewat vent valve, lalu drain vessel.\n• Elemen filter: RVMF memakai tipe DFO; RVFS memakai HOCP (OD 8 inch) dan HSP (OD 4 inch) yang harus duduk rata di groove.",
+      "reference_file": "0924_SS_WI_ABO_FTS (1).pdf (SS/WI009/ABO/012)"
     },
     {
-      "id": "QA-08",
-      "category": "WI FTS",
-      "keywords": [
-        "dfo",
-        "hocp",
-        "hsp",
-        "8 inch",
-        "4 inch",
-        "groove"
-      ],
-      "question": "Apa tipe elemen filter pada RVMF & RVFS dan apa dampaknya jika terganjal di groove?",
-      "answer": "RVMF menggunakan elemen tipe DFO. RVFS berisi dua elemen: HOCP (diameter luar 8 inch) dan HSP (diameter luar 4 inch). Jika filter tidak duduk rata di groove atau terganjal kotoran, penyaringan tidak maksimal dan performa FTS turun drastis.",
-      "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"
-    },
-    {
-      "id": "QA-09",
-      "category": "WI FTS",
+      "id": "QA-FTS-02",
+      "category": "Work Instruction (WI) — FTS",
       "keywords": [
         "vsd",
         "24 hz",
         "25 hz",
-        "valve outlet",
-        "drain harian fts"
+        "drain air",
+        "fts",
+        "operasi harian"
       ],
-      "question": "Berapa setting VSD pompa FTS dan prosedur operasi hariannya?",
-      "answer": "Saat pengisian vessel setelah ganti filter (bila tanpa tekanan gravitasi), set VSD pompa minimal 24 Hz. Saat operasi harian, buka valve inlet & outlet dan set VSD minimal 25 Hz. Pastikan valve outlet terbuka ke tangki harian agar tekanan vessel tidak melebihi batas desain, serta lakukan drain air di tabung 1 & 2 sebanyak 1x per hari.",
-      "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"
+      "question": "Berapa batas frekuensi VSD dan rutinitas drain air harian pada operasi FTS?",
+      "answer": "• Pengisian vessel setelah ganti filter: jalankan VSD minimal 24 Hz agar pengisian berlangsung perlahan dan aman.\n• Operasi harian FTS: jalankan VSD minimal 25 Hz.\n• Drain air: lakukan drain air pada tabung 1 dan tabung 2 sebanyak 1 kali per hari.",
+      "reference_file": "0924_SS_WI_ABO_FTS (1).pdf (SS/WI009/ABO/012)"
     },
     {
-      "id": "QA-10",
-      "category": "WI PM 3000 Radiator",
+      "id": "QA-PM3-01",
+      "category": "Work Instruction (WI) — PM3 Coolant",
       "keywords": [
+        "pm3",
         "pm 3000",
         "3000 jam",
         "50 c",
+        "50°c",
         "tutup radiator",
         "cap radiator"
       ],
-      "question": "Kapan PM 3000 coolant radiator dilakukan dan syarat suhu membuka cap radiator?",
-      "answer": "PM 3000 dilaksanakan setiap 3.000 jam operasi (± 10%) atau prematur bila terjadi kontaminasi/drain coolant. Cap radiator hanya boleh dibuka saat engine stop dan suhu air pendingin sudah <= 50 °C.",
-      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"
+      "question": "Kapan pergantian coolant radiator (PM3) dilakukan dan berapa batas suhu membuka tutup radiator?",
+      "answer": "• Interval penggantian: setiap 3.000 jam operasi (± 10%), atau lebih awal bila terjadi kontaminasi atau drain coolant.\n• Syarat buka cap radiator: pastikan engine dalam kondisi stop, pasang LOTO, dan suhu air pendingin sudah <= 50 °C.",
+      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf (SS/WI004/ABO/012)"
     },
     {
-      "id": "QA-11",
-      "category": "WI PM 3000 Radiator",
+      "id": "QA-PM3-02",
+      "category": "Work Instruction (WI) — PM3 Coolant",
       "keywords": [
+        "air baku",
         "ph",
         "tds",
         "340 ppm",
-        "19 liter",
+        "19 l",
         "sca",
-        "air baku"
+        "5%",
+        "water level",
+        "13 cm"
       ],
-      "question": "Apa syarat kualitas air baku, debit pengisian, dan dosis SCA pada PM 3000?",
-      "answer": "Air baku (utamakan air isi ulang) wajib memiliki pH 5.5 – 9.0 dan TDS maksimal 340 ppm (340 mg/L). Debit pengisian maksimal 19 liter/menit. Dosis SCA adalah 5% dari total kapasitas coolant untuk engine CAT (Tabel 5.3.1) dan 3 liter (0.75%) untuk engine Mitsubishi.",
-      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"
+      "question": "Apa syarat air baku, debit pengisian, dosis SCA, dan batas pengisian coolant radiator?",
+      "answer": "• Kualitas air baku: pH 5.5–9.0 dan TDS maksimal 340 ppm.\n• Debit pengisian: maksimal 19 L/menit.\n• Dosis SCA: 5% dari total kapasitas coolant CAT (atau 3 L untuk unit Mitsubishi).\n• Batas level & tes: hentikan pengisian 13 cm di bawah lubang isi, tunggu 3 menit, lalu uji alarm dan rotary lamp low water level.",
+      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf (SS/WI004/ABO/012)"
     },
     {
-      "id": "QA-12",
-      "category": "WI PM 3000 Radiator",
+      "id": "QA-PM3-03",
+      "category": "Work Instruction (WI) — PM3 Coolant",
       "keywords": [
-        "13 cm",
-        "3 menit",
-        "3516 ta",
+        "kapasitas coolant",
+        "3516",
         "480",
-        "24 liter",
-        "kapasitas"
+        "393",
+        "473",
+        "448",
+        "345",
+        "sca liter",
+        "tabel 5.3.1"
       ],
-      "question": "Bagaimana prosedur pengisian agar udara tidak terjebak & berapa kapasitas 3516 TA Open?",
-      "answer": "Hentikan pengisian saat level coolant 13 cm di bawah lubang pengisian, pantau selama 3 menit, dan tambahkan air jika permukaan turun agar udara keluar. Untuk CAT 3516 TA (YAS) Open 1825 kVA (Original CAT), kapasitasnya 233 L (engine) + 247 L (radiator) = 480 L total dengan 24 L SCA.",
-      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"
+      "question": "Berapa total kapasitas coolant dan dosis SCA untuk unit genset pada Tabel 5.3.1?",
+      "answer": "• CAT 3516 TA (YAS) Open / CMD, ZAL, 25Z: total 480 L, SCA 24 L.\n• CAT 3516 TA (YAS) Container: 393 L / SCA 20 L (ORCA 6 Row) atau 473 L / SCA 24 L (AAI 9 Row).\n• CAT 3516 BTA (YAT) Container: 448 L / SCA 22 L (AC Rad 115 L, AC SCA 6 L); Open (FDN, 7RN): 480 L / SCA 24 L.\n• CAT 3516 BHD (YAW): total 448 L / SCA 22 L (AC Rad 130 L, AC SCA 7 L).\n• SR-16PTA Mits Container: total 345 L, SCA 3 L (Open: SCA 3 L).",
+      "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf (Tabel 5.3.1)"
     },
     {
-      "id": "QA-13",
-      "category": "Basic Generator",
+      "id": "QA-RULES-01",
+      "category": "Rules Perusahaan & HSE",
       "keywords": [
-        "syarat ac generator",
-        "star",
-        "wye",
-        "0.58",
-        "1.732",
-        "tegangan fasa"
+        "golden rules",
+        "loto",
+        "stop work",
+        "apd",
+        "keselamatan",
+        "hse"
       ],
-      "question": "Apa 3 syarat pembangkitan AC Generator dan rumus tegangan hubungan Star (Wye)?",
-      "answer": "Tiga syarat mutlak AC generator: 1) Konduktor (main stator), 2) Magnetic Field (main rotor tereksitasi), dan 3) Relative Motion (putaran prime mover). Pada hubungan Star/Wye: Vp-n = 0.58 × Vp-p dan Vp-p = 1.732 × Vp-n.",
-      "reference_file": "7. Basic Generator (Ke2).pdf"
+      "question": "Apa inti ketentuan Golden Rules dan hak penghentian pekerjaan (Stop Work Authority) di lapangan?",
+      "answer": "• Pengendalian bahaya utama: kepatuhan mutlak pada Golden Rules termasuk LOTO, area bertegangan/ketinggian, dan APD yang sesuai.\n• Stop Work Authority: setiap pekerja berhak dan wajib menghentikan pekerjaan jika menemukan kondisi tidak aman atau bahaya yang belum terkendali.",
+      "reference_file": "Golden Rules 2021.pdf"
     },
     {
-      "id": "QA-14",
-      "category": "Basic Engine",
+      "id": "QA-RULES-02",
+      "category": "Rules Perusahaan & Job Desk",
+      "keywords": [
+        "peraturan perusahaan",
+        "2026",
+        "2028",
+        "tp genset operator",
+        "asisten operator",
+        "asop"
+      ],
+      "question": "Apa perbedaan peran utama TP Genset Operator dan Assistant Operator (Asop)?",
+      "answer": "• TP Genset Operator: melaksanakan pembelajaran terarah di bawah bimbingan operator senior/trainer, patrol check, pencatatan parameter, dan wajib melapor ke operator/shift leader sebelum bertindak lanjut.\n• Assistant Operator (Asop): membantu pengoperasian genset & peralatan pendukung sesuai SOP/WI, mencatat DIR/DAR, memonitor anomali, dan mendukung PM level 1 & 3.",
+      "reference_file": "E-Book Peraturan Perusahaan 2026-2028.pdf, Job Desk.TP Genset Operator.pdf & Job Description Assistant Operator Genset.pdf"
+    },
+    {
+      "id": "QA-OPR-01",
+      "category": "Basic Operator — Pengoperasian Genset",
+      "keywords": [
+        "pre-start",
+        "warming up",
+        "cooling down",
+        "shutdown",
+        "emergency stop",
+        "pengoperasian genset"
+      ],
+      "question": "Bagaimana urutan cooling down dan shutdown genset yang benar?",
+      "answer": "• Turunkan beban secara bertahap dan lepas breaker.\n• Jalankan cooling down tanpa beban selama 3–5 menit sebelum memutar ke posisi STOP.\n• Tombol Emergency Stop hanya digunakan untuk kondisi bahaya darurat.",
+      "reference_file": "1. Pengoperasian Genset (Ke2).pdf"
+    },
+    {
+      "id": "QA-OPR-02",
+      "category": "Basic Operator — Power Plant & Paralel",
+      "keywords": [
+        "paralel",
+        "syarat paralel",
+        "governor",
+        "avr",
+        "kw",
+        "kvar",
+        "busbar",
+        "power plant"
+      ],
+      "question": "Apa 4 syarat paralel genset dan fungsi Governor vs AVR?",
+      "answer": "• 4 syarat paralel: tegangan, frekuensi, urutan fasa, dan sudut fasa harus sama.\n• Governor: mengatur beban aktif (kW) dan putaran/frekuensi.\n• AVR: mengatur tegangan terminal dan pembagian beban reaktif (kVAR).",
+      "reference_file": "2. Power Plant (ke2).pdf"
+    },
+    {
+      "id": "QA-OPR-03",
+      "category": "Basic Operator — DAR & Condition Monitoring",
+      "keywords": [
+        "dar",
+        "daily activity report",
+        "condition monitoring",
+        "running hours",
+        "kwh",
+        "patrol check"
+      ],
+      "question": "Apa saja yang dicatat pada DAR dan dipantau pada Condition Monitoring?",
+      "answer": "• DAR: mencatat running hours/hour meter, produksi kWh, transfer fuel/flowmeter, penambahan oli & coolant, serta waktu, beban, alarm, dan tindakan saat gangguan.\n• Condition Monitoring: memantau tekanan oli, suhu water jacket & exhaust, tegangan/arus/frekuensi, kebocoran, vibrasi, suara abnormal, dan restriksi filter.",
+      "reference_file": "DAR.pdf & 4. Condition Monitoring (Ke2).pdf"
+    },
+    {
+      "id": "QA-ENG-01",
+      "category": "Basic Engine — Siklus & Komponen",
       "keywords": [
         "4 langkah",
-        "5 sistem",
+        "four stroke",
         "intake",
         "compression",
         "power",
         "exhaust",
         "basic engine"
       ],
-      "question": "Sebutkan 4 langkah kerja diesel dan 5 sistem utama pada Basic Engine!",
-      "answer": "Empat langkah diesel engine: Intake, Compression, Power, dan Exhaust. Lima sistem utama: 1) Sistem Pelumas, 2) Sistem Pendingin, 3) Sistem Bahan Bakar, 4) Sistem Udara Masuk & Gas Buang, 5) Sistem Start Unit & Pengisian Battery.",
-      "reference_file": "Training Basic Engine (Komponen Komponen).pdf"
+      "question": "Sebutkan 4 langkah siklus mesin diesel dan komponen utamanya?",
+      "answer": "• 4 langkah: (1) Intake (isap udara), (2) Compression (kompresi udara bertekanan & panas), (3) Power (injeksi bahan bakar & pembakaran mendorong piston), (4) Exhaust (buang gas sisa).\n• Komponen utama: cylinder block, liner, piston, crankshaft, camshaft, valve train, dan turbocharger.",
+      "reference_file": "5. Basic Engine (Ke2).pdf"
     },
     {
-      "id": "QA-15",
-      "category": "Basic Operator",
+      "id": "QA-SYS-01",
+      "category": "System Engine — Cooling & Lubrication",
       "keywords": [
-        "cooling down",
-        "warming up",
-        "pre-start",
-        "dar",
-        "serah terima shift"
-      ],
-      "question": "Apa langkah wajib operator sebelum start dan sebelum mematikan genset secara normal?",
-      "answer": "Sebelum start: lakukan pre-start check (level oli, coolant, bahan bakar, baterai, pastikan LOTO terlepas). Sebelum normal stop: turunkan beban bertahap, lepas breaker, lakukan cooling down tanpa beban 3–5 menit sebelum posisi ECS STOP.",
-      "reference_file": "1. Pengoperasian Genset.pdf"
-    },
-    {
-      "id": "QA-16",
-      "category": "Basic Engine",
-      "keywords": [
-        "komponen utama engine",
-        "piston",
-        "crankshaft",
-        "camshaft",
-        "cylinder liner",
-        "flywheel"
-      ],
-      "question": "Apa saja komponen utama struktur mekanikal pada Basic Engine?",
-      "answer": "Komponen utama mekanikal diesel engine meliputi: Cylinder Block & Cylinder Liner, Cylinder Head beserta mekanisme katup (Valve, Rocker Arm, Push Rod, Camshaft), Piston beserta Compression & Oil Ring, Connecting Rod, Crankshaft, Main & Thrust Bearing, Vibration Damper, Flywheel + Ring Gear, serta Oil Pan.",
-      "reference_file": "Training Basic Engine (Komponen Komponen).pdf"
-    },
-    {
-      "id": "QA-17",
-      "category": "Basic Engine",
-      "keywords": [
-        "fungsi sistem pelumas",
-        "fungsi oli",
+        "cooling system",
+        "lubrication system",
         "piston cooling jet",
-        "pelumasan"
+        "thermostat",
+        "water pump",
+        "oil filter"
       ],
-      "question": "Apa fungsi utama Sistem Pelumas (Lubricating System) pada diesel engine?",
-      "answer": "Sistem pelumas berfungsi mengurangi gesekan antar komponen bergerak (bearing, liner, camshaft), mendinginkan bagian dalam mesin (termasuk melalui piston cooling jet), membersihkan gram/kotoran menuju filter, serta membantu penyekatan antara ring piston dan dinding liner.",
-      "reference_file": "Training Basic Engine (Komponen Komponen).pdf"
+      "question": "Apa fungsi dan komponen utama Cooling System serta Lubrication System?",
+      "answer": "• Cooling System: menyerap dan membuang panas lewat water jacket, water pump, thermostat/regulator, radiator/heat exchanger, dan aftercooler.\n• Lubrication System: melumasi bagian bergerak, mendinginkan (termasuk piston cooling jet), dan menyaring kotoran lewat oil pan, oil pump, bypass/regulating valve, oil cooler, dan oil filter.",
+      "reference_file": "6. 5 System Engine (Ke2).pdf & Materi pelatihan level 1 _ Basic Engine _.pdf"
+    },
+    {
+      "id": "QA-SYS-02",
+      "category": "System Engine — Fuel, Air/Exhaust & Electrical",
+      "keywords": [
+        "fuel system",
+        "air inlet",
+        "exhaust system",
+        "electrical system",
+        "starting",
+        "charging",
+        "turbocharger"
+      ],
+      "question": "Bagaimana ringkasan Fuel System, Air Inlet & Exhaust System, serta Electrical System pada engine?",
+      "answer": "• Fuel System: menyuplai solar bersih, bertekanan, dan terukur ke ruang bakar melalui tank, transfer pump, filter/water separator, injection pump/injector, dan governor.\n• Air Inlet & Exhaust: menyaring & menaikkan densitas udara (air cleaner, turbocharger, aftercooler) serta membuang gas sisa (manifold, turbin, muffler).\n• Electrical System: Starting System memutar starter motor dari baterai; Charging System mengisi kembali baterai saat engine jalan.",
+      "reference_file": "6. 5 System Engine (Ke2).pdf & Materi pelatihan level 1 _ Basic Engine _.pdf"
+    },
+    {
+      "id": "QA-GEN-01",
+      "category": "Basic Generator — Pembangkitan & EMCP",
+      "keywords": [
+        "generator",
+        "3 syarat pembangkitan",
+        "star",
+        "wye",
+        "emcp",
+        "gsc",
+        "al1",
+        "alarm",
+        "shutdown"
+      ],
+      "question": "Apa 3 syarat pembangkitan listrik AC, hubungan Star/Wye, dan arti alarm AL1?",
+      "answer": "• 3 syarat pembangkitan AC: konduktor, medan magnet, dan gerakan relatif (relative motion).\n• Generator: terdiri dari main stator, main rotor, exciter, dan AVR dengan hubungan fasa Star/Wye.\n• Kode AL1 di GSC: shutdown High Water Temperature (suhu air pendingin mencapai setpoint tinggi, misal 107 °C / 225 °F pada OP5 – P015).",
+      "reference_file": "7. Basic Generator (Ke2).pdf & Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"
+    },
+    {
+      "id": "QA-GOV-01",
+      "category": "Basic Generator — Governor & MPU",
+      "keywords": [
+        "governor",
+        "mpu",
+        "magnetic pick up",
+        "270",
+        "350 ohm",
+        "2 vac",
+        "droop",
+        "isochronous"
+      ],
+      "question": "Bagaimana penyetelan & nilai standar MPU serta perbedaan mode Isochronous dan Droop?",
+      "answer": "• Penyetelan MPU: putar sensor hingga menyentuh puncak gigi ring gear, lalu putar balik berlawanan jarum jam 270° (3/4 putaran) dan kunci locknut.\n• Nilai standar MPU: tahanan kumparan 100–350 ohm, output saat running minimal 2 VAC.\n• Mode Governor: Isochronous menjaga frekuensi tetap konstan; Droop membagi beban aktif (kW) antar unit saat paralel.",
+      "reference_file": "Microsoft Word - Bab III Governor (1).pdf"
+    },
+    {
+      "id": "QA-MNT-01",
+      "category": "Maintenance — PM, Kontaminasi & Troubleshooting",
+      "keywords": [
+        "pm",
+        "preventive maintenance",
+        "contamination control",
+        "kontaminasi",
+        "troubleshooting",
+        "asisten technician"
+      ],
+      "question": "Apa langkah utama pada Contamination Control dan alur Troubleshooting?",
+      "answer": "• Contamination Control: cegah masuknya debu, air, kotoran, atau salah campur fluida dengan wadah/corong bersih berlabel, tutup rapat, drain berkala, dan pemasangan filter yang benar.\n• Troubleshooting: catat waktu, beban, alarm, dan perubahan parameter; isolasi penyebab dari pemeriksaan sederhana/visual hingga sistem terkait, lalu verifikasi hasil perbaikan.",
+      "reference_file": "3. Preventive Maintenance (PM) (Ke2).pdf, 8. Contamination Control (Ke2).pdf, 9. Troubleshooting Log (Ke2).pdf & Job Description Assistant Tachnician.pdf"
+    },
+    {
+      "id": "QA-PART-01",
+      "category": "Part Number — YAS & YAT",
+      "keywords": [
+        "part number",
+        "yas",
+        "yat",
+        "gasket oil drain turbo",
+        "oil drain",
+        "turbo",
+        "part book"
+      ],
+      "question": "Bagaimana cara mencari Part Number dan letak komponen pada Part Book YAS & YAT?",
+      "answer": "• Buka tab Database Dokumen & WI -> pilih kategori Part Number (atau ketik langsung di Asisten).\n• Masukkan nama komponen atau nomor part (contoh: 'gasket oil drain turbo', 'oil drain', 'turbo', atau '240-6652').\n• Hasil menampilkan nomor part, nama komponen, kelompok letak, serta tautan/pratinjau halaman di PART BOOK YAS.pdf atau Part Book Seri YAT.pdf.",
+      "reference_file": "PART BOOK YAS.pdf & Part Book Seri YAT.pdf"
     }
   ],
   "coolant_table": [
