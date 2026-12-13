@@ -364,6 +364,18 @@
     }
     .sec-block h4 { color: var(--gold); font-size: 13px; margin-bottom: 5px; }
     .sec-block p { font-size: 12.5px; line-height: 1.5; color: #E2E8F0; }
+    .pdf-viewer-box {
+      margin-top: 12px; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; background: #071120;
+    }
+    .pdf-viewer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 12px; background: #091526; border-bottom: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; color: var(--gold);
+    }
+    .pdf-viewer-frame {
+      width: 100%; height: 420px; border: none; background: #fff; display: block;
+    }
 
     /* DEV PANEL */
     .dev-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -504,6 +516,55 @@
           <div class="mode-toggle">
             <button id="btnModeOnline" class="mode-btn active-online" onclick="setAiMode('online')">● ONLINE</button>
             <button id="btnModeOffline" class="mode-btn" onclick="setAiMode('offline')">● OFFLINE</button>
+          </div>
+        </div>
+
+        <div id="onlineConfigPanel" style="background:rgba(9,21,38,0.92);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <div id="liveConnStatus" style="font-size:12px;font-weight:800;color:var(--cyan);">Koneksi Online: Belum Dikonfigurasi</div>
+              <div style="font-size:11px;color:var(--text-muted);">Mendukung Gemini API langsung, proxy/backend endpoint kustom, serta sinkronisasi database cloud.</div>
+            </div>
+            <button type="button" class="btn-sm cyan" onclick="toggleOnlineConfig()">⚙️ Atur Koneksi API</button>
+          </div>
+          <div id="onlineConfigForm" class="hidden" style="border-top:1px solid var(--border);padding-top:10px;margin-top:8px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+              <div class="form-group" style="margin-bottom:8px;">
+                <label>Mode / Provider AI</label>
+                <select id="cfgAiProvider" class="form-control" onchange="onProviderChange()">
+                  <option value="gemini">Gemini API (Langsung)</option>
+                  <option value="custom">Endpoint / Backend Kustom (POST JSON)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <label>Model Gemini</label>
+                <input type="text" id="cfgAiModel" class="form-control" placeholder="gemini-2.5-flash" />
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <label>API Key / Bearer Token</label>
+                <input type="password" id="cfgAiKey" class="form-control" placeholder="Tempel API Key atau token..." />
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <label>Custom Endpoint URL (Opsional)</label>
+                <input type="text" id="cfgAiEndpoint" class="form-control" placeholder="https://.../api/chat" />
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;border-top:1px dashed var(--border);padding-top:10px;margin-top:4px;">
+              <div class="form-group" style="margin-bottom:8px;">
+                <label>URL Sinkronisasi Database Cloud (GET/POST JSON)</label>
+                <input type="text" id="cfgSyncUrl" class="form-control" placeholder="https://.../api/sipandu-db" />
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <label>Sync Auth Token (Opsional)</label>
+                <input type="password" id="cfgSyncToken" class="form-control" placeholder="Token sinkronisasi DB..." />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn-sm gold" onclick="saveOnlineSettings()">💾 Simpan Pengaturan</button>
+              <button type="button" class="btn-sm cyan" onclick="testOnlineConnection()">🔌 Tes Koneksi AI</button>
+              <button type="button" class="btn-sm" onclick="pullCloudDatabase()">☁️ Tarik DB Cloud</button>
+              <button type="button" class="btn-sm" onclick="pushCloudDatabase()">☁️ Kirim DB ke Cloud</button>
+            </div>
           </div>
         </div>
 
@@ -724,12 +785,19 @@
           <button class="btn-sm" onclick="closeModal()">✕ Tutup</button>
         </div>
       </div>
+      <div id="mPdfViewer" class="pdf-viewer-box hidden">
+        <div class="pdf-viewer-bar">
+          <span>Pratinjau Dokumen PDF (Langsung di Layar)</span>
+          <button type="button" class="btn-sm" onclick="togglePdfViewer(false)">Sembunyikan PDF</button>
+        </div>
+        <iframe id="mPdfFrame" class="pdf-viewer-frame" title="Pratinjau PDF"></iframe>
+      </div>
       <div id="mSections" style="margin-top:12px;"></div>
     </div>
   </div>
 
   <script>
-    const DEFAULT_DB = {"app_meta": {"title": "SIPANDU PLTD", "subtitle": "SISTEM PANDUAN CERDAS", "company": "PT Sumberdaya Sewatama", "site": "PLTD Tarakan", "credit": "by Rayhan Hidayat", "version": "2.1.0"}, "credentials": {"operator": {"user": "PLTD", "pass": "Operator", "role": "Operator", "access": "Read & AI Q&A"}, "trainer": {"user": "PLTD", "pass": "Trainer", "role": "Trainer", "access": "Read & Training Mode"}, "developer": {"user": "Rayhan", "pass": "4000555", "role": "Developer", "access": "All Access (CRUD Database & Format)"}}, "documents": [{"id": "BO-01", "category": "Basic Operator", "icon": "book", "file_name": "1. Pengoperasian Genset (Ke2).pdf", "pdf_path": "1. Pengoperasian Genset (Ke2).pdf", "doc_code": "BO-OPR-001", "title": "Pengoperasian Genset PLTD", "summary": "Prosedur persiapan pre-start, pengecekan level oli, air radiator, bahan bakar, baterai, start manual/auto, sinkronisasi paralel, pembebanan bertahap, serta normal & emergency shutdown.", "sections": [{"heading": "1. Pemeriksaan Awal (Pre-Start Check)", "content": "Periksa level pelumas (dipstick), level coolant radiator, ketersediaan bahan bakar di daily tank, posisi valve bahan bakar terbuka, kondisi baterai & tegangan charger, serta pastikan area engine bebas dari benda asing dan LOTO sudah dilepas."}, {"heading": "2. Start & Pemanasan (Warming Up)", "content": "Posisikan ECS ke Manual Start atau Auto sesuai kebutuhan operasi. Pantau tekanan oli pelumas segera setelah engine running, periksa kebocoran fluida/gas buang, dan biarkan idle/warming up sebelum pembebanan."}, {"heading": "3. Pembebanan & Operasi Paralel", "content": "Pastikan tegangan dan frekuensi nominal tercapai (400V / 50Hz), masukkan breaker beban secara bertahap, catat parameter operasi di logsheet tiap jam, dan pantau suhu water jacket serta exhaust."}, {"heading": "4. Prosedur Stop (Normal & Emergency)", "content": "Turunkan beban secara bertahap, lepas breaker beban, lakukan cooling down selama 3–5 menit tanpa beban sebelum memposisikan ECS ke STOP. Gunakan Emergency Stop hanya pada kondisi bahaya kritis."}], "tags": ["pengoperasian genset", "pre-start", "warming up", "cooling down", "logsheet", "breaker"]}, {"id": "BO-02", "category": "Basic Operator", "icon": "bolt", "file_name": "2. Power Plant (ke2).pdf", "pdf_path": "2. Power Plant (ke2).pdf", "doc_code": "BO-PWR-002", "title": "Sistem Pembangkit Listrik Tenaga Diesel (Power Plant)", "summary": "Konsep dasar sistem pembangkitan PLTD, alur energi mekanik ke listrik, sistem distribusi busbar, proteksi kelistrikan, serta koordinasi operasi antar unit pembangkit.", "sections": [{"heading": "1. Prinsip Kerja PLTD", "content": "Energi kimia bahan bakar solar diubah menjadi energi mekanik oleh diesel engine (prime mover) untuk memutar rotor generator sehingga menghasilkan energi listrik AC 3 fasa."}, {"heading": "2. Sistem Utama & Pendukung", "content": "Terdiri atas Main Generating Unit (Engine + Alternator), Sistem Bahan Bakar (Storage Tank, FTS, Daily Tank), Sistem Pendingin (Radiator/Cooling Tower), Sistem Pelumasan, Panel Kontrol (EMCP), dan Cubicle/Switchgear."}, {"heading": "3. Operasi Paralel & Load Sharing", "content": "Syarat paralel: urutan fasa sama, tegangan sama, frekuensi sama, dan sudut fasa sefasa. Pembagian beban aktif (kW) diatur oleh governor, sedangkan beban reaktif (kVAR) diatur oleh AVR."}], "tags": ["power plant", "pltd", "busbar", "paralel", "load sharing", "switchgear"]}, {"id": "BO-03", "category": "Basic Operator", "icon": "clipboard", "file_name": "DAR.pdf", "pdf_path": "DAR.pdf", "doc_code": "BO-HBK-003", "title": "Handbook Operator PLTD Caterpillar 3500 Series", "summary": "Panduan harian operator unit pembangkit listrik tenaga diesel (PLTD) Caterpillar 3500 Series di lingkungan kerja PT Sumberdaya Sewatama.", "sections": [{"heading": "1. Tugas & Tanggung Jawab Operator Shift", "content": "Melaksanakan serah terima shift, patrol check rutin setiap jam, pencatatan parameter mesin & generator, pemantauan FTS, serta pelaporan anomali kepada supervisor/maintenance."}, {"heading": "2. Batas Parameter Operasi Normal CAT 3516", "content": "Pantau tekanan oli pelumas normal, suhu coolant water jacket di bawah batas alarm/shutdown (107 C / 225 F), tegangan baterai 24 VDC, serta frekuensi 50 Hz."}, {"heading": "3. Keselamatan Kerja & LOTO", "content": "Wajib menggunakan APD lengkap (safety shoes, helmet, ear muff/plug, safety glass, sarung tangan) serta memastikan prosedur LOTO diterapkan sebelum pekerjaan pemeliharaan."}], "tags": ["handbook operator", "caterpillar 3500", "patrol check", "shift", "apd", "loto"]}, {"id": "BO-04", "category": "Basic Operator", "icon": "file-alert", "file_name": "DAR.pdf", "pdf_path": "DAR.pdf", "doc_code": "BO-DAR-004", "title": "Daily Activity Report (DAR) & Pelaporan Operasional", "summary": "Format pencatatan aktivitas harian operator, jam operasi (running hours), konsumsi bahan bakar, status kesiapan unit, dan laporan kejadian/gangguan di site.", "sections": [{"heading": "1. Pencatatan Running Hours & Produksi kWh", "content": "Catat stand hour meter awal dan akhir shift, produksi energi (kWh), pemakaian sendiri (PS), serta beban puncak dan beban terendah."}, {"heading": "2. Monitoring Bahan Bakar & Pelumas", "content": "Catat stand flowmeter FTS, transfer bahan bakar dari storage ke daily tank, serta penambahan (top-up) oli pelumas maupun air premix radiator."}, {"heading": "3. Pelaporan Gangguan & Tindak Lanjut", "content": "Setiap alarm, derating, atau unscheduled shutdown wajib dicatat waktu kejadiannya, kode alarm/CID-FMI pada EMCP, tindakan awal operator, dan status koordinasi dengan tim maintenance."}], "tags": ["dar", "daily activity report", "running hours", "flowmeter", "laporan harian"]}, {"id": "TM-01", "category": "Technical Modules", "icon": "engine", "file_name": "5. Basic Engine (Ke2).pdf", "pdf_path": "5. Basic Engine (Ke2).pdf", "doc_code": "TM-ENG-001", "title": "Training Basic Engine (Komponen-Komponen)", "summary": "Prinsip kerja diesel 4 langkah, konstruksi komponen utama engine (block, liner, piston, crankshaft, camshaft, turbocharger), dan 5 sistem utama pendukung operasi diesel engine.", "sections": [{"heading": "1. Prinsip Kerja Diesel Engine 4 Langkah (4-Stroke)", "content": "1) Intake (Langkah Isap): Piston bergerak dari TMA ke TMB, intake valve terbuka menghisap udara bersih masuk ke ruang bakar. 2) Compression (Langkah Kompresi): Piston bergerak dari TMB ke TMA, kedua katup tertutup sehingga udara terkompresi dan bersuhu tinggi. 3) Power (Langkah Usaha): Injector menyemprotkan kabut solar bertekanan tinggi sehingga terjadi pembakaran spontan mendorong piston ke TMB. 4) Exhaust (Langkah Buang): Exhaust valve terbuka dan piston mendorong gas sisa pembakaran keluar."}, {"heading": "2. Komponen Utama Struktur & Mekanikal Engine", "content": "1) Cylinder Block & Cylinder Liner (wet liner dengan O-ring seal penahan coolant). 2) Cylinder Head, Intake/Exhaust Valve, Valve Spring, Rocker Arm, Push Rod, dan Camshaft. 3) Piston (crown, compression ring & oil control ring), Piston Pin, dan Connecting Rod. 4) Crankshaft, Main Bearing, Thrust Bearing, Vibration Damper, dan Flywheel + Ring Gear (tempat pembacaan sensor MPU). 5) Oil Pan (Carter) & Front/Rear Housing."}, {"heading": "3. Lima Sistem Utama Pendukung Diesel Engine", "content": "1) Sistem Pelumas (Lubricating System): Oil pan, oil pump, oil cooler, oil filter, bypass valve, dan piston cooling jet. 2) Sistem Pendingin (Cooling System): Water pump, thermostat, radiator core, fan, aftercooler, dan jacket water passage. 3) Sistem Bahan Bakar (Fuel System): Daily tank, FTS, fuel transfer pump, primary & secondary fuel filter, injector (MUI/EUI), dan return line. 4) Sistem Udara Masuk & Gas Buang (Air Induction & Exhaust): Pre-cleaner, air filter, turbocharger, aftercooler, dan muffler. 5) Sistem Start & Pengisian Battery (Starting & Charging): Battery 24 VDC, disconnecting switch, starting motor, dan alternator charger."}, {"heading": "4. Pemeriksaan Komponen Kritis Basic Engine oleh Operator", "content": "Pastikan tidak ada kebocoran oli/coolant/fuel pada sambungan pipa & gasket, periksa restriction indicator air filter, cek kekencangan V-belt & kondisi selang radiator, pantau blow-by crankcase, serta catat tekanan oli dan suhu water jacket setiap jam di logsheet."}], "tags": ["basic engine", "komponen engine", "4 langkah", "intake", "compression", "power", "exhaust", "piston", "crankshaft", "camshaft", "cylinder liner", "turbocharger", "aftercooler", "5 sistem utama", "injector"]}, {"id": "TM-02", "category": "Technical Modules", "icon": "zap", "file_name": "7. Basic Generator (Ke2).pdf", "pdf_path": "7. Basic Generator (Ke2).pdf", "doc_code": "TM-GEN-002", "title": "Basic Generator Caterpillar (SRCV, SRSE, SRCR, SR 4)", "summary": "Model generator CAT, 3 syarat pembangkitan AC generator, konstruksi Main & Exciter/PMPE, komponen paralel, serta hubungan Star/Wye.", "sections": [{"heading": "1. Syarat Mutlak AC Generator", "content": "Tiga syarat pembangkitan listrik: 1) Konduktor (main stator), 2) Magnetic Field (main rotor yang mendapat eksitasi), dan 3) Relative Motion (perpotongan konduktor dan medan magnet dari putaran prime mover)."}, {"heading": "2. Model & Konstruksi Generator CAT", "content": "Model CAT meliputi SRCV, SRSE, SRCR, dan SR 4. Terdiri dari Main Stator, Main Rotor, Exciter Stator, Exciter Rotor, Rotating Rectifier, serta PMPE (Permanent Magnet Pilot Exciter) untuk suplai eksitasi stabil."}, {"heading": "3. Hubungan Bintang (Star / Wye Connection)", "content": "Pada hubungan Star/Wye: Vp-n = 0.58 x Vp-p dan Vp-p = 1.732 x Vp-n (contoh sistem 400 V phase-to-phase menghasilkan 220 V / 232 V phase-to-neutral)."}], "tags": ["basic generator", "sr 4", "srcv", "srse", "srcr", "pmpe", "star", "wye", "0.58", "1.732"]}, {"id": "TM-03", "category": "Technical Modules", "icon": "cpu", "file_name": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf", "pdf_path": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf", "doc_code": "TM-EMCP-003", "title": "Electronic Module Control Panel (EMCP I, II, II+, III)", "summary": "Fungsi GSC, Relay Module (K1–K8), mode operasi ECS, Service Mode (OP1–OP10), kode alarm AL1–AL15, setpoint OP5, serta kode diagnostik CID/FMI.", "sections": [{"heading": "1. Alarm Mode vs Shutdown Mode", "content": "Pada Alarm Mode: lampu alarm berkedip (flashing), kode CID/FMI tampil saat tombol alarm code ditekan, dan engine tetap running serta masih bisa di-start. Pada Shutdown Mode: lampu fault shutdown menyala, kode CID/FMI tampil di upper display GSC, dan engine langsung shutdown."}, {"heading": "2. Service Mode (OP1 – OP10) & Fault Log", "content": "Posisikan ECS ke OFF/RESET, tekan SERVICE MODE hingga SERV berkedip. OP1 menampilkan fault log (kapasitas maksimal 12 diagnostic; jika lebih, data lama otomatis terhapus). Untuk clearing fault log di OP4, masukkan password di OP3 terlebih dahulu lalu tahan ENTER 2 detik pada kode berkedip di OP4."}, {"heading": "3. Kode Alarm & Diagnostik Penting", "content": "AL1 = High Water Temperature (setpoint OP5 – P015 pada 107 C / 225 F). CID 100 = Pressure Sensor (Engine Oil). CID 190 = Speed Sensor (Engine). FMI 2 = incorrect signal, FMI 3 = voltage above normal, FMI 4 = voltage below normal."}], "tags": ["emcp", "gsc", "al1", "op1", "op3", "op4", "op5", "p015", "cid 100", "cid 190", "fmi", "12 diagnostic"]}, {"id": "TM-04", "category": "Technical Modules", "icon": "gauge", "file_name": "Microsoft Word - Bab III Governor (1).pdf", "pdf_path": "Microsoft Word - Bab III Governor (1).pdf", "doc_code": "TM-GOV-004", "title": "Governor System (Mechanical, MUI 2301/2301A & EUI/ECM)", "summary": "Perbandingan mechanical dan electrical governor, penyetelan Magnetic Pick Up (MPU), actuator, sensor ECM, serta mode Droop & Isochronous.", "sections": [{"heading": "1. Penyetelan & Pengukuran Magnetic Pick Up (MPU)", "content": "Lepas sensor MPU, bersihkan ujungnya, pasang hingga menyentuh puncak gigi ring gear, lalu putar berlawanan arah jarum jam sebesar 270 derajat (3/4 putaran) dan kencangkan locknut. Tahanan kumparan MPU normal: 100 s/d 350 ohm. Tegangan output saat running minimal 2 VAC."}, {"heading": "2. Operasi Paralel (Droop vs Isochronous)", "content": "Mode Isochronous mempertahankan frekuensi konstan pada berbagai beban (digunakan pada operasi tunggal atau master frekuensi). Mode Droop menurunkan kecepatan/frekuensi secara proporsional terhadap kenaikan beban untuk pembagian beban stabil saat paralel multi-unit."}], "tags": ["governor", "mpu", "magnetic pick up", "270 derajat", "100-350 ohm", "2 vac", "droop", "isochronous", "2301a", "ecm"]}, {"id": "WI-01", "category": "Work Instruction (WI)", "icon": "wrench", "file_name": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf", "pdf_path": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf", "doc_code": "SS/WI004/ABO/012 (Rev. 02)", "title": "WI PM 3000 Penggantian Coolant Radiator Genset CAT & Mitsubishi", "summary": "Panduan teknis penggantian cairan pendingin radiator setiap 3.000 jam operasi (±10%) untuk mencegah kerusakan engine.", "sections": [{"heading": "1. Interval & Persiapan Keselamatan (LOTO)", "content": "Dilakukan setiap 3.000 jam ± 10% atau prematur jika coolant terkontaminasi/drain. Stop engine, tunggu suhu air pendingin <= 50 C sebelum mengendurkan cap radiator. Pasang LOTO pada switch ECS (OFF) dan disconnecting switch battery (OFF/Open)."}, {"heading": "2. Tes Proteksi Water Level (Rotary Lamp)", "content": "Drain coolant hingga di bawah level low sensor water level, lalu coba start engine. Jika proteksi normal, engine tidak dapat di-start dan rotary lamp menyala."}, {"heading": "3. Syarat Air Baku, Debit & Dosis SCA", "content": "Gunakan air baku (utamakan air isi ulang) dengan pH 5.5 – 9.0 dan TDS maksimal 340 ppm (340 mg/L). Debit pengisian maksimal 19 liter/menit. Dosis SCA: 5% dari total kapasitas coolant untuk CAT (Tabel 5.3.1) dan 3 liter (0.75%) untuk Mitsubishi."}, {"heading": "4. Pengisian Bertahap & Top Up Premix", "content": "Hentikan pengisian saat level air 13 cm di bawah lubang pengisian, pantau 3 menit dan tambah jika turun agar udara terjebak keluar. Untuk top-up harian gunakan air premix (misal 1 galon 19 L + 0.95 L SCA)."}], "tags": ["wi", "pm 3000", "coolant", "radiator", "50 c", "ph 5.5-9.0", "tds 340", "19 liter", "sca 5%", "13 cm", "3 menit", "ss/wi004/abo/012"]}, {"id": "WI-02", "category": "Work Instruction (WI)", "icon": "filter", "file_name": "0924_SS_WI_ABO_FTS (1).pdf", "pdf_path": "0924_SS_WI_ABO_FTS (1).pdf", "doc_code": "SS/WI009/ABO/012 (Rev. 01)", "title": "WI Operasional dan Penggantian Filter FTS (Fuel Treatment Sewatama)", "summary": "Urutan kerja pengoperasian harian dan penggantian elemen filter RVMF dan RVFS pada sistem Fuel Treatment Sewatama.", "sections": [{"heading": "1. Kriteria Penggantian & Isolasi LOTO", "content": "Ganti elemen filter saat Differential Pressure Gauge (DPG) pada vessel RVMF atau RVFS mencapai maksimal 15 Psi. Pindahkan selector panel fuel pump ke OFF, pasang LOTO, tutup valve inlet & outlet, buang tekanan udara lewat vent valve atas, dan drain fuel vessel."}, {"heading": "2. Spesifikasi Elemen & Pemasangan Groove", "content": "Vessel RVMF menggunakan elemen tipe DFO. Vessel RVFS menggunakan 2 elemen: HOCP (diameter luar 8 inch) dan HSP (diameter luar 4 inch). Pastikan dudukan dan groove bersih serta elemen duduk sempurna agar tidak terjadi bypass/penyaringan tidak maksimal."}, {"heading": "3. Pengoperasian & Frekuensi VSD", "content": "Setelah ganti filter, isi vessel perlahan (VSD minimal 24 Hz jika memakai pompa) dengan vent valve terbuka sampai penuh lalu buka valve outlet. Pada operasi harian: buka valve inlet & outlet, jalankan pompa VSD minimal 25 Hz, dan lakukan drain air di tabung 1 & 2 sebanyak 1x per hari."}], "tags": ["wi", "fts", "filter", "dpg", "15 psi", "rvmf", "rvfs", "dfo", "hocp", "hsp", "vsd", "24 hz", "25 hz", "ss/wi009/abo/012"]}], "offline_qa": [{"id": "QA-01", "category": "EMCP & Alarm", "keywords": ["al1", "high water temperature", "suhu air tinggi", "shutdown", "op5", "p015", "107"], "question": "Muncul kode AL1 di upper display GSC dan unit shutdown, apa artinya?", "answer": "AL1 adalah kode shutdown High Water Temperature. Suhu air pendingin engine mencapai batas setpoint high water jacket (107 °C / 225 °F pada OP5 – P015), sehingga GSC memutus operasi (shutdown) engine dan menampilkan AL1.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-02", "category": "EMCP & Alarm", "keywords": ["alarm mode", "shutdown mode", "bedanya alarm dan shutdown", "flashing"], "question": "Apa perbedaan respons GSC saat Alarm Mode dibanding Shutdown Mode?", "answer": "Pada Alarm Mode: lampu alarm berkedip (flashing), kode CID/FMI muncul saat tombol alarm code ditekan, dan engine tetap running serta masih bisa di-start. Pada Shutdown Mode: lampu fault shutdown menyala aktif, kode CID/FMI langsung tampil di upper display, dan engine langsung shutdown.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-03", "category": "EMCP & Diagnostic", "keywords": ["memori fault log", "12 diagnostic", "batas diagnostic", "terhapus"], "question": "Berapa kapasitas maksimal fault log di GSC dan apa yang terjadi jika penuh?", "answer": "Memori GSC menampung maksimal 12 diagnostic code. Jika jumlah fault melebihi 12, diagnostic code yang tersimpan paling awal akan terhapus otomatis.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-04", "category": "EMCP & Service Mode", "keywords": ["service mode", "op1", "op3", "op4", "hapus fault", "clearing", "password"], "question": "Bagaimana cara melihat fault log (OP1) dan menghapusnya (OP4) di EMCP?", "answer": "Posisikan ECS ke OFF/RESET, tekan tombol SERVICE MODE hingga muncul SERV berkedip dan OP1 di layar bawah. Tekan SELECT lalu SCROLL RIGHT untuk membaca fault log. Untuk menghapus di OP4, masukkan password terlebih dahulu di menu OP3, masuk ke OP4, pilih kode hingga berkedip, lalu tekan dan tahan ENTER selama 2 detik.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-05", "category": "EMCP & Diagnostic", "keywords": ["cid 100", "cid 190", "fmi", "oil pressure", "speed sensor"], "question": "Apa arti kode diagnostik CID 100 dan CID 190 pada EMCP II+?", "answer": "CID 100 adalah Pressure Sensor (Engine Oil) dan CID 190 adalah Speed Sensor (Engine). Keterangan FMI: FMI 2 = incorrect signal, FMI 3 = voltage above normal, FMI 4 = voltage below normal.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-06", "category": "Governor & MPU", "keywords": ["mpu", "magnetic pick up", "air gap", "270", "350 ohm", "2 vac"], "question": "Berapa standar air gap, tahanan, dan tegangan output Magnetic Pick Up (MPU)?", "answer": "Air gap MPU disetel dengan memutar sensor hingga menyentuh puncak gigi ring gear lalu diputar balik berlawanan jarum jam sebesar 270° (3/4 putaran) dan dikunci locknut. Tahanan normal kumparan 100 s/d 350 ohm, dengan tegangan output saat engine running minimal 2 VAC.", "reference_file": "Microsoft Word - Bab III Governor (1).pdf"}, {"id": "QA-07", "category": "WI FTS", "keywords": ["dpg", "15 psi", "ganti filter fts", "rvmf", "rvfs"], "question": "Kapan filter FTS (RVMF dan RVFS) wajib diganti?", "answer": "Elemen filter wajib diganti apabila Differential Pressure Gauge (DPG) pada masing-masing vessel (RVMF maupun RVFS) sudah mencapai angka maksimal 15 Psi.", "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"}, {"id": "QA-08", "category": "WI FTS", "keywords": ["dfo", "hocp", "hsp", "8 inch", "4 inch", "groove"], "question": "Apa tipe elemen filter pada RVMF & RVFS dan apa dampaknya jika terganjal di groove?", "answer": "RVMF menggunakan elemen tipe DFO. RVFS berisi dua elemen: HOCP (diameter luar 8 inch) dan HSP (diameter luar 4 inch). Jika filter tidak duduk rata di groove atau terganjal kotoran, penyaringan tidak maksimal dan performa FTS turun drastis.", "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"}, {"id": "QA-09", "category": "WI FTS", "keywords": ["vsd", "24 hz", "25 hz", "valve outlet", "drain harian fts"], "question": "Berapa setting VSD pompa FTS dan prosedur operasi hariannya?", "answer": "Saat pengisian vessel setelah ganti filter (bila tanpa tekanan gravitasi), set VSD pompa minimal 24 Hz. Saat operasi harian, buka valve inlet & outlet dan set VSD minimal 25 Hz. Pastikan valve outlet terbuka ke tangki harian agar tekanan vessel tidak melebihi batas desain, serta lakukan drain air di tabung 1 & 2 sebanyak 1x per hari.", "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"}, {"id": "QA-10", "category": "WI PM 3000 Radiator", "keywords": ["pm 3000", "3000 jam", "50 c", "tutup radiator", "cap radiator"], "question": "Kapan PM 3000 coolant radiator dilakukan dan syarat suhu membuka cap radiator?", "answer": "PM 3000 dilaksanakan setiap 3.000 jam operasi (± 10%) atau prematur bila terjadi kontaminasi/drain coolant. Cap radiator hanya boleh dibuka saat engine stop dan suhu air pendingin sudah <= 50 °C.", "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"}, {"id": "QA-11", "category": "WI PM 3000 Radiator", "keywords": ["ph", "tds", "340 ppm", "19 liter", "sca", "air baku"], "question": "Apa syarat kualitas air baku, debit pengisian, dan dosis SCA pada PM 3000?", "answer": "Air baku (utamakan air isi ulang) wajib memiliki pH 5.5 – 9.0 dan TDS maksimal 340 ppm (340 mg/L). Debit pengisian maksimal 19 liter/menit. Dosis SCA adalah 5% dari total kapasitas coolant untuk engine CAT (Tabel 5.3.1) dan 3 liter (0.75%) untuk engine Mitsubishi.", "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"}, {"id": "QA-12", "category": "WI PM 3000 Radiator", "keywords": ["13 cm", "3 menit", "3516 ta", "480", "24 liter", "kapasitas"], "question": "Bagaimana prosedur pengisian agar udara tidak terjebak & berapa kapasitas 3516 TA Open?", "answer": "Hentikan pengisian saat level coolant 13 cm di bawah lubang pengisian, pantau selama 3 menit, dan tambahkan air jika permukaan turun agar udara keluar. Untuk CAT 3516 TA (YAS) Open 1825 kVA (Original CAT), kapasitasnya 233 L (engine) + 247 L (radiator) = 480 L total dengan 24 L SCA.", "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"}, {"id": "QA-13", "category": "Basic Generator", "keywords": ["syarat ac generator", "star", "wye", "0.58", "1.732", "tegangan fasa"], "question": "Apa 3 syarat pembangkitan AC Generator dan rumus tegangan hubungan Star (Wye)?", "answer": "Tiga syarat mutlak AC generator: 1) Konduktor (main stator), 2) Magnetic Field (main rotor tereksitasi), dan 3) Relative Motion (putaran prime mover). Pada hubungan Star/Wye: Vp-n = 0.58 × Vp-p dan Vp-p = 1.732 × Vp-n.", "reference_file": "7. Basic Generator (Ke2).pdf"}, {"id": "QA-14", "category": "Basic Engine", "keywords": ["4 langkah", "5 sistem", "intake", "compression", "power", "exhaust", "basic engine"], "question": "Sebutkan 4 langkah kerja diesel dan 5 sistem utama pada Basic Engine!", "answer": "Empat langkah diesel engine: Intake, Compression, Power, dan Exhaust. Lima sistem utama: 1) Sistem Pelumas, 2) Sistem Pendingin, 3) Sistem Bahan Bakar, 4) Sistem Udara Masuk & Gas Buang, 5) Sistem Start Unit & Pengisian Battery.", "reference_file": "Training Basic Engine (Komponen Komponen).pdf"}, {"id": "QA-15", "category": "Basic Operator", "keywords": ["cooling down", "warming up", "pre-start", "dar", "serah terima shift"], "question": "Apa langkah wajib operator sebelum start dan sebelum mematikan genset secara normal?", "answer": "Sebelum start: lakukan pre-start check (level oli, coolant, bahan bakar, baterai, pastikan LOTO terlepas). Sebelum normal stop: turunkan beban bertahap, lepas breaker, lakukan cooling down tanpa beban 3–5 menit sebelum posisi ECS STOP.", "reference_file": "1. Pengoperasian Genset.pdf"}, {"id": "QA-16", "category": "Basic Engine", "keywords": ["komponen utama engine", "piston", "crankshaft", "camshaft", "cylinder liner", "flywheel"], "question": "Apa saja komponen utama struktur mekanikal pada Basic Engine?", "answer": "Komponen utama mekanikal diesel engine meliputi: Cylinder Block & Cylinder Liner, Cylinder Head beserta mekanisme katup (Valve, Rocker Arm, Push Rod, Camshaft), Piston beserta Compression & Oil Ring, Connecting Rod, Crankshaft, Main & Thrust Bearing, Vibration Damper, Flywheel + Ring Gear, serta Oil Pan.", "reference_file": "Training Basic Engine (Komponen Komponen).pdf"}, {"id": "QA-17", "category": "Basic Engine", "keywords": ["fungsi sistem pelumas", "fungsi oli", "piston cooling jet", "pelumasan"], "question": "Apa fungsi utama Sistem Pelumas (Lubricating System) pada diesel engine?", "answer": "Sistem pelumas berfungsi mengurangi gesekan antar komponen bergerak (bearing, liner, camshaft), mendinginkan bagian dalam mesin (termasuk melalui piston cooling jet), membersihkan gram/kotoran menuju filter, serta membantu penyekatan antara ring piston dan dinding liner.", "reference_file": "Training Basic Engine (Komponen Komponen).pdf"}], "coolant_table": [{"no": 1, "prefix": "3516 TA (YAS)", "type": "Container", "kva": 1825, "engine": 233, "radiator": 160, "total": 393, "sca": 20, "ac_rad": "-", "ac_sca": "-", "maker": "ORCA", "spec": "6 Row"}, {"no": 2, "prefix": "3516 TA (YAS)", "type": "Container", "kva": 1825, "engine": 233, "radiator": 240, "total": 473, "sca": 24, "ac_rad": "-", "ac_sca": "-", "maker": "AAI", "spec": "9 Row"}, {"no": 3, "prefix": "3516 BTA (YAT)", "type": "Container", "kva": 2000, "engine": 233, "radiator": 215, "total": 448, "sca": 22, "ac_rad": 115, "ac_sca": 6, "maker": "PERFEX", "spec": "JW 8 Row, AC 4 Row"}, {"no": 4, "prefix": "3516 BHD (YAW)", "type": "-", "kva": 2275, "engine": 233, "radiator": 215, "total": 448, "sca": 22, "ac_rad": 130, "ac_sca": 7, "maker": "PERFEX", "spec": "JW 8 Row, AC 5 Row"}, {"no": 5, "prefix": "3516 BTA (YAT)", "type": "-", "kva": 2000, "engine": 233, "radiator": 206, "total": 439, "sca": 22, "ac_rad": 116, "ac_sca": 6, "maker": "AAI", "spec": "-"}, {"no": 6, "prefix": "3516 TA (YAS)", "type": "Open", "kva": 1825, "engine": 233, "radiator": 247, "total": 480, "sca": 24, "ac_rad": "-", "ac_sca": "-", "maker": "Original CAT", "spec": "-"}, {"no": 7, "prefix": "3516 TA (CMD, ZAL, 25Z)", "type": "Open", "kva": 1825, "engine": 233, "radiator": 247, "total": 480, "sca": 24, "ac_rad": "-", "ac_sca": "-", "maker": "Original CAT", "spec": "-"}, {"no": 8, "prefix": "3516 BTA (FDN, 7RN)", "type": "Open", "kva": 2000, "engine": 233, "radiator": 247, "total": 480, "sca": 24, "ac_rad": "-", "ac_sca": "-", "maker": "Original CAT", "spec": "-"}, {"no": 9, "prefix": "SR-16PTA Mits", "type": "Open", "kva": 1500, "engine": "-", "radiator": "-", "total": 0, "sca": 3, "ac_rad": "-", "ac_sca": "-", "maker": "-", "spec": "-"}, {"no": 10, "prefix": "SR-16PTA Mits", "type": "Container", "kva": 1500, "engine": 170, "radiator": 175, "total": 345, "sca": 3, "ac_rad": "-", "ac_sca": "-", "maker": "-", "spec": "-"}]};
+    const DEFAULT_DB = {"app_meta": {"title": "SIPANDU PLTD", "subtitle": "SISTEM PANDUAN CERDAS", "company": "PT Sumberdaya Sewatama", "site": "PLTD Tarakan", "credit": "by Rayhan Hidayat", "version": "2.2.0", "ai_provider": "gemini", "ai_model": "gemini-2.5-flash", "ai_api_key": "", "ai_endpoint": "", "sync_url": "", "sync_token": ""}, "credentials": {"operator": {"user": "PLTD", "pass": "Operator", "role": "Operator", "access": "Read & AI Q&A"}, "trainer": {"user": "PLTD", "pass": "Trainer", "role": "Trainer", "access": "Read & Training Mode"}, "developer": {"user": "Rayhan", "pass": "4000555", "role": "Developer", "access": "All Access (CRUD Database & Format)"}}, "documents": [{"id": "BO-01", "category": "Basic Operator", "icon": "book", "file_name": "1. Pengoperasian Genset (Ke2).pdf", "pdf_path": "1. Pengoperasian Genset (Ke2).pdf", "doc_code": "BO-OPR-001", "title": "Pengoperasian Genset PLTD", "summary": "Prosedur persiapan pre-start, pengecekan level oli, air radiator, bahan bakar, baterai, start manual/auto, sinkronisasi paralel, pembebanan bertahap, serta normal & emergency shutdown.", "sections": [{"heading": "1. Pemeriksaan Awal (Pre-Start Check)", "content": "Periksa level pelumas (dipstick), level coolant radiator, ketersediaan bahan bakar di daily tank, posisi valve bahan bakar terbuka, kondisi baterai & tegangan charger, serta pastikan area engine bebas dari benda asing dan LOTO sudah dilepas."}, {"heading": "2. Start & Pemanasan (Warming Up)", "content": "Posisikan ECS ke Manual Start atau Auto sesuai kebutuhan operasi. Pantau tekanan oli pelumas segera setelah engine running, periksa kebocoran fluida/gas buang, dan biarkan idle/warming up sebelum pembebanan."}, {"heading": "3. Pembebanan & Operasi Paralel", "content": "Pastikan tegangan dan frekuensi nominal tercapai (400V / 50Hz), masukkan breaker beban secara bertahap, catat parameter operasi di logsheet tiap jam, dan pantau suhu water jacket serta exhaust."}, {"heading": "4. Prosedur Stop (Normal & Emergency)", "content": "Turunkan beban secara bertahap, lepas breaker beban, lakukan cooling down selama 3–5 menit tanpa beban sebelum memposisikan ECS ke STOP. Gunakan Emergency Stop hanya pada kondisi bahaya kritis."}], "tags": ["pengoperasian genset", "pre-start", "warming up", "cooling down", "logsheet", "breaker"]}, {"id": "BO-02", "category": "Basic Operator", "icon": "bolt", "file_name": "2. Power Plant (ke2).pdf", "pdf_path": "2. Power Plant (ke2).pdf", "doc_code": "BO-PWR-002", "title": "Sistem Pembangkit Listrik Tenaga Diesel (Power Plant)", "summary": "Konsep dasar sistem pembangkitan PLTD, alur energi mekanik ke listrik, sistem distribusi busbar, proteksi kelistrikan, serta koordinasi operasi antar unit pembangkit.", "sections": [{"heading": "1. Prinsip Kerja PLTD", "content": "Energi kimia bahan bakar solar diubah menjadi energi mekanik oleh diesel engine (prime mover) untuk memutar rotor generator sehingga menghasilkan energi listrik AC 3 fasa."}, {"heading": "2. Sistem Utama & Pendukung", "content": "Terdiri atas Main Generating Unit (Engine + Alternator), Sistem Bahan Bakar (Storage Tank, FTS, Daily Tank), Sistem Pendingin (Radiator/Cooling Tower), Sistem Pelumasan, Panel Kontrol (EMCP), dan Cubicle/Switchgear."}, {"heading": "3. Operasi Paralel & Load Sharing", "content": "Syarat paralel: urutan fasa sama, tegangan sama, frekuensi sama, dan sudut fasa sefasa. Pembagian beban aktif (kW) diatur oleh governor, sedangkan beban reaktif (kVAR) diatur oleh AVR."}], "tags": ["power plant", "pltd", "busbar", "paralel", "load sharing", "switchgear"]}, {"id": "BO-03", "category": "Basic Operator", "icon": "clipboard", "file_name": "DAR.pdf", "pdf_path": "DAR.pdf", "doc_code": "BO-HBK-003", "title": "Handbook Operator PLTD Caterpillar 3500 Series", "summary": "Panduan harian operator unit pembangkit listrik tenaga diesel (PLTD) Caterpillar 3500 Series di lingkungan kerja PT Sumberdaya Sewatama.", "sections": [{"heading": "1. Tugas & Tanggung Jawab Operator Shift", "content": "Melaksanakan serah terima shift, patrol check rutin setiap jam, pencatatan parameter mesin & generator, pemantauan FTS, serta pelaporan anomali kepada supervisor/maintenance."}, {"heading": "2. Batas Parameter Operasi Normal CAT 3516", "content": "Pantau tekanan oli pelumas normal, suhu coolant water jacket di bawah batas alarm/shutdown (107 C / 225 F), tegangan baterai 24 VDC, serta frekuensi 50 Hz."}, {"heading": "3. Keselamatan Kerja & LOTO", "content": "Wajib menggunakan APD lengkap (safety shoes, helmet, ear muff/plug, safety glass, sarung tangan) serta memastikan prosedur LOTO diterapkan sebelum pekerjaan pemeliharaan."}], "tags": ["handbook operator", "caterpillar 3500", "patrol check", "shift", "apd", "loto"]}, {"id": "BO-04", "category": "Basic Operator", "icon": "file-alert", "file_name": "DAR.pdf", "pdf_path": "DAR.pdf", "doc_code": "BO-DAR-004", "title": "Daily Activity Report (DAR) & Pelaporan Operasional", "summary": "Format pencatatan aktivitas harian operator, jam operasi (running hours), konsumsi bahan bakar, status kesiapan unit, dan laporan kejadian/gangguan di site.", "sections": [{"heading": "1. Pencatatan Running Hours & Produksi kWh", "content": "Catat stand hour meter awal dan akhir shift, produksi energi (kWh), pemakaian sendiri (PS), serta beban puncak dan beban terendah."}, {"heading": "2. Monitoring Bahan Bakar & Pelumas", "content": "Catat stand flowmeter FTS, transfer bahan bakar dari storage ke daily tank, serta penambahan (top-up) oli pelumas maupun air premix radiator."}, {"heading": "3. Pelaporan Gangguan & Tindak Lanjut", "content": "Setiap alarm, derating, atau unscheduled shutdown wajib dicatat waktu kejadiannya, kode alarm/CID-FMI pada EMCP, tindakan awal operator, dan status koordinasi dengan tim maintenance."}], "tags": ["dar", "daily activity report", "running hours", "flowmeter", "laporan harian"]}, {"id": "TM-01", "category": "Technical Modules", "icon": "engine", "file_name": "5. Basic Engine (Ke2).pdf", "pdf_path": "5. Basic Engine (Ke2).pdf", "doc_code": "TM-ENG-001", "title": "Training Basic Engine (Komponen-Komponen)", "summary": "Prinsip kerja diesel 4 langkah, konstruksi komponen utama engine (block, liner, piston, crankshaft, camshaft, turbocharger), dan 5 sistem utama pendukung operasi diesel engine.", "sections": [{"heading": "1. Prinsip Kerja Diesel Engine 4 Langkah (4-Stroke)", "content": "1) Intake (Langkah Isap): Piston bergerak dari TMA ke TMB, intake valve terbuka menghisap udara bersih masuk ke ruang bakar. 2) Compression (Langkah Kompresi): Piston bergerak dari TMB ke TMA, kedua katup tertutup sehingga udara terkompresi dan bersuhu tinggi. 3) Power (Langkah Usaha): Injector menyemprotkan kabut solar bertekanan tinggi sehingga terjadi pembakaran spontan mendorong piston ke TMB. 4) Exhaust (Langkah Buang): Exhaust valve terbuka dan piston mendorong gas sisa pembakaran keluar."}, {"heading": "2. Komponen Utama Struktur & Mekanikal Engine", "content": "1) Cylinder Block & Cylinder Liner (wet liner dengan O-ring seal penahan coolant). 2) Cylinder Head, Intake/Exhaust Valve, Valve Spring, Rocker Arm, Push Rod, dan Camshaft. 3) Piston (crown, compression ring & oil control ring), Piston Pin, dan Connecting Rod. 4) Crankshaft, Main Bearing, Thrust Bearing, Vibration Damper, dan Flywheel + Ring Gear (tempat pembacaan sensor MPU). 5) Oil Pan (Carter) & Front/Rear Housing."}, {"heading": "3. Lima Sistem Utama Pendukung Diesel Engine", "content": "1) Sistem Pelumas (Lubricating System): Oil pan, oil pump, oil cooler, oil filter, bypass valve, dan piston cooling jet. 2) Sistem Pendingin (Cooling System): Water pump, thermostat, radiator core, fan, aftercooler, dan jacket water passage. 3) Sistem Bahan Bakar (Fuel System): Daily tank, FTS, fuel transfer pump, primary & secondary fuel filter, injector (MUI/EUI), dan return line. 4) Sistem Udara Masuk & Gas Buang (Air Induction & Exhaust): Pre-cleaner, air filter, turbocharger, aftercooler, dan muffler. 5) Sistem Start & Pengisian Battery (Starting & Charging): Battery 24 VDC, disconnecting switch, starting motor, dan alternator charger."}, {"heading": "4. Pemeriksaan Komponen Kritis Basic Engine oleh Operator", "content": "Pastikan tidak ada kebocoran oli/coolant/fuel pada sambungan pipa & gasket, periksa restriction indicator air filter, cek kekencangan V-belt & kondisi selang radiator, pantau blow-by crankcase, serta catat tekanan oli dan suhu water jacket setiap jam di logsheet."}], "tags": ["basic engine", "komponen engine", "4 langkah", "intake", "compression", "power", "exhaust", "piston", "crankshaft", "camshaft", "cylinder liner", "turbocharger", "aftercooler", "5 sistem utama", "injector"]}, {"id": "TM-02", "category": "Technical Modules", "icon": "zap", "file_name": "7. Basic Generator (Ke2).pdf", "pdf_path": "7. Basic Generator (Ke2).pdf", "doc_code": "TM-GEN-002", "title": "Basic Generator Caterpillar (SRCV, SRSE, SRCR, SR 4)", "summary": "Model generator CAT, 3 syarat pembangkitan AC generator, konstruksi Main & Exciter/PMPE, komponen paralel, serta hubungan Star/Wye.", "sections": [{"heading": "1. Syarat Mutlak AC Generator", "content": "Tiga syarat pembangkitan listrik: 1) Konduktor (main stator), 2) Magnetic Field (main rotor yang mendapat eksitasi), dan 3) Relative Motion (perpotongan konduktor dan medan magnet dari putaran prime mover)."}, {"heading": "2. Model & Konstruksi Generator CAT", "content": "Model CAT meliputi SRCV, SRSE, SRCR, dan SR 4. Terdiri dari Main Stator, Main Rotor, Exciter Stator, Exciter Rotor, Rotating Rectifier, serta PMPE (Permanent Magnet Pilot Exciter) untuk suplai eksitasi stabil."}, {"heading": "3. Hubungan Bintang (Star / Wye Connection)", "content": "Pada hubungan Star/Wye: Vp-n = 0.58 x Vp-p dan Vp-p = 1.732 x Vp-n (contoh sistem 400 V phase-to-phase menghasilkan 220 V / 232 V phase-to-neutral)."}], "tags": ["basic generator", "sr 4", "srcv", "srse", "srcr", "pmpe", "star", "wye", "0.58", "1.732"]}, {"id": "TM-03", "category": "Technical Modules", "icon": "cpu", "file_name": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf", "pdf_path": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf", "doc_code": "TM-EMCP-003", "title": "Electronic Module Control Panel (EMCP I, II, II+, III)", "summary": "Fungsi GSC, Relay Module (K1–K8), mode operasi ECS, Service Mode (OP1–OP10), kode alarm AL1–AL15, setpoint OP5, serta kode diagnostik CID/FMI.", "sections": [{"heading": "1. Alarm Mode vs Shutdown Mode", "content": "Pada Alarm Mode: lampu alarm berkedip (flashing), kode CID/FMI tampil saat tombol alarm code ditekan, dan engine tetap running serta masih bisa di-start. Pada Shutdown Mode: lampu fault shutdown menyala, kode CID/FMI tampil di upper display GSC, dan engine langsung shutdown."}, {"heading": "2. Service Mode (OP1 – OP10) & Fault Log", "content": "Posisikan ECS ke OFF/RESET, tekan SERVICE MODE hingga SERV berkedip. OP1 menampilkan fault log (kapasitas maksimal 12 diagnostic; jika lebih, data lama otomatis terhapus). Untuk clearing fault log di OP4, masukkan password di OP3 terlebih dahulu lalu tahan ENTER 2 detik pada kode berkedip di OP4."}, {"heading": "3. Kode Alarm & Diagnostik Penting", "content": "AL1 = High Water Temperature (setpoint OP5 – P015 pada 107 C / 225 F). CID 100 = Pressure Sensor (Engine Oil). CID 190 = Speed Sensor (Engine). FMI 2 = incorrect signal, FMI 3 = voltage above normal, FMI 4 = voltage below normal."}], "tags": ["emcp", "gsc", "al1", "op1", "op3", "op4", "op5", "p015", "cid 100", "cid 190", "fmi", "12 diagnostic"]}, {"id": "TM-04", "category": "Technical Modules", "icon": "gauge", "file_name": "Microsoft Word - Bab III Governor (1).pdf", "pdf_path": "Microsoft Word - Bab III Governor (1).pdf", "doc_code": "TM-GOV-004", "title": "Governor System (Mechanical, MUI 2301/2301A & EUI/ECM)", "summary": "Perbandingan mechanical dan electrical governor, penyetelan Magnetic Pick Up (MPU), actuator, sensor ECM, serta mode Droop & Isochronous.", "sections": [{"heading": "1. Penyetelan & Pengukuran Magnetic Pick Up (MPU)", "content": "Lepas sensor MPU, bersihkan ujungnya, pasang hingga menyentuh puncak gigi ring gear, lalu putar berlawanan arah jarum jam sebesar 270 derajat (3/4 putaran) dan kencangkan locknut. Tahanan kumparan MPU normal: 100 s/d 350 ohm. Tegangan output saat running minimal 2 VAC."}, {"heading": "2. Operasi Paralel (Droop vs Isochronous)", "content": "Mode Isochronous mempertahankan frekuensi konstan pada berbagai beban (digunakan pada operasi tunggal atau master frekuensi). Mode Droop menurunkan kecepatan/frekuensi secara proporsional terhadap kenaikan beban untuk pembagian beban stabil saat paralel multi-unit."}], "tags": ["governor", "mpu", "magnetic pick up", "270 derajat", "100-350 ohm", "2 vac", "droop", "isochronous", "2301a", "ecm"]}, {"id": "WI-01", "category": "Work Instruction (WI)", "icon": "wrench", "file_name": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf", "pdf_path": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf", "doc_code": "SS/WI004/ABO/012 (Rev. 02)", "title": "WI PM 3000 Penggantian Coolant Radiator Genset CAT & Mitsubishi", "summary": "Panduan teknis penggantian cairan pendingin radiator setiap 3.000 jam operasi (±10%) untuk mencegah kerusakan engine.", "sections": [{"heading": "1. Interval & Persiapan Keselamatan (LOTO)", "content": "Dilakukan setiap 3.000 jam ± 10% atau prematur jika coolant terkontaminasi/drain. Stop engine, tunggu suhu air pendingin <= 50 C sebelum mengendurkan cap radiator. Pasang LOTO pada switch ECS (OFF) dan disconnecting switch battery (OFF/Open)."}, {"heading": "2. Tes Proteksi Water Level (Rotary Lamp)", "content": "Drain coolant hingga di bawah level low sensor water level, lalu coba start engine. Jika proteksi normal, engine tidak dapat di-start dan rotary lamp menyala."}, {"heading": "3. Syarat Air Baku, Debit & Dosis SCA", "content": "Gunakan air baku (utamakan air isi ulang) dengan pH 5.5 – 9.0 dan TDS maksimal 340 ppm (340 mg/L). Debit pengisian maksimal 19 liter/menit. Dosis SCA: 5% dari total kapasitas coolant untuk CAT (Tabel 5.3.1) dan 3 liter (0.75%) untuk Mitsubishi."}, {"heading": "4. Pengisian Bertahap & Top Up Premix", "content": "Hentikan pengisian saat level air 13 cm di bawah lubang pengisian, pantau 3 menit dan tambah jika turun agar udara terjebak keluar. Untuk top-up harian gunakan air premix (misal 1 galon 19 L + 0.95 L SCA)."}], "tags": ["wi", "pm 3000", "coolant", "radiator", "50 c", "ph 5.5-9.0", "tds 340", "19 liter", "sca 5%", "13 cm", "3 menit", "ss/wi004/abo/012"]}, {"id": "WI-02", "category": "Work Instruction (WI)", "icon": "filter", "file_name": "0924_SS_WI_ABO_FTS (1).pdf", "pdf_path": "0924_SS_WI_ABO_FTS (1).pdf", "doc_code": "SS/WI009/ABO/012 (Rev. 01)", "title": "WI Operasional dan Penggantian Filter FTS (Fuel Treatment Sewatama)", "summary": "Urutan kerja pengoperasian harian dan penggantian elemen filter RVMF dan RVFS pada sistem Fuel Treatment Sewatama.", "sections": [{"heading": "1. Kriteria Penggantian & Isolasi LOTO", "content": "Ganti elemen filter saat Differential Pressure Gauge (DPG) pada vessel RVMF atau RVFS mencapai maksimal 15 Psi. Pindahkan selector panel fuel pump ke OFF, pasang LOTO, tutup valve inlet & outlet, buang tekanan udara lewat vent valve atas, dan drain fuel vessel."}, {"heading": "2. Spesifikasi Elemen & Pemasangan Groove", "content": "Vessel RVMF menggunakan elemen tipe DFO. Vessel RVFS menggunakan 2 elemen: HOCP (diameter luar 8 inch) dan HSP (diameter luar 4 inch). Pastikan dudukan dan groove bersih serta elemen duduk sempurna agar tidak terjadi bypass/penyaringan tidak maksimal."}, {"heading": "3. Pengoperasian & Frekuensi VSD", "content": "Setelah ganti filter, isi vessel perlahan (VSD minimal 24 Hz jika memakai pompa) dengan vent valve terbuka sampai penuh lalu buka valve outlet. Pada operasi harian: buka valve inlet & outlet, jalankan pompa VSD minimal 25 Hz, dan lakukan drain air di tabung 1 & 2 sebanyak 1x per hari."}], "tags": ["wi", "fts", "filter", "dpg", "15 psi", "rvmf", "rvfs", "dfo", "hocp", "hsp", "vsd", "24 hz", "25 hz", "ss/wi009/abo/012"]}], "offline_qa": [{"id": "QA-01", "category": "EMCP & Alarm", "keywords": ["al1", "high water temperature", "suhu air tinggi", "shutdown", "op5", "p015", "107"], "question": "Muncul kode AL1 di upper display GSC dan unit shutdown, apa artinya?", "answer": "AL1 adalah kode shutdown High Water Temperature. Suhu air pendingin engine mencapai batas setpoint high water jacket (107 °C / 225 °F pada OP5 – P015), sehingga GSC memutus operasi (shutdown) engine dan menampilkan AL1.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-02", "category": "EMCP & Alarm", "keywords": ["alarm mode", "shutdown mode", "bedanya alarm dan shutdown", "flashing"], "question": "Apa perbedaan respons GSC saat Alarm Mode dibanding Shutdown Mode?", "answer": "Pada Alarm Mode: lampu alarm berkedip (flashing), kode CID/FMI muncul saat tombol alarm code ditekan, dan engine tetap running serta masih bisa di-start. Pada Shutdown Mode: lampu fault shutdown menyala aktif, kode CID/FMI langsung tampil di upper display, dan engine langsung shutdown.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-03", "category": "EMCP & Diagnostic", "keywords": ["memori fault log", "12 diagnostic", "batas diagnostic", "terhapus"], "question": "Berapa kapasitas maksimal fault log di GSC dan apa yang terjadi jika penuh?", "answer": "Memori GSC menampung maksimal 12 diagnostic code. Jika jumlah fault melebihi 12, diagnostic code yang tersimpan paling awal akan terhapus otomatis.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-04", "category": "EMCP & Service Mode", "keywords": ["service mode", "op1", "op3", "op4", "hapus fault", "clearing", "password"], "question": "Bagaimana cara melihat fault log (OP1) dan menghapusnya (OP4) di EMCP?", "answer": "Posisikan ECS ke OFF/RESET, tekan tombol SERVICE MODE hingga muncul SERV berkedip dan OP1 di layar bawah. Tekan SELECT lalu SCROLL RIGHT untuk membaca fault log. Untuk menghapus di OP4, masukkan password terlebih dahulu di menu OP3, masuk ke OP4, pilih kode hingga berkedip, lalu tekan dan tahan ENTER selama 2 detik.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-05", "category": "EMCP & Diagnostic", "keywords": ["cid 100", "cid 190", "fmi", "oil pressure", "speed sensor"], "question": "Apa arti kode diagnostik CID 100 dan CID 190 pada EMCP II+?", "answer": "CID 100 adalah Pressure Sensor (Engine Oil) dan CID 190 adalah Speed Sensor (Engine). Keterangan FMI: FMI 2 = incorrect signal, FMI 3 = voltage above normal, FMI 4 = voltage below normal.", "reference_file": "Microsoft Word - Bab II Electronic Module Control Panel EMCP (1).pdf"}, {"id": "QA-06", "category": "Governor & MPU", "keywords": ["mpu", "magnetic pick up", "air gap", "270", "350 ohm", "2 vac"], "question": "Berapa standar air gap, tahanan, dan tegangan output Magnetic Pick Up (MPU)?", "answer": "Air gap MPU disetel dengan memutar sensor hingga menyentuh puncak gigi ring gear lalu diputar balik berlawanan jarum jam sebesar 270° (3/4 putaran) dan dikunci locknut. Tahanan normal kumparan 100 s/d 350 ohm, dengan tegangan output saat engine running minimal 2 VAC.", "reference_file": "Microsoft Word - Bab III Governor (1).pdf"}, {"id": "QA-07", "category": "WI FTS", "keywords": ["dpg", "15 psi", "ganti filter fts", "rvmf", "rvfs"], "question": "Kapan filter FTS (RVMF dan RVFS) wajib diganti?", "answer": "Elemen filter wajib diganti apabila Differential Pressure Gauge (DPG) pada masing-masing vessel (RVMF maupun RVFS) sudah mencapai angka maksimal 15 Psi.", "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"}, {"id": "QA-08", "category": "WI FTS", "keywords": ["dfo", "hocp", "hsp", "8 inch", "4 inch", "groove"], "question": "Apa tipe elemen filter pada RVMF & RVFS dan apa dampaknya jika terganjal di groove?", "answer": "RVMF menggunakan elemen tipe DFO. RVFS berisi dua elemen: HOCP (diameter luar 8 inch) dan HSP (diameter luar 4 inch). Jika filter tidak duduk rata di groove atau terganjal kotoran, penyaringan tidak maksimal dan performa FTS turun drastis.", "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"}, {"id": "QA-09", "category": "WI FTS", "keywords": ["vsd", "24 hz", "25 hz", "valve outlet", "drain harian fts"], "question": "Berapa setting VSD pompa FTS dan prosedur operasi hariannya?", "answer": "Saat pengisian vessel setelah ganti filter (bila tanpa tekanan gravitasi), set VSD pompa minimal 24 Hz. Saat operasi harian, buka valve inlet & outlet dan set VSD minimal 25 Hz. Pastikan valve outlet terbuka ke tangki harian agar tekanan vessel tidak melebihi batas desain, serta lakukan drain air di tabung 1 & 2 sebanyak 1x per hari.", "reference_file": "0924_SS_WI_ABO_FTS (1).pdf"}, {"id": "QA-10", "category": "WI PM 3000 Radiator", "keywords": ["pm 3000", "3000 jam", "50 c", "tutup radiator", "cap radiator"], "question": "Kapan PM 3000 coolant radiator dilakukan dan syarat suhu membuka cap radiator?", "answer": "PM 3000 dilaksanakan setiap 3.000 jam operasi (± 10%) atau prematur bila terjadi kontaminasi/drain coolant. Cap radiator hanya boleh dibuka saat engine stop dan suhu air pendingin sudah <= 50 °C.", "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"}, {"id": "QA-11", "category": "WI PM 3000 Radiator", "keywords": ["ph", "tds", "340 ppm", "19 liter", "sca", "air baku"], "question": "Apa syarat kualitas air baku, debit pengisian, dan dosis SCA pada PM 3000?", "answer": "Air baku (utamakan air isi ulang) wajib memiliki pH 5.5 – 9.0 dan TDS maksimal 340 ppm (340 mg/L). Debit pengisian maksimal 19 liter/menit. Dosis SCA adalah 5% dari total kapasitas coolant untuk engine CAT (Tabel 5.3.1) dan 3 liter (0.75%) untuk engine Mitsubishi.", "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"}, {"id": "QA-12", "category": "WI PM 3000 Radiator", "keywords": ["13 cm", "3 menit", "3516 ta", "480", "24 liter", "kapasitas"], "question": "Bagaimana prosedur pengisian agar udara tidak terjebak & berapa kapasitas 3516 TA Open?", "answer": "Hentikan pengisian saat level coolant 13 cm di bawah lubang pengisian, pantau selama 3 menit, dan tambahkan air jika permukaan turun agar udara keluar. Untuk CAT 3516 TA (YAS) Open 1825 kVA (Original CAT), kapasitasnya 233 L (engine) + 247 L (radiator) = 480 L total dengan 24 L SCA.", "reference_file": "0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf"}, {"id": "QA-13", "category": "Basic Generator", "keywords": ["syarat ac generator", "star", "wye", "0.58", "1.732", "tegangan fasa"], "question": "Apa 3 syarat pembangkitan AC Generator dan rumus tegangan hubungan Star (Wye)?", "answer": "Tiga syarat mutlak AC generator: 1) Konduktor (main stator), 2) Magnetic Field (main rotor tereksitasi), dan 3) Relative Motion (putaran prime mover). Pada hubungan Star/Wye: Vp-n = 0.58 × Vp-p dan Vp-p = 1.732 × Vp-n.", "reference_file": "7. Basic Generator (Ke2).pdf"}, {"id": "QA-14", "category": "Basic Engine", "keywords": ["4 langkah", "5 sistem", "intake", "compression", "power", "exhaust", "basic engine"], "question": "Sebutkan 4 langkah kerja diesel dan 5 sistem utama pada Basic Engine!", "answer": "Empat langkah diesel engine: Intake, Compression, Power, dan Exhaust. Lima sistem utama: 1) Sistem Pelumas, 2) Sistem Pendingin, 3) Sistem Bahan Bakar, 4) Sistem Udara Masuk & Gas Buang, 5) Sistem Start Unit & Pengisian Battery.", "reference_file": "Training Basic Engine (Komponen Komponen).pdf"}, {"id": "QA-15", "category": "Basic Operator", "keywords": ["cooling down", "warming up", "pre-start", "dar", "serah terima shift"], "question": "Apa langkah wajib operator sebelum start dan sebelum mematikan genset secara normal?", "answer": "Sebelum start: lakukan pre-start check (level oli, coolant, bahan bakar, baterai, pastikan LOTO terlepas). Sebelum normal stop: turunkan beban bertahap, lepas breaker, lakukan cooling down tanpa beban 3–5 menit sebelum posisi ECS STOP.", "reference_file": "1. Pengoperasian Genset.pdf"}, {"id": "QA-16", "category": "Basic Engine", "keywords": ["komponen utama engine", "piston", "crankshaft", "camshaft", "cylinder liner", "flywheel"], "question": "Apa saja komponen utama struktur mekanikal pada Basic Engine?", "answer": "Komponen utama mekanikal diesel engine meliputi: Cylinder Block & Cylinder Liner, Cylinder Head beserta mekanisme katup (Valve, Rocker Arm, Push Rod, Camshaft), Piston beserta Compression & Oil Ring, Connecting Rod, Crankshaft, Main & Thrust Bearing, Vibration Damper, Flywheel + Ring Gear, serta Oil Pan.", "reference_file": "Training Basic Engine (Komponen Komponen).pdf"}, {"id": "QA-17", "category": "Basic Engine", "keywords": ["fungsi sistem pelumas", "fungsi oli", "piston cooling jet", "pelumasan"], "question": "Apa fungsi utama Sistem Pelumas (Lubricating System) pada diesel engine?", "answer": "Sistem pelumas berfungsi mengurangi gesekan antar komponen bergerak (bearing, liner, camshaft), mendinginkan bagian dalam mesin (termasuk melalui piston cooling jet), membersihkan gram/kotoran menuju filter, serta membantu penyekatan antara ring piston dan dinding liner.", "reference_file": "Training Basic Engine (Komponen Komponen).pdf"}], "coolant_table": [{"no": 1, "prefix": "3516 TA (YAS)", "type": "Container", "kva": 1825, "engine": 233, "radiator": 160, "total": 393, "sca": 20, "ac_rad": "-", "ac_sca": "-", "maker": "ORCA", "spec": "6 Row"}, {"no": 2, "prefix": "3516 TA (YAS)", "type": "Container", "kva": 1825, "engine": 233, "radiator": 240, "total": 473, "sca": 24, "ac_rad": "-", "ac_sca": "-", "maker": "AAI", "spec": "9 Row"}, {"no": 3, "prefix": "3516 BTA (YAT)", "type": "Container", "kva": 2000, "engine": 233, "radiator": 215, "total": 448, "sca": 22, "ac_rad": 115, "ac_sca": 6, "maker": "PERFEX", "spec": "JW 8 Row, AC 4 Row"}, {"no": 4, "prefix": "3516 BHD (YAW)", "type": "-", "kva": 2275, "engine": 233, "radiator": 215, "total": 448, "sca": 22, "ac_rad": 130, "ac_sca": 7, "maker": "PERFEX", "spec": "JW 8 Row, AC 5 Row"}, {"no": 5, "prefix": "3516 BTA (YAT)", "type": "-", "kva": 2000, "engine": 233, "radiator": 206, "total": 439, "sca": 22, "ac_rad": 116, "ac_sca": 6, "maker": "AAI", "spec": "-"}, {"no": 6, "prefix": "3516 TA (YAS)", "type": "Open", "kva": 1825, "engine": 233, "radiator": 247, "total": 480, "sca": 24, "ac_rad": "-", "ac_sca": "-", "maker": "Original CAT", "spec": "-"}, {"no": 7, "prefix": "3516 TA (CMD, ZAL, 25Z)", "type": "Open", "kva": 1825, "engine": 233, "radiator": 247, "total": 480, "sca": 24, "ac_rad": "-", "ac_sca": "-", "maker": "Original CAT", "spec": "-"}, {"no": 8, "prefix": "3516 BTA (FDN, 7RN)", "type": "Open", "kva": 2000, "engine": 233, "radiator": 247, "total": 480, "sca": 24, "ac_rad": "-", "ac_sca": "-", "maker": "Original CAT", "spec": "-"}, {"no": 9, "prefix": "SR-16PTA Mits", "type": "Open", "kva": 1500, "engine": "-", "radiator": "-", "total": 0, "sca": 3, "ac_rad": "-", "ac_sca": "-", "maker": "-", "spec": "-"}, {"no": 10, "prefix": "SR-16PTA Mits", "type": "Container", "kva": 1500, "engine": 170, "radiator": 175, "total": 345, "sca": 3, "ac_rad": "-", "ac_sca": "-", "maker": "-", "spec": "-"}]};
     const STORAGE_KEY = 'sipandu_pltd_db_v2';
     const SESSION_KEY = 'sipandu_pltd_session_v2';
     const USER_PROFILE_KEY = 'sipandu_pltd_user_profile_v1';
@@ -812,6 +880,7 @@
       if (offlineGreet) offlineGreet.textContent = `Mode Offline terpisah untuk ${name} — cari jawaban tersimpan di database lokal.`;
 
       renderProfileTab();
+      syncOnlineConfigInputs();
     }
 
     function updateStatusText() {
@@ -823,6 +892,8 @@
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
+      window.addEventListener('online', refreshOnlineStatusBadge);
+      window.addEventListener('offline', refreshOnlineStatusBadge);
       setTimeout(() => {
         const splash = document.getElementById('splashScreen');
         splash.style.opacity = '0';
@@ -994,30 +1065,268 @@
       chat.scrollTop = chat.scrollHeight;
     }
 
-    function askOnlineAI(e) {
-      e.preventDefault();
-      const input = document.getElementById('aiInput');
-      const q = input.value.trim();
-      if (!q) return;
-      const userName = getActiveUserName();
-      appendUserMessage(q);
-      input.value = '';
+    const AI_STOPWORDS = new Set([
+      'yang', 'dan', 'atau', 'di', 'ke', 'dari', 'pada', 'untuk', 'dengan', 'dalam',
+      'apa', 'bagaimana', 'gimana', 'kenapa', 'mengapa', 'kapan', 'berapa', 'mana',
+      'jika', 'kalau', 'saat', 'ketika', 'itu', 'ini', 'ada', 'adalah', 'saja', 'ya', 'dong', 'nih', 'deh'
+    ]);
 
+    function extractAiKeywords(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9.°%/-]+/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter(w => w.length >= 2 && !AI_STOPWORDS.has(w));
+    }
+
+    function scoreAiMatch(query, keywords = [], textPool = '') {
+      const qLow = String(query || '').toLowerCase().trim();
+      const qWords = extractAiKeywords(qLow);
+      const poolLow = String(textPool || '').toLowerCase();
+      let score = 0;
+
+      if (!qLow) return 0;
+      if (poolLow.includes(qLow)) score += 10;
+
+      for (const kw of keywords) {
+        const kLow = String(kw || '').toLowerCase().trim();
+        if (!kLow) continue;
+        if (qLow === kLow) score += 18;
+        else if (qLow.includes(kLow)) score += 8;
+      }
+
+      for (const w of qWords) {
+        const hasDigit = /\d/.test(w);
+        if (poolLow.includes(w)) {
+          score += hasDigit ? 5 : 2.5;
+        }
+      }
+
+      return score;
+    }
+
+    const ONLINE_CFG_KEY = 'sipandu_pltd_online_cfg_v1';
+    let onlineHistory = [];
+
+    function getOnlineConfig() {
+      const meta = appDB.app_meta || {};
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(ONLINE_CFG_KEY) || '{}');
+      } catch (e) {}
+      return {
+        provider: saved.provider || meta.ai_provider || 'gemini',
+        model: (saved.model || meta.ai_model || 'gemini-2.5-flash').trim(),
+        apiKey: (saved.apiKey || meta.ai_api_key || '').trim(),
+        endpoint: (saved.endpoint || meta.ai_endpoint || '').trim(),
+        syncUrl: (saved.syncUrl || meta.sync_url || '').trim(),
+        syncToken: (saved.syncToken || meta.sync_token || '').trim()
+      };
+    }
+
+    function syncOnlineConfigInputs() {
+      const cfg = getOnlineConfig();
+      const pEl = document.getElementById('cfgAiProvider');
+      const mEl = document.getElementById('cfgAiModel');
+      const kEl = document.getElementById('cfgAiKey');
+      const eEl = document.getElementById('cfgAiEndpoint');
+      const suEl = document.getElementById('cfgSyncUrl');
+      const stEl = document.getElementById('cfgSyncToken');
+      if (pEl) pEl.value = cfg.provider;
+      if (mEl) mEl.value = cfg.model;
+      if (kEl) kEl.value = cfg.apiKey;
+      if (eEl) eEl.value = cfg.endpoint;
+      if (suEl) suEl.value = cfg.syncUrl;
+      if (stEl) stEl.value = cfg.syncToken;
+      refreshOnlineStatusBadge();
+    }
+
+    function onProviderChange() {
+      const p = document.getElementById('cfgAiProvider')?.value || 'gemini';
+      const mEl = document.getElementById('cfgAiModel');
+      if (p === 'gemini' && mEl && !mEl.value.trim()) {
+        mEl.value = 'gemini-2.5-flash';
+      }
+    }
+
+    function toggleOnlineConfig() {
+      const form = document.getElementById('onlineConfigForm');
+      if (!form) return;
+      form.classList.toggle('hidden');
+      syncOnlineConfigInputs();
+    }
+
+    function saveOnlineSettings() {
+      const cfg = {
+        provider: document.getElementById('cfgAiProvider')?.value || 'gemini',
+        model: (document.getElementById('cfgAiModel')?.value || 'gemini-2.5-flash').trim(),
+        apiKey: (document.getElementById('cfgAiKey')?.value || '').trim(),
+        endpoint: (document.getElementById('cfgAiEndpoint')?.value || '').trim(),
+        syncUrl: (document.getElementById('cfgSyncUrl')?.value || '').trim(),
+        syncToken: (document.getElementById('cfgSyncToken')?.value || '').trim()
+      };
+      localStorage.setItem(ONLINE_CFG_KEY, JSON.stringify(cfg));
+      appDB.app_meta = {
+        ...(appDB.app_meta || {}),
+        ai_provider: cfg.provider,
+        ai_model: cfg.model,
+        ai_api_key: cfg.apiKey,
+        ai_endpoint: cfg.endpoint,
+        sync_url: cfg.syncUrl,
+        sync_token: cfg.syncToken
+      };
+      saveDB();
+      refreshOnlineStatusBadge();
+      alert('Pengaturan koneksi online tersimpan di perangkat ini.');
+    }
+
+    function refreshOnlineStatusBadge() {
+      const badge = document.getElementById('liveConnStatus');
+      if (!badge) return;
+      const cfg = getOnlineConfig();
+      const hasNet = navigator.onLine;
+      if (!hasNet) {
+        badge.style.color = 'var(--orange)';
+        badge.textContent = 'Koneksi Online: Perangkat Offline (Fallback Database Lokal Aktif)';
+        return;
+      }
+      if (cfg.provider === 'custom' && cfg.endpoint) {
+        badge.style.color = 'var(--green)';
+        badge.textContent = `Koneksi Online Aktif: Custom Endpoint (${cfg.endpoint})`;
+      } else if (cfg.apiKey) {
+        badge.style.color = 'var(--green)';
+        badge.textContent = `Koneksi Online Aktif: Gemini (${cfg.model || 'gemini-2.5-flash'})`;
+      } else {
+        badge.style.color = 'var(--gold)';
+        badge.textContent = 'Koneksi Online: Belum Ada API Key / Endpoint (Pakai Database Lokal)';
+      }
+    }
+
+    function buildDatabaseContext(query) {
+      const qLow = String(query || '').toLowerCase();
+      const tokens = extractAiKeywords(qLow);
+
+      const scoredDocs = [];
+      (appDB.documents || []).forEach(doc => {
+        (doc.sections || []).forEach(sec => {
+          const pool = `${doc.title || ''} ${doc.doc_code || ''} ${sec.heading || ''} ${sec.content || ''} ${(doc.tags || []).join(' ')}`;
+          const s = scoreAiMatch(qLow, doc.tags || [], pool);
+          scoredDocs.push({ score: s, file: doc.file_name, title: doc.title, heading: sec.heading, content: sec.content });
+        });
+      });
+      scoredDocs.sort((a, b) => b.score - a.score);
+
+      const scoredQa = (appDB.offline_qa || []).map(item => {
+        const pool = `${item.category || ''} ${item.question || ''} ${item.answer || ''} ${(item.keywords || []).join(' ')}`;
+        return { score: scoreAiMatch(qLow, item.keywords || [], pool), item };
+      }).sort((a, b) => b.score - a.score);
+
+      const topDocs = scoredDocs.slice(0, 4).map(d =>
+        `[File: ${d.file} | ${d.title} - ${d.heading}] ${d.content}`
+      ).join('\n');
+
+      const topQa = scoredQa.slice(0, 4).map(qItem =>
+        `[File: ${qItem.item.reference_file} | Q: ${qItem.item.question}] ${qItem.item.answer}`
+      ).join('\n');
+
+      const coolantSummary = (appDB.coolant_table || []).slice(0, 10).map(r =>
+        `${r.prefix} (${r.type}, ${r.kva} kVA): Engine ${r.engine}L, Rad ${r.radiator}L, Total ${r.total}L, SCA ${r.sca}L`
+      ).join('; ');
+
+      return {
+        contextText: `REFERENSI DOKUMEN:\n${topDocs}\n\nREFERENSI Q&A:\n${topQa}\n\nDATA COOLANT:\n${coolantSummary}`,
+        topFile: (scoredDocs[0] && scoredDocs[0].score >= 2.5)
+          ? scoredDocs[0].file
+          : ((scoredQa[0] && scoredQa[0].score >= 2.5) ? scoredQa[0].item.reference_file : 'Gemini Cloud + Database SIPANDU PLTD'),
+        tokens
+      };
+    }
+
+    function formatAiTextToHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    async function callRealOnlineAI(promptText, userName) {
+      const cfg = getOnlineConfig();
+      const ctx = buildDatabaseContext(promptText);
+      const systemInstruction = [
+        `Anda adalah asisten teknis SIPANDU PLTD untuk ${userName} di PT Sumberdaya Sewatama / PLTD Tarakan.`,
+        'Jawab dalam bahasa Indonesia yang jelas, praktis, dan akurat untuk operator/teknisi PLTD.',
+        'Utamakan fakta dari konteks database SIPANDU PLTD jika relevan, dan sebutkan nama file referensi bila mengutip dokumen/prosedur.',
+        'Jika menjawab di luar konteks database, jelaskan secara ringkas dan hati-hati.',
+        ctx.contextText
+      ].join('\n\n');
+
+      if (cfg.provider === 'custom' && cfg.endpoint) {
+        const headers = { 'Content-Type': 'application/json' };
+        if (cfg.apiKey) headers['Authorization'] = `Bearer ${cfg.apiKey}`;
+        const res = await fetch(cfg.endpoint, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            prompt: promptText,
+            user: userName,
+            history: onlineHistory.slice(-8),
+            context: ctx.contextText,
+            systemInstruction
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const answer = data.reply || data.answer || data.text || data.message || JSON.stringify(data);
+        return { text: answer, refFile: data.reference_file || ctx.topFile };
+      }
+
+      if (!cfg.apiKey) {
+        throw new Error('NO_API_KEY');
+      }
+
+      const modelName = cfg.model || 'gemini-2.5-flash';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+      const contents = [
+        ...onlineHistory.slice(-6).map(h => ({
+          role: h.role === 'user' ? 'user' : 'model',
+          parts: [{ text: h.text }]
+        })),
+        { role: 'user', parts: [{ text: promptText }] }
+      ];
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents,
+          generationConfig: { temperature: 0.35 }
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = data?.error?.message || `HTTP ${res.status}`;
+        throw new Error(msg);
+      }
+
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const replyText = parts.map(p => p.text || '').join('').trim();
+      if (!replyText) throw new Error('Respons kosong dari server AI');
+      return { text: replyText, refFile: `${ctx.topFile} • ${modelName}` };
+    }
+
+    function runLocalFallbackAnswer(q, userName) {
       const qLow = q.toLowerCase();
-      const tokens = qLow.split(/[^a-z0-9]+/).filter(t => t.length >= 2);
-
+      const tokens = extractAiKeywords(qLow);
       let bestQa = null;
       let bestQaScore = 0;
-      appDB.offline_qa.forEach(item => {
-        let score = 0;
-        if (qLow === item.question.toLowerCase()) score += 20;
-        item.keywords.forEach(kw => {
-          if (qLow.includes(kw.toLowerCase())) score += 4;
-        });
-        tokens.forEach(tok => {
-          if (item.question.toLowerCase().includes(tok)) score += 1;
-          if (item.answer.toLowerCase().includes(tok)) score += 1;
-        });
+      (appDB.offline_qa || []).forEach(item => {
+        const pool = `${item.category || ''} ${item.question || ''} ${item.answer || ''} ${(item.keywords || []).join(' ')}`;
+        const score = scoreAiMatch(qLow, item.keywords || [], pool);
         if (score > bestQaScore) {
           bestQaScore = score;
           bestQa = item;
@@ -1025,21 +1334,127 @@
       });
 
       const docHit = searchDocuments(qLow, tokens);
-      if (docHit && docHit.score >= bestQaScore) {
+      const docScore = docHit ? docHit.score : 0;
+
+      if (docHit && docScore >= bestQaScore && docScore >= 2.5) {
+        return {
+          html: `<strong>Untuk ${userName} (${docHit.doc.title}):</strong><br/><strong>${docHit.section.heading}:</strong> ${docHit.section.content}`,
+          ref: `${docHit.doc.file_name} (Lokal)`
+        };
+      }
+      if (bestQa && bestQaScore >= 2.5) {
+        return {
+          html: `<strong>Untuk ${userName} (${bestQa.category}):</strong><br/>${bestQa.answer}`,
+          ref: `${bestQa.reference_file} (Lokal)`
+        };
+      }
+      return {
+        html: `Maaf ${userName}, koneksi AI online belum aktif/terjangkau dan informasi tersebut belum ditemukan di database lokal SIPANDU PLTD.`,
+        ref: 'Database SIPANDU PLTD'
+      };
+    }
+
+    async function askOnlineAI(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const q = input.value.trim();
+      if (!q) return;
+      const userName = getActiveUserName();
+      appendUserMessage(q);
+      input.value = '';
+      onlineHistory.push({ role: 'user', text: q });
+
+      const welcome = document.getElementById('geminiWelcomeState');
+      if (welcome) welcome.classList.add('hidden');
+      const chat = document.getElementById('chatLog');
+      const pendingDiv = document.createElement('div');
+      pendingDiv.className = 'msg ai';
+      pendingDiv.innerHTML = `<em>Menghubungi server AI online untuk ${userName}...</em>`;
+      chat.appendChild(pendingDiv);
+      chat.scrollTop = chat.scrollHeight;
+
+      try {
+        const liveRes = await callRealOnlineAI(q, userName);
+        pendingDiv.remove();
+        onlineHistory.push({ role: 'model', text: liveRes.text });
         appendAiMessage(
-          `<strong>Untuk ${userName} (${docHit.doc.title}):</strong><br/><strong>${docHit.section.heading}:</strong> ${docHit.section.content}`,
-          docHit.doc.file_name
+          `<strong>Untuk ${userName}:</strong><br/>${formatAiTextToHtml(liveRes.text)}`,
+          liveRes.refFile
         );
-      } else if (bestQa && bestQaScore >= 2) {
-        appendAiMessage(
-          `<strong>Untuk ${userName} (${bestQa.category}):</strong><br/>${bestQa.answer}`,
-          bestQa.reference_file
-        );
-      } else {
-        appendAiMessage(
-          `Maaf ${userName}, informasi tersebut belum ditemukan di dalam database dokumen SIPANDU PLTD.`,
-          'Database SIPANDU PLTD'
-        );
+      } catch (err) {
+        pendingDiv.remove();
+        const fb = runLocalFallbackAnswer(q, userName);
+        const note = err.message === 'NO_API_KEY'
+          ? `<div style="font-size:11px;color:var(--gold);margin-bottom:6px;">Mode online belum memiliki API Key — menampilkan hasil database lokal:</div>`
+          : `<div style="font-size:11px;color:#FDBA74;margin-bottom:6px;">Koneksi online gagal (${err.message}) — menampilkan hasil database lokal:</div>`;
+        appendAiMessage(`${note}${fb.html}`, fb.ref);
+      }
+    }
+
+    async function testOnlineConnection() {
+      const userName = getActiveUserName();
+      try {
+        const res = await callRealOnlineAI('Jawab singkat: Koneksi SIPANDU PLTD siap.', userName);
+        alert(`Koneksi Online Berhasil!
+
+Balasan: ${res.text}`);
+      } catch (err) {
+        alert(`Tes Koneksi Gagal: ${err.message}`);
+      }
+    }
+
+    async function pullCloudDatabase() {
+      const cfg = getOnlineConfig();
+      if (!cfg.syncUrl) {
+        alert('Isi URL Sinkronisasi Database Cloud terlebih dahulu.');
+        return;
+      }
+      try {
+        const headers = {};
+        if (cfg.syncToken) headers['Authorization'] = `Bearer ${cfg.syncToken}`;
+        const res = await fetch(cfg.syncUrl, { headers });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const cloudDb = await res.json();
+        if (!cloudDb.documents || !cloudDb.offline_qa) {
+          throw new Error('Format JSON cloud tidak memuat documents & offline_qa');
+        }
+        const mergedMeta = { ...(appDB.app_meta || {}), ...(cloudDb.app_meta || {}) };
+        appDB = { ...cloudDb, app_meta: mergedMeta };
+        saveDB();
+        renderHomeSearchResults();
+        renderDatabaseTitles();
+        renderCoolantTable();
+        renderDevList();
+        renderProfileTab();
+        alert('Database berhasil ditarik dari cloud.');
+      } catch (err) {
+        alert(`Gagal tarik DB cloud: ${err.message}`);
+      }
+    }
+
+    async function pushCloudDatabase() {
+      const cfg = getOnlineConfig();
+      if (!cfg.syncUrl) {
+        alert('Isi URL Sinkronisasi Database Cloud terlebih dahulu.');
+        return;
+      }
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (cfg.syncToken) headers['Authorization'] = `Bearer ${cfg.syncToken}`;
+        const payload = JSON.parse(JSON.stringify(appDB));
+        if (payload.app_meta) {
+          delete payload.app_meta.ai_api_key;
+          delete payload.app_meta.sync_token;
+        }
+        const res = await fetch(cfg.syncUrl, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        alert('Database berhasil dikirim ke cloud.');
+      } catch (err) {
+        alert(`Gagal kirim DB ke cloud: ${err.message}`);
       }
     }
 
@@ -1090,15 +1505,15 @@
       appDB.documents.forEach(doc => {
         let tagBonus = 0;
         (doc.tags || []).forEach(tg => {
-          if (qLow.includes(tg.toLowerCase())) tagBonus += 4;
+          const tLow = String(tg || '').toLowerCase().trim();
+          if (!tLow) return;
+          if (qLow === tLow) tagBonus += 12;
+          else if (qLow.includes(tLow)) tagBonus += 6;
         });
         (doc.sections || []).forEach(sec => {
-          let score = tagBonus;
-          const hay = (doc.title + ' ' + sec.heading + ' ' + sec.content).toLowerCase();
-          tokens.forEach(tok => {
-            if (hay.includes(tok)) score += 2;
-          });
-          if (score >= 4 && (!best || score > best.score)) {
+          const hay = `${doc.title || ''} ${doc.summary || ''} ${sec.heading || ''} ${sec.content || ''}`;
+          const score = tagBonus + scoreAiMatch(qLow, [], hay);
+          if (score >= 2.5 && (!best || score > best.score)) {
             best = { doc, section: sec, score };
           }
         });
@@ -1185,7 +1600,7 @@
       card.className = 'doc-card';
       const isLiked = userProfile.likedIds.includes(doc.id);
       const pdfBtn = doc.pdf_path
-        ? `<a href="${encodeURI(doc.pdf_path)}" target="_blank" download class="btn-sm cyan" onclick="recordDownloadedFile('${doc.id}', '${escapeJs(doc.file_name)}', '${escapeJs(doc.title)}')">📑 PDF</a>`
+        ? `<button type="button" class="btn-sm cyan" onclick="openDocPdf('${doc.id}')">📑 Baca PDF</button>`
         : '';
 
       card.innerHTML = `
@@ -1302,7 +1717,26 @@
       }
     }
 
-    function openDocModal(id) {
+    function togglePdfViewer(show, pdfUrl) {
+      const box = document.getElementById('mPdfViewer');
+      const frame = document.getElementById('mPdfFrame');
+      if (!box || !frame) return;
+      if (show && pdfUrl) {
+        frame.src = pdfUrl;
+        box.classList.remove('hidden');
+      } else {
+        frame.src = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    function openDocPdf(id) {
+      const doc = appDB.documents.find(d => d.id === id);
+      if (!doc || !doc.pdf_path) return;
+      openDocModal(id, true);
+    }
+
+    function openDocModal(id, autoShowPdf = false) {
       const doc = appDB.documents.find(d => d.id === id);
       if (!doc) return;
 
@@ -1313,12 +1747,19 @@
       document.getElementById('mFile').textContent = `Referensi File: ${doc.file_name}`;
 
       const pdfLink = document.getElementById('mPdfLink');
-      if (doc.pdf_path) {
-        pdfLink.href = encodeURI(doc.pdf_path);
+      const encodedUrl = doc.pdf_path ? encodeURI(doc.pdf_path) : '';
+      if (encodedUrl) {
+        pdfLink.href = encodedUrl;
         pdfLink.onclick = () => recordDownloadedFile(doc.id, doc.file_name, doc.title);
         pdfLink.classList.remove('hidden');
       } else {
         pdfLink.classList.add('hidden');
+      }
+
+      if (autoShowPdf && encodedUrl) {
+        togglePdfViewer(true, encodedUrl);
+      } else {
+        togglePdfViewer(false);
       }
 
       const secWrap = document.getElementById('mSections');
@@ -1333,6 +1774,7 @@
     }
 
     function closeModal() {
+      togglePdfViewer(false);
       document.getElementById('docModal').classList.add('hidden');
     }
 
