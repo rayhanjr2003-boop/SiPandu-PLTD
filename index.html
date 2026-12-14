@@ -24,46 +24,58 @@
     <div class="credit-tag">Memuat Database & Sistem Panduan Cerdas...</div>
   </div>
 
-  <!-- 2. LOGIN SCREEN -->
+  <!-- 2. LOGIN SCREEN (BAGIAN 2) -->
   <div id="loginScreen" class="hidden">
-    <div class="login-card">
-      <div class="sewatama-banner">
-        <div class="sewatama-logo">
-          <div class="sewatama-dot"></div>
-          <div>
-            <div style="color:#fff;">SEWATAMA</div>
-            <div style="font-size:9px;color:var(--gold);letter-spacing:1px;">POWER SOLUTIONS PROVIDER</div>
+    <div class="login-card login-card-centered">
+      <div class="login-hero-top">
+        <img src="logo-sipandu.png" alt="Logo SIPANDU" class="login-main-logo" />
+        <div class="login-sewatama-brand">
+          <div class="sewatama-wordmark">
+            <span class="sewatama-swirl" aria-hidden="true"></span>
+            <div>
+              <div class="sewatama-title">SEWATAMA</div>
+              <div class="sewatama-sub">POWER SOLUTIONS PROVIDER</div>
+            </div>
           </div>
+          <div class="login-site-caption">SIPANDU PLTD — SEWATAMA PLTD TARAKAN</div>
         </div>
-        <img src="logo-sipandu.png" alt="Logo SIPANDU" style="width:44px;height:44px;border-radius:11px;border:1px solid var(--gold);object-fit:cover;" />
       </div>
 
-      <h2 style="font-size:19px;font-weight:900;margin-bottom:4px;">Akses Login SIPANDU PLTD</h2>
-      <p style="font-size:12px;color:#CBD5E1;margin-bottom:13px;">Pilih tingkatan akses atau isi User & Password.</p>
-
-      <div class="role-pills">
-        <button type="button" class="role-pill active" onclick="presetRole('operator', this)">Operator</button>
-        <button type="button" class="role-pill" onclick="presetRole('trainer', this)">Trainer</button>
-        <button type="button" class="role-pill" onclick="presetRole('developer', this)">Developer</button>
-      </div>
-
-      <div id="loginError" class="login-error hidden">User atau Password tidak sesuai.</div>
+      <div id="loginError" class="login-error hidden">Peran, Nama Lengkap, Kode Unik, atau Password tidak sesuai.</div>
 
       <form onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="loginUser" class="form-control" placeholder="Masukkan Username" required />
+          <label for="loginRoleSelect">Pilih Peran</label>
+          <select id="loginRoleSelect" class="form-control" onchange="onLoginRoleChange()">
+            <option value="operator">Operator (Ops Grup)</option>
+            <option value="trainer">Trainer / Site Leader</option>
+            <option value="developer">Developer</option>
+          </select>
         </div>
+
+        <div id="devCodeGroup" class="form-group hidden">
+          <label for="loginDevCode">Kode Unik Developer</label>
+          <input type="password" id="loginDevCode" class="form-control" placeholder="Masukkan kode unik akses Developer" autocomplete="off" />
+        </div>
+
         <div class="form-group">
-          <label>Password</label>
+          <label for="loginUser">Username (Nama Lengkap)</label>
+          <input type="text" id="loginUser" class="form-control" placeholder="Masukkan Nama Lengkap Anda" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPass">Password</label>
           <input type="password" id="loginPass" class="form-control" placeholder="Masukkan Password" required />
         </div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#CBD5E1;margin-bottom:14px;cursor:pointer;">
+
+        <label class="remember-row">
           <input type="checkbox" id="rememberMe" checked /> Simpan sesi login di perangkat ini
         </label>
-        <button type="submit" class="btn-primary">MASUK APLIKASI</button>
+
+        <button type="submit" class="btn-primary btn-gold-gradient">Masuk</button>
       </form>
-      <div class="credit-tag" style="text-align:center;margin-top:12px;">SIPANDU PLTD • by Rayhan Hidayat</div>
+
+      <div class="credit-tag login-footer-credit">SIPANDU PLTD • by Rayhan Hidayat</div>
     </div>
   </div>
 
@@ -93,42 +105,84 @@
         <button id="navHome" class="nav-tab active" onclick="switchTab('tabHome', this)">🏠 Beranda</button>
         <button id="navDocs" class="nav-tab" onclick="switchTab('tabDocs', this)">📚 Database Dokumen & WI</button>
         <button id="navPart" class="nav-tab" onclick="switchTab('tabPart', this)">🔩 Part Number</button>
-        <button id="navAI" class="nav-tab" onclick="switchTab('tabAI', this)">🤖 Asisten</button>
-        <button id="navProfile" class="nav-tab" onclick="switchTab('tabProfile', this)">👤 Profil</button>
+        <button id="navAI" class="nav-tab" onclick="switchTab('tabAI', this)">🤖 SiPandai</button>
+        <button id="navBelajar" class="nav-tab" onclick="switchTab('tabBelajar', this)">🎓 Ruang Belajar</button>
+        <button id="navMengajar" class="nav-tab" onclick="handleRuangMengajarNav(this)">🧑‍🏫 Ruang Mengajar <span id="mengajarNavLock">🔒</span></button>
         <button id="navCoolant" class="nav-tab" onclick="switchTab('tabCoolant', this)">🧪 Coolant & SCA</button>
-        <button id="devTabBtn" class="nav-tab hidden" onclick="switchTab('tabDev', this)">🛠️ Developer Studio</button>
+        <button id="navProfile" class="nav-tab" onclick="switchTab('tabProfile', this)">👤 Profil</button>
+        <button id="devTabBtn" class="nav-tab hidden" onclick="switchTab('tabDev', this)">🛠️ Developer & Log</button>
       </div>
 
-      <!-- TAB 0: BERANDA -->
+      <!-- TAB 0: BERANDA (BAGIAN 3: GRID MENU SIMPEL LANGSUNG KLIK) -->
       <section id="tabHome" class="home-panel">
         <div class="home-greet-bar">
           <div>
-            <div id="homeGreeting" style="font-size:15px;font-weight:900;color:var(--gold);">Selamat datang di SIPANDU PLTD</div>
-            <div id="homeSubgreeting" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Isi nama user dan cari file yang dibutuhkan.</div>
+            <div id="homeGreeting" style="font-size:15px;font-weight:900;color:var(--gold);">Beranda SIPANDU PLTD</div>
+            <div id="homeSubgreeting" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Pilih menu di bawah untuk langsung mengakses fitur.</div>
           </div>
           <span id="homeUserBadge" class="badge-role">USER</span>
+        </div>
+
+        <div class="home-menu-wrapper">
+          <div class="home-menu-section-label">Beranda &amp; Daftar Menu Utama</div>
+          <div id="homeQuickMenuGrid" class="home-quick-grid">
+            <button type="button" class="home-menu-tile" onclick="switchTab('tabHome', document.getElementById('navHome'))">
+              <div class="tile-icon">🏠</div>
+              <div class="tile-label">Beranda</div>
+            </button>
+
+            <button type="button" class="home-menu-tile" onclick="switchTab('tabDocs', document.getElementById('navDocs'))">
+              <div class="tile-icon">📚</div>
+              <div class="tile-label">Database Dokumen &amp; WI</div>
+            </button>
+
+            <button type="button" class="home-menu-tile" onclick="switchTab('tabPart', document.getElementById('navPart'))">
+              <div class="tile-icon">🔩</div>
+              <div class="tile-label">Part Number</div>
+            </button>
+
+            <button type="button" class="home-menu-tile" onclick="switchTab('tabAI', document.getElementById('navAI'))">
+              <div class="tile-icon">🤖</div>
+              <div class="tile-label">SiPandai</div>
+            </button>
+
+            <button type="button" class="home-menu-tile" onclick="switchTab('tabBelajar', document.getElementById('navBelajar'))">
+              <div class="tile-icon">🎓</div>
+              <div class="tile-label">Ruang Belajar</div>
+            </button>
+
+            <button type="button" id="tileRuangMengajar" class="home-menu-tile" onclick="handleRuangMengajarNav(document.getElementById('navMengajar'))">
+              <div class="tile-icon">🧑‍🏫 <span id="tileMengajarLock" class="tile-lock-badge">🔒</span></div>
+              <div class="tile-label">Ruang Mengajar</div>
+            </button>
+
+            <button type="button" class="home-menu-tile" onclick="switchTab('tabCoolant', document.getElementById('navCoolant'))">
+              <div class="tile-icon">🧪</div>
+              <div class="tile-label">Coolant &amp; SCA</div>
+            </button>
+
+            <button type="button" class="home-menu-tile" onclick="switchTab('tabProfile', document.getElementById('navProfile'))">
+              <div class="tile-icon">👤</div>
+              <div class="tile-label">Profil</div>
+            </button>
+
+            <button type="button" id="tileDevStudio" class="home-menu-tile hidden" onclick="switchTab('tabDev', document.getElementById('devTabBtn'))">
+              <div class="tile-icon">🛠️</div>
+              <div class="tile-label">Developer &amp; Log</div>
+            </button>
+          </div>
         </div>
 
         <div class="home-search-panel">
           <div class="home-search-grid">
             <div class="form-group" style="margin-bottom:0;">
-              <label>Nama User</label>
-              <input type="text" id="homeUserNameInput" class="form-control" placeholder="Ketik nama user..." oninput="updateActiveUserName(this.value)" />
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Cari File / Dokumen / WI / Part Number</label>
-              <input type="text" id="homeFileSearchInput" class="form-control" placeholder="Ketik nama file, judul, atau part number..." oninput="renderHomeSearchResults()" />
+              <label>Cari Cepat Dokumen / WI / File</label>
+              <input type="text" id="homeFileSearchInput" class="form-control" placeholder="Ketik nama file, judul, atau kata kunci..." oninput="renderHomeSearchResults()" />
             </div>
             <div style="display:flex;align-items:flex-end;">
               <button type="button" class="btn-primary" onclick="renderHomeSearchResults()">CARI FILE</button>
             </div>
           </div>
-        </div>
-
-        <div class="home-hero-visual">
-          <div style="font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:0.8px;">SIPANDU PLTD • BERANDA PENCARIAN DOKUMEN</div>
-          <div id="homeBannerGreeting" style="font-size:17px;font-weight:900;color:#fff;">Siap bertugas</div>
-          <div style="font-size:12px;color:#CBD5E1;">Hasil file langsung tampil di bawah sesuai kata kunci pencarian.</div>
         </div>
 
         <div class="home-results-panel">
@@ -137,100 +191,98 @@
         </div>
       </section>
 
-      <!-- TAB 1: ASISTEN -->
+      <!-- TAB 1: ASISTEN AI "SIPANDAI" (BAGIAN 4) -->
       <section id="tabAI" class="ai-box hidden">
-        <div class="mode-switch-bar">
-          <div>
-            <div style="font-size:14px;font-weight:800;">Asisten SIPANDU PLTD</div>
-            <div id="aiModeCaption" style="font-size:11px;color:var(--text-muted);">Tanya prosedur, sistem engine, maupun part number & letak gambar komponennya.</div>
-          </div>
-          <div class="mode-toggle">
-            <button id="btnModeOnline" class="mode-btn active-online" onclick="setAiMode('online')">● ONLINE</button>
-            <button id="btnModeOffline" class="mode-btn" onclick="setAiMode('offline')">● OFFLINE</button>
-          </div>
-        </div>
-
-        <div id="onlineConfigPanel" style="background:rgba(9,21,38,0.92);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <div>
-              <div id="liveConnStatus" style="font-size:12px;font-weight:800;color:var(--cyan);">Koneksi Online: Belum Dikonfigurasi</div>
-              <div style="font-size:11px;color:var(--text-muted);">Mendukung Gemini API, endpoint kustom, pencarian Part Number + gambar komponen, serta sinkronisasi DB cloud.</div>
-            </div>
-            <button type="button" class="btn-sm cyan" onclick="toggleOnlineConfig()">⚙️ Atur Koneksi API</button>
-          </div>
-          <div id="onlineConfigForm" class="hidden" style="border-top:1px solid var(--border);padding-top:10px;margin-top:8px;">
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
-              <div class="form-group" style="margin-bottom:8px;">
-                <label>Mode / Provider AI</label>
-                <select id="cfgAiProvider" class="form-control" onchange="onProviderChange()">
-                  <option value="gemini">Gemini API (Langsung)</option>
-                  <option value="custom">Endpoint / Backend Kustom (POST JSON)</option>
-                </select>
+        <div class="sipandai-header">
+          <div class="sipandai-title-row">
+            <button type="button" class="btn-sm" onclick="switchTab('tabHome', document.getElementById('navHome'))">← Beranda</button>
+            <div class="sipandai-brand">
+              <img src="logo-sipandu.png" alt="SiPandai" />
+              <div>
+                <div style="font-size:15px;font-weight:900;color:#fff;">SiPandai <span style="font-size:11px;color:var(--gold);font-weight:700;">• Asisten AI SIPANDU</span></div>
+                <div id="aiModeCaption" style="font-size:11px;color:var(--text-muted);">Mode Online aktif — mengutamakan rujukan dokumen &amp; database lokal lalu memperluas jawaban.</div>
               </div>
-              <div class="form-group" style="margin-bottom:8px;">
-                <label>Model Gemini</label>
-                <input type="text" id="cfgAiModel" class="form-control" placeholder="gemini-2.5-flash" />
-              </div>
-              <div class="form-group" style="margin-bottom:8px;">
-                <label>API Key / Bearer Token</label>
-                <input type="password" id="cfgAiKey" class="form-control" placeholder="Tempel API Key atau token..." />
-              </div>
-              <div class="form-group" style="margin-bottom:8px;">
-                <label>Custom Endpoint URL (Opsional)</label>
-                <input type="text" id="cfgAiEndpoint" class="form-control" placeholder="https://.../api/chat" />
-              </div>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;border-top:1px dashed var(--border);padding-top:10px;margin-top:4px;">
-              <div class="form-group" style="margin-bottom:8px;">
-                <label>URL Sinkronisasi Database Cloud (GET/POST JSON)</label>
-                <input type="text" id="cfgSyncUrl" class="form-control" placeholder="https://.../api/sipandu-db" />
-              </div>
-              <div class="form-group" style="margin-bottom:8px;">
-                <label>Sync Auth Token (Opsional)</label>
-                <input type="password" id="cfgSyncToken" class="form-control" placeholder="Token sinkronisasi DB..." />
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-              <button type="button" class="btn-sm gold" onclick="saveOnlineSettings()">💾 Simpan Pengaturan</button>
-              <button type="button" class="btn-sm cyan" onclick="testOnlineConnection()">🔌 Tes Koneksi AI</button>
-              <button type="button" class="btn-sm" onclick="pullCloudDatabase()">☁️ Tarik DB Cloud</button>
-              <button type="button" class="btn-sm" onclick="pushCloudDatabase()">☁️ Kirim DB ke Cloud</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="onlineView">
-          <div class="gemini-stage" id="chatLog">
-            <div id="geminiWelcomeState" class="gemini-empty-state">
-              <div class="gemini-sparkle">✦</div>
-              <div id="geminiTurnTitle" class="gemini-turn-title">Giliran Anda, User</div>
-              <div class="gemini-turn-sub">Contoh: "Part Number gasket Oil drain turbo" atau topik panduan PLTD lainnya.</div>
             </div>
           </div>
 
-          <form class="chat-input-row" onsubmit="askOnlineAI(event)">
-            <input type="text" id="aiInput" class="form-control" placeholder="Ketik pertanyaan atau part number komponen..." required />
-            <button type="submit" class="btn-send">KIRIM</button>
-          </form>
-        </div>
-
-        <div id="offlineView" class="offline-stage hidden">
-          <div style="font-size:13px;font-weight:800;color:var(--green);margin-bottom:4px;">Mode Offline — Pencarian Kasus & Part Number Lokal</div>
-          <div id="offlineUserGreeting" style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;">Tampilan terpisah khusus database lokal offline.</div>
-          <form class="chat-input-row" onsubmit="searchOfflineMode(event)">
-            <input type="text" id="offlineSearchInput" class="form-control" placeholder="Cari kasus (AL1, MPU, DPG 15 Psi) atau Part Number (gasket oil drain turbo)..." required />
-            <button type="submit" class="btn-send" style="background:var(--green);color:#052E16;">CARI</button>
-          </form>
-          <div id="offlineResultBox" class="offline-result-box">
-            Ketik kata kunci kasus atau part number untuk melihat jawaban beserta gambar halaman komponen dari database offline.
+          <div class="sipandai-mode-bar">
+            <button type="button" id="btnModeOffline" class="sipandai-switch-pill" onclick="setAiMode('offline')">
+              <span>Mode Offline</span>
+              <span class="switch-dot"></span>
+            </button>
+            <button type="button" id="btnModeOnline" class="sipandai-switch-pill active-online" onclick="setAiMode('online')">
+              <span>Mode Online (Gemini AI)</span>
+              <span class="switch-dot"></span>
+            </button>
+            <button type="button" id="btnToggleApiCfg" class="btn-sm cyan" onclick="toggleOnlineConfig()">⚙️ Koneksi</button>
           </div>
         </div>
+
+        <div id="onlineConfigForm" class="hidden" style="background:rgba(9,21,38,0.95);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
+          <div id="liveConnStatus" style="font-size:12px;font-weight:800;color:var(--cyan);margin-bottom:8px;">Koneksi Online: Mengecek status...</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>Mode / Provider AI</label>
+              <select id="cfgAiProvider" class="form-control" onchange="onProviderChange()">
+                <option value="gemini">Gemini API (Langsung)</option>
+                <option value="custom">Endpoint / Backend Kustom (POST JSON)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>Model Gemini</label>
+              <input type="text" id="cfgAiModel" class="form-control" placeholder="gemini-2.5-flash" />
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>API Key / Bearer Token</label>
+              <input type="password" id="cfgAiKey" class="form-control" placeholder="Tempel API Key atau token..." />
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>Custom Endpoint URL (Opsional)</label>
+              <input type="text" id="cfgAiEndpoint" class="form-control" placeholder="https://.../api/chat" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;border-top:1px dashed var(--border);padding-top:10px;margin-top:4px;">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>URL Google Apps Script (Log, Materi, Skor &amp; Kritik)</label>
+              <input type="text" id="cfgSyncUrl" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>Sync Auth Token (Opsional)</label>
+              <input type="password" id="cfgSyncToken" class="form-control" placeholder="Token sinkronisasi..." />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="btn-sm gold" onclick="saveOnlineSettings()">💾 Simpan Pengaturan</button>
+            <button type="button" class="btn-sm cyan" onclick="testOnlineConnection()">🔌 Tes Koneksi AI</button>
+            <button type="button" class="btn-sm" onclick="syncAllPendingQueues(true)">🔄 Sinkronkan Antrean Sekarang</button>
+          </div>
+        </div>
+
+        <!-- CHAT STAGE UNIFIED (ONLINE & OFFLINE) + MIC -->
+        <div class="gemini-stage" id="chatLog">
+          <div id="geminiWelcomeState" class="gemini-empty-state">
+            <div class="gemini-sparkle">✦</div>
+            <div id="geminiTurnTitle" class="gemini-turn-title">Halo, ada yang bisa SiPandai bantu?</div>
+            <div id="geminiTurnSub" class="gemini-turn-sub">Tanya prosedur WI, troubleshooting mesin, atau part number komponen lewat ketikan maupun suara (Mic).</div>
+          </div>
+        </div>
+
+        <div id="micStatusBanner" class="mic-status-bar hidden">
+          <span>🎙️ Mendengarkan suara Anda... Silakan bicara jelas.</span>
+          <button type="button" class="btn-sm danger" onclick="stopVoiceInput()">Selesai</button>
+        </div>
+
+        <form class="sipandai-composer" onsubmit="askSiPandai(event)">
+          <input type="text" id="aiInput" class="form-control" placeholder="Tanyakan ke SiPandai (misal: Cara cek filter RVMF)..." required />
+          <button type="button" id="btnMicInput" class="btn-mic" title="Tanya lewat suara (Mic)" onclick="toggleVoiceInput()">🎙️</button>
+          <button type="submit" class="btn-send-circle" title="Kirim pertanyaan">➤</button>
+        </form>
       </section>
 
       <!-- TAB 2: DATABASE DOKUMEN & WI -->
       <section id="tabDocs" class="hidden">
         <div class="filter-row">
-          <input type="text" id="docSearch" class="form-control" style="max-width:320px;" placeholder="Cari judul, nama file, atau part number..." oninput="renderDatabaseTitles()" />
+          <input type="text" id="docSearch" class="form-control" style="max-width:320px;" placeholder="Cari judul, nama file, atau kata kunci..." oninput="renderDatabaseTitles()" />
           <select id="docCatFilter" class="form-control" style="max-width:250px;" onchange="onCategoryChange()">
             <option value="ALL">Semua Kategori Database</option>
             <option value="Rules perusahaan">Rules perusahaan</option>
@@ -251,7 +303,7 @@
           <button type="button" class="subcat-btn" data-sys="Cooling system" onclick="selectSystemEngineSub('Cooling system', this)">Cooling system</button>
           <button type="button" class="subcat-btn" data-sys="Lubrication system" onclick="selectSystemEngineSub('Lubrication system', this)">Lubrication system</button>
           <button type="button" class="subcat-btn" data-sys="Fuel system" onclick="selectSystemEngineSub('Fuel system', this)">Fuel system</button>
-          <button type="button" class="subcat-btn" data-sys="Air Inlet & Exhaust system" onclick="selectSystemEngineSub('Air Inlet & Exhaust system', this)">Air Inlet & Exhaust system</button>
+          <button type="button" class="subcat-btn" data-sys="Air Inlet &amp; Exhaust system" onclick="selectSystemEngineSub('Air Inlet & Exhaust system', this)">Air Inlet &amp; Exhaust system</button>
           <button type="button" class="subcat-btn" data-sys="Electrical System" onclick="selectSystemEngineSub('Electrical System', this)">Electrical System</button>
         </div>
 
@@ -270,9 +322,14 @@
       <!-- TAB PART NUMBER TERPISAH -->
       <section id="tabPart" class="hidden">
         <div class="part-lookup-panel">
-          <div style="font-size:13.5px;font-weight:900;color:var(--gold);">🔎 Pencarian Part Number & Gambar Letak Komponen (YAS & YAT)</div>
+          <div style="font-size:13.5px;font-weight:900;color:var(--gold);">🔎 Pencarian Part Number &amp; Gambar Letak Komponen (YAS &amp; YAT)</div>
           <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
             Ketik part number atau nama komponen (contoh: <em>gasket oil drain turbo</em>, <em>oil drain</em>, <em>turbo</em>, atau kode part) untuk langsung menampilkan gambar halaman komponennya.
+          </div>
+          <div id="partModelSubBar" class="subcat-bar" style="margin-top:10px;margin-bottom:0;">
+            <button type="button" class="subcat-btn active" data-part-model="ALL" onclick="selectPartModel('ALL', this)">Semua Model</button>
+            <button type="button" class="subcat-btn" data-part-model="YAS" onclick="selectPartModel('YAS', this)">YAS (TA)</button>
+            <button type="button" class="subcat-btn" data-part-model="YAT" onclick="selectPartModel('YAT', this)">YAT (B)</button>
           </div>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <input type="text" id="partLookupInput" class="form-control" style="flex:1;min-width:220px;" placeholder="Contoh: gasket oil drain turbo" oninput="renderPartLookupResults()" />
@@ -282,33 +339,243 @@
         </div>
       </section>
 
-      <!-- TAB 3: PROFIL -->
+      <!-- TAB RUANG BELAJAR (BAGIAN 6) -->
+      <section id="tabBelajar" class="hidden">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div>
+              <div style="font-size:16px;font-weight:900;color:var(--gold);">🎓 Ruang Belajar Operator PLTD</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Pelajari materi/file yang disiapkan Trainer &amp; kerjakan latihan soal untuk meningkatkan skor kompetensi.</div>
+            </div>
+            <span id="belajarCountBadge" class="badge-role">0 Materi</span>
+          </div>
+
+          <div id="belajarListView">
+            <div id="belajarMateriGrid" class="doc-grid"></div>
+          </div>
+
+          <div id="belajarDetailView" class="hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <button type="button" class="btn-sm" onclick="closeBelajarMateri()">← Kembali ke Daftar Materi</button>
+              <span id="belajarDetailCat" class="doc-cat">MATERI</span>
+            </div>
+
+            <div style="background:#091526;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;">
+              <h3 id="belajarDetailTitle" style="font-size:16px;color:#fff;margin-bottom:6px;">Judul Materi</h3>
+              <div id="belajarDetailMeta" style="font-size:11.5px;color:var(--cyan);margin-bottom:8px;">Dibuat oleh Trainer</div>
+              <p id="belajarDetailDesc" style="font-size:13px;line-height:1.55;color:#E2E8F0;white-space:pre-line;"></p>
+              <div id="belajarDetailFileWrap" style="margin-top:10px;"></div>
+            </div>
+
+            <div id="belajarQuizBox" style="background:#091526;border:1px solid var(--gold);border-radius:12px;padding:14px;">
+              <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:4px;">📝 Latihan Soal / Evaluasi Pemahaman</div>
+              <div id="belajarQuizSub" style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px;">Jawab semua pertanyaan berikut lalu klik Kirim Jawaban.</div>
+              <div id="belajarQuestionsContainer"></div>
+              <div id="belajarSubmitRow" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary" style="max-width:240px;" onclick="submitBelajarQuiz()">KIRIM JAWABAN &amp; HITUNG SKOR</button>
+              </div>
+              <div id="belajarResultBanner" class="hidden" style="margin-top:14px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB RUANG MENGAJAR (BAGIAN 5 — KHUSUS TRAINER/SITE LEADER & DEVELOPER) -->
+      <section id="tabMengajar" class="hidden">
+        <div class="dev-grid">
+          <div class="profile-card" style="margin-bottom:0;border-color:var(--gold);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <h3 style="font-size:16px;color:var(--gold);">🧑‍🏫 Ruang Mengajar — Trainer / Site Leader</h3>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Buat materi pembelajaran, tautkan file dokumen/PDF, dan tambahkan soal latihan langsung di aplikasi tanpa edit GitHub.</p>
+              </div>
+              <button type="button" class="btn-sm cyan" onclick="syncTrainingToCloud()">☁️ Sinkronkan Materi &amp; Soal</button>
+            </div>
+          </div>
+
+          <!-- FORM TAMBAH MATERI -->
+          <div class="profile-card" style="margin-bottom:0;">
+            <h4 style="font-size:14px;color:#fff;margin-bottom:10px;">1. Tambah Materi / File Pelajaran Baru</h4>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+              <div class="form-group">
+                <label>Judul Materi / Topik</label>
+                <input type="text" id="tmTitle" class="form-control" placeholder="Contoh: Prosedur Penggantian Filter RVMF" />
+              </div>
+              <div class="form-group">
+                <label>Kategori Materi</label>
+                <select id="tmCategory" class="form-control">
+                  <option value="Work Instruction (WI)">Work Instruction (WI)</option>
+                  <option value="Basic Operator">Basic Operator</option>
+                  <option value="Basic Engine">Basic Engine</option>
+                  <option value="System Engine">System Engine</option>
+                  <option value="Basic Generator">Basic Generator</option>
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Rules perusahaan">Rules perusahaan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Pilih File Dokumen Lokal (Opsional)</label>
+                <select id="tmLocalDocRef" class="form-control">
+                  <option value="">-- Tanpa lampiran file lokal / pakai link --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Atau Link File / Google Drive / URL (Opsional)</label>
+                <input type="text" id="tmCustomLink" class="form-control" placeholder="https://... atau nama_file.pdf" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Ringkasan / Poin Materi yang Harus Dipelajari Operator</label>
+              <textarea id="tmDesc" class="form-control" placeholder="Tuliskan poin penting prosedur, batasan parameter, atau panduan belajar..."></textarea>
+            </div>
+            <button type="button" class="btn-primary" style="max-width:250px;" onclick="addTrainingMateri()">SIMPAN MATERI KE RUANG BELAJAR</button>
+          </div>
+
+          <!-- FORM TAMBAH SOAL -->
+          <div class="profile-card" style="margin-bottom:0;">
+            <h4 style="font-size:14px;color:#fff;margin-bottom:10px;">2. Tambah Soal Latihan untuk Materi</h4>
+            <div class="form-group">
+              <label>Pilih Materi Tujuan</label>
+              <select id="tqMateriSelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label>Pertanyaan Soal</label>
+              <textarea id="tqQuestion" class="form-control" style="min-height:68px;" placeholder="Tulis pertanyaan pilihan ganda..."></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+              <div class="form-group">
+                <label>Opsi A</label>
+                <input type="text" id="tqOptA" class="form-control" placeholder="Pilihan jawaban A" />
+              </div>
+              <div class="form-group">
+                <label>Opsi B</label>
+                <input type="text" id="tqOptB" class="form-control" placeholder="Pilihan jawaban B" />
+              </div>
+              <div class="form-group">
+                <label>Opsi C</label>
+                <input type="text" id="tqOptC" class="form-control" placeholder="Pilihan jawaban C" />
+              </div>
+              <div class="form-group">
+                <label>Opsi D</label>
+                <input type="text" id="tqOptD" class="form-control" placeholder="Pilihan jawaban D" />
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+              <div class="form-group">
+                <label>Kunci Jawaban</label>
+                <select id="tqAnswer" class="form-control">
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Pembahasan Singkat (Opsional)</label>
+                <input type="text" id="tqExplain" class="form-control" placeholder="Penjelasan jawaban benar sesuai WI" />
+              </div>
+            </div>
+            <button type="button" class="btn-primary" style="max-width:250px;" onclick="addTrainingSoal()">TAMBAHKAN SOAL</button>
+          </div>
+
+          <!-- DAFTAR MATERI & SOAL AKTIF -->
+          <div class="profile-card" style="margin-bottom:0;">
+            <h4 style="font-size:14px;color:var(--gold);margin-bottom:10px;">Daftar Materi &amp; Bank Soal Aktif</h4>
+            <div id="mengajarMateriList" class="profile-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PROFIL, MOTIVASI/PANTUN, PROGRES OPERATOR, REKAP TRAINER & KRITIK SARAN (BAGIAN 7) -->
       <section id="tabProfile" class="hidden">
         <div class="profile-card">
           <div class="profile-header">
             <div style="display:flex;align-items:center;gap:12px;">
-              <img src="logo-sipandu.png" alt="Profil SIPANDU" style="width:48px;height:48px;border-radius:12px;border:1.5px solid var(--gold);object-fit:cover;" />
+              <img src="logo-sipandu.png" alt="Profil SIPANDU" style="width:52px;height:52px;border-radius:14px;border:1.5px solid var(--gold);object-fit:cover;" />
               <div>
-                <div id="profileUserName" style="font-size:17px;font-weight:900;color:#fff;">Nama User</div>
-                <div id="profileUserMeta" style="font-size:11.5px;color:var(--gold);">Profil SIPANDU PLTD</div>
+                <div id="profileUserName" style="font-size:18px;font-weight:900;color:#fff;">Nama Lengkap User</div>
+                <div id="profileUserMeta" style="font-size:11.5px;color:var(--gold);">Role • SIPANDU PLTD</div>
+                <div id="profileDeviceMeta" style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">Device ID: -</div>
               </div>
             </div>
-            <button type="button" class="btn-sm gold" onclick="switchTab('tabHome', document.getElementById('navHome'))">Ubah Nama</button>
+            <button type="button" class="btn-sm danger" onclick="logout()">Ganti Akun / Keluar</button>
           </div>
 
-          <div style="margin-bottom:16px;">
-            <div class="profile-section-title">File yang Didownload</div>
-            <div id="profileDownloadedList" class="profile-list"></div>
+          <!-- KARTU MOTIVASI & PANTUN UNIK PER USER -->
+          <div class="motivation-pantun-grid">
+            <div class="motivation-box">
+              <div class="mp-label">💡 Motivasi Kerja Hari Ini</div>
+              <div id="profileMotivationText" class="mp-text">-</div>
+            </div>
+            <div class="pantun-box">
+              <div class="mp-label">🎭 Pantun Penyemangat Shift</div>
+              <div id="profilePantunText" class="mp-text" style="white-space:pre-line;">-</div>
+            </div>
           </div>
 
-          <div style="margin-bottom:16px;">
-            <div class="profile-section-title">Lanjutkan Membaca</div>
-            <div id="profileContinueList" class="profile-list"></div>
+          <!-- PROGRES BELAJAR OPERATOR (TAMPIL UNTUK OPERATOR & DEVELOPER) -->
+          <div id="operatorProgressSection" style="margin-top:16px;">
+            <div class="profile-section-title">📈 Progres Perkembangan Belajar Saya</div>
+            <div id="operatorStatsBar" class="stats-mini-grid"></div>
+            <div id="operatorScoreHistoryList" class="profile-list" style="margin-top:8px;"></div>
           </div>
 
-          <div>
-            <div class="profile-section-title">Judul yang Kamu Suka</div>
-            <div id="profileLikedList" class="profile-list"></div>
+          <!-- REKAP SKOR SEMUA OPERATOR (KHUSUS TRAINER / SITE LEADER & DEVELOPER) -->
+          <div id="trainerRecapSection" class="hidden" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+            <div class="profile-section-title">🏆 Rekap Skor Perkembangan Seluruh Operator</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Operator</th>
+                    <th>Materi Dikerjakan</th>
+                    <th>Rata-Rata Skor</th>
+                    <th>Skor Tertinggi</th>
+                    <th>Status</th>
+                    <th>Terakhir Dikerjakan</th>
+                  </tr>
+                </thead>
+                <tbody id="trainerScoreRecapTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- KOLOM KRITIK & SARAN UNTUK DEVELOPER -->
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+            <div class="profile-section-title">💬 Kritik &amp; Saran untuk Developer</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:8px;">
+              <select id="feedbackCategory" class="form-control">
+                <option value="Fitur Aplikasi">Fitur Aplikasi</option>
+                <option value="Tampilan UI">Tampilan UI</option>
+                <option value="Materi & Soal">Materi &amp; Soal</option>
+                <option value="Database & Dokumen">Database &amp; Dokumen</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <input type="text" id="feedbackText" class="form-control" placeholder="Tulis kritik, saran, atau kendala aplikasi untuk Developer..." />
+            </div>
+            <button type="button" class="btn-sm gold" onclick="submitFeedbackToDeveloper()">📨 Kirim Kritik &amp; Saran</button>
+          </div>
+
+          <!-- PANEL KRITIK & SARAN KHUSUS DEVELOPER -->
+          <div id="developerFeedbackSection" class="hidden" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--gold);">
+            <div class="profile-section-title">📬 Kotak Masuk Kritik &amp; Saran User (Khusus Developer)</div>
+            <div id="developerFeedbackList" class="profile-list"></div>
+          </div>
+
+          <!-- RIWAYAT BACAAN & FAVORIT -->
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+            <div>
+              <div class="profile-section-title">File yang Didownload</div>
+              <div id="profileDownloadedList" class="profile-list"></div>
+            </div>
+            <div>
+              <div class="profile-section-title">Lanjutkan Membaca</div>
+              <div id="profileContinueList" class="profile-list"></div>
+            </div>
+            <div>
+              <div class="profile-section-title">Judul yang Kamu Suka</div>
+              <div id="profileLikedList" class="profile-list"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -316,7 +583,7 @@
       <!-- TAB 4: TABEL COOLANT & SCA -->
       <section id="tabCoolant" class="hidden">
         <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;">
-          <div style="font-size:14px;font-weight:800;color:var(--gold);">Tabel 5.3.1 Kapasitas Coolant Radiator & Dosis SCA</div>
+          <div style="font-size:14px;font-weight:800;color:var(--gold);">Tabel 5.3.1 Kapasitas Coolant Radiator &amp; Dosis SCA</div>
           <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">
             Syarat air baku: pH 5.5–9.0 | TDS maks 340 ppm | Debit isi maks 19 L/menit | Suhu buka cap &le; 50 °C.<br/>
             <strong>Referensi File:</strong> 0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf (SS/WI004/ABO/012)
@@ -334,14 +601,31 @@
         </div>
       </section>
 
-      <!-- TAB 5: DEVELOPER STUDIO -->
+      <!-- TAB 5: DEVELOPER STUDIO & RIWAYAT LOG AKSES (BAGIAN 1) -->
       <section id="tabDev" class="hidden">
         <div class="dev-grid">
+          <!-- PANEL RIWAYAT LOG AKSES PER USER & PERANGKAT/IP -->
+          <div style="background:var(--bg-card);border:1px solid var(--cyan);border-radius:14px;padding:14px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+              <div>
+                <h3 style="font-size:15px;color:var(--cyan);">📊 Riwayat Log Akses Aplikasi &amp; File (Khusus Developer)</h3>
+                <p style="font-size:11.5px;color:var(--text-muted);">Dikelompokkan berdasarkan Nama Lengkap + Device ID / IP. Mendukung antrean otomatis saat mode pesawat/offline.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <span id="pendingLogBadge" class="badge-role">Antrean Offline: 0</span>
+                <button type="button" class="btn-sm cyan" onclick="syncAllPendingQueues(true)">🔄 Kirim Antrean ke Sheets</button>
+                <button type="button" class="btn-sm gold" onclick="fetchLogsFromCloud()">☁️ Muat Log Sheets</button>
+              </div>
+            </div>
+            <div id="devAccessLogGroups" class="profile-list"></div>
+          </div>
+
+          <!-- KELOLA DATABASE DOKUMEN -->
           <div style="background:var(--bg-card);border:1px solid var(--gold);border-radius:14px;padding:14px;">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
               <div>
-                <h3 style="font-size:15px;color:var(--gold);">Developer Studio — Kelola Database & Format</h3>
-                <p style="font-size:11.5px;color:var(--text-muted);">Tambah, ubah, hapus file referensi & Q&A Offline, atau ekspor/impor file JSON.</p>
+                <h3 style="font-size:15px;color:var(--gold);">Developer Studio — Kelola Database &amp; Format</h3>
+                <p style="font-size:11.5px;color:var(--text-muted);">Tambah, ubah, hapus file referensi &amp; Q&amp;A Offline, atau ekspor/impor file JSON.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn-sm gold" onclick="exportDatabaseJSON()">⬇️ Unduh JSON DB</button>
@@ -403,7 +687,7 @@
           </div>
 
           <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px;">
-            <h4 style="font-size:14px;margin-bottom:10px;color:#fff;">➕ Tambah Pertanyaan & Jawaban Mode Offline</h4>
+            <h4 style="font-size:14px;margin-bottom:10px;color:#fff;">➕ Tambah Pertanyaan &amp; Jawaban Mode Offline</h4>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
               <div class="form-group">
                 <label>Kategori Kasus</label>
@@ -426,7 +710,7 @@
               <label>Kata Kunci (pisahkan dengan koma)</label>
               <input type="text" id="qaKeywords" class="form-control" placeholder="dpg, 15 psi, fts" />
             </div>
-            <button type="button" class="btn-primary" style="max-width:240px;" onclick="saveOfflineQA()">SIMPAN Q&A OFFLINE</button>
+            <button type="button" class="btn-primary" style="max-width:240px;" onclick="saveOfflineQA()">SIMPAN Q&amp;A OFFLINE</button>
           </div>
 
           <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px;">
