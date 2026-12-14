@@ -1,4 +1,4 @@
-:root {
+    :root {
       --bg-dark: #071120;
       --bg-navy: #0B192C;
       --bg-card: rgba(17, 34, 61, 0.92);
@@ -53,48 +53,67 @@
     @keyframes loadProg { to { width: 100%; } }
     .credit-tag { font-size: 12px; color: #E2E8F0; text-shadow: 0 2px 6px rgba(0,0,0,0.9); }
 
-    /* 2. LOGIN SCREEN */
+    /* 2. LOGIN SCREEN (BAGIAN 2) */
     #loginScreen {
       min-height: 100vh;
       background:
-        linear-gradient(180deg, rgba(7,17,32,0.42) 0%, rgba(7,17,32,0.78) 52%, rgba(7,17,32,0.96) 100%),
+        linear-gradient(180deg, rgba(7,17,32,0.34) 0%, rgba(7,17,32,0.72) 48%, rgba(7,17,32,0.95) 100%),
         url('bg-sipandu.png') center top/cover no-repeat;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px 18px 34px;
     }
     .login-card {
-      width: 100%; max-width: 420px;
+      width: 100%; max-width: 400px;
       background: rgba(11, 25, 44, 0.88);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      border-radius: 22px;
-      padding: 22px 20px;
-      box-shadow: 0 24px 55px rgba(0,0,0,0.75);
-      backdrop-filter: blur(12px);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      border-radius: 24px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.78);
+      backdrop-filter: blur(14px);
     }
-    .sewatama-banner {
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(9, 21, 38, 0.92); border: 1px solid rgba(249, 115, 22, 0.5);
-      border-radius: 14px; padding: 10px 14px; margin-bottom: 16px;
+    .login-hero-top {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      margin-bottom: 16px;
     }
-    .sewatama-logo {
-      display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 1px; font-size: 15px;
+    .login-main-logo {
+      width: 78px; height: 78px; border-radius: 20px;
+      border: 2px solid var(--gold); object-fit: cover;
+      box-shadow: 0 10px 28px rgba(250, 204, 21, 0.25);
+      margin-bottom: 12px;
     }
-    .sewatama-dot {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: conic-gradient(from 45deg, var(--orange), var(--gold), var(--orange));
-      border: 2px solid #fff;
+    .login-sewatama-brand {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
-    .role-pills {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+    .sewatama-wordmark {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 6px 14px; border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
     }
-    .role-pill {
-      background: #0B192C; border: 1px solid var(--border); color: var(--text-muted);
-      padding: 9px 6px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      cursor: pointer; text-align: center; transition: 0.2s;
+    .sewatama-swirl {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(from 25deg, #EA580C 0deg 110deg, #1E293B 110deg 210deg, #F97316 210deg 310deg, #0F172A 310deg 360deg);
+      border: 2px solid #EA580C;
     }
-    .role-pill.active {
-      background: linear-gradient(135deg, rgba(249,115,22,0.28), rgba(250,204,21,0.22));
-      border-color: var(--gold); color: #fff;
+    .sewatama-title {
+      font-size: 17px; font-weight: 900; letter-spacing: 1.5px; color: #1E293B; line-height: 1.05; text-align: left;
+    }
+    .sewatama-sub {
+      font-size: 7.5px; font-weight: 800; letter-spacing: 1.2px; color: #475569; text-align: left;
+    }
+    .login-site-caption {
+      font-size: 11px; font-weight: 800; color: #E2E8F0; letter-spacing: 0.7px; margin-top: 6px;
+    }
+    .remember-row {
+      display: flex; align-items: center; gap: 8px; font-size: 12px;
+      color: #CBD5E1; margin-bottom: 14px; cursor: pointer;
+    }
+    .btn-gold-gradient {
+      background: linear-gradient(90deg, #D97706, #FACC15, #EA580C);
+      color: #091526; font-weight: 900; font-size: 15px;
+    }
+    .login-footer-credit {
+      text-align: center; margin-top: 14px; font-size: 11.5px; color: #CBD5E1;
     }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; color: #CBD5E1; margin-bottom: 5px; font-weight: 600; }
@@ -165,7 +184,7 @@
       border-color: var(--gold); color: #fff;
     }
 
-    /* BERANDA */
+    /* BERANDA (BAGIAN 3: GRID MENU SIMPEL) */
     .home-panel {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; backdrop-filter: blur(10px);
@@ -175,6 +194,46 @@
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
       gap: 10px; flex-wrap: wrap;
     }
+    .home-menu-wrapper {
+      padding: 14px;
+      background: rgba(9, 21, 38, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .home-menu-section-label {
+      font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 10px;
+    }
+    .home-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+    }
+    .home-menu-tile {
+      background: rgba(15, 31, 56, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; text-align: center; color: #F8FAFC;
+      cursor: pointer; transition: 0.2s;
+    }
+    .home-menu-tile:hover {
+      border-color: var(--gold);
+      background: rgba(25, 49, 86, 0.96);
+      transform: translateY(-1px);
+    }
+    .home-menu-tile.locked-tile {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+    .tile-icon {
+      font-size: 24px; line-height: 1; position: relative;
+    }
+    .tile-lock-badge {
+      font-size: 12px;
+    }
+    .tile-label {
+      font-size: 11.5px; font-weight: 700; line-height: 1.25; color: #E2E8F0;
+    }
     .home-search-panel {
       padding: 14px; background: rgba(11, 25, 44, 0.88);
       border-bottom: 1px solid var(--border);
@@ -182,40 +241,56 @@
     .home-search-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
     }
-    .home-hero-visual {
-      min-height: 150px;
-      background:
-        linear-gradient(90deg, rgba(7,17,32,0.92) 0%, rgba(11,25,44,0.72) 55%, rgba(7,17,32,0.88) 100%),
-        url('bg-sipandu.png') center/cover no-repeat;
-      padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
-      border-bottom: 1px solid var(--border);
-    }
     .home-results-panel { padding: 14px; }
 
-    /* AI PANEL */
+    /* SIPANDAI AI PANEL (BAGIAN 4) */
     .ai-box {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
       backdrop-filter: blur(10px);
     }
-    .mode-switch-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    .sipandai-header {
+      display: flex; flex-direction: column; gap: 10px;
       padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
     }
-    .mode-toggle {
-      display: inline-flex; background: #091526; border: 1px solid var(--border); border-radius: 10px; padding: 3px;
+    .sipandai-title-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .mode-btn {
-      padding: 7px 13px; border: none; border-radius: 8px; font-size: 12px; font-weight: 800;
-      background: transparent; color: var(--text-muted); cursor: pointer;
+    .sipandai-brand {
+      display: flex; align-items: center; gap: 10px;
     }
-    .mode-btn.active-offline { background: var(--green); color: #052E16; }
-    .mode-btn.active-online { background: var(--cyan); color: #082F49; }
+    .sipandai-brand img {
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--gold); object-fit: cover;
+    }
+    .sipandai-mode-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .sipandai-switch-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 12px; border-radius: 99px;
+      background: #091526; border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .sipandai-switch-pill .switch-dot {
+      width: 14px; height: 14px; border-radius: 50%; background: #475569;
+    }
+    .sipandai-switch-pill.active-offline {
+      border-color: var(--green); color: #fff; background: rgba(34, 197, 94, 0.16);
+    }
+    .sipandai-switch-pill.active-offline .switch-dot {
+      background: var(--green);
+    }
+    .sipandai-switch-pill.active-online {
+      border-color: var(--cyan); color: #fff; background: rgba(56, 189, 248, 0.16);
+    }
+    .sipandai-switch-pill.active-online .switch-dot {
+      background: var(--cyan);
+    }
 
     .gemini-stage {
-      min-height: 290px; max-height: 450px; overflow-y: auto;
+      min-height: 310px; max-height: 460px; overflow-y: auto;
       display: flex; flex-direction: column; gap: 10px;
-      padding: 14px; background: rgba(7, 17, 32, 0.9);
-      border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px;
+      padding: 14px; background: rgba(7, 17, 32, 0.92);
+      border-radius: 14px; border: 1px solid var(--border); margin-bottom: 10px;
     }
     .gemini-empty-state {
       margin: auto; text-align: center; padding: 24px 12px;
@@ -225,35 +300,53 @@
       text-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
     }
     .gemini-turn-title {
-      font-size: 20px; font-weight: 800; color: #fff; letter-spacing: 0.2px;
+      font-size: 19px; font-weight: 800; color: #fff; letter-spacing: 0.2px;
     }
     .gemini-turn-sub {
       font-size: 12px; color: var(--text-muted); margin-top: 6px;
     }
 
-    .offline-stage {
-      background: rgba(7, 17, 32, 0.9); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    .msg { max-width: 92%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.55; }
+    .msg.user { align-self: flex-end; background: #1E3A8A; color: #fff; border-bottom-right-radius: 4px; }
+    .msg.ai { align-self: flex-start; background: #132746; border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .msg-sender-tag {
+      font-size: 10.5px; font-weight: 800; color: var(--gold); margin-bottom: 4px;
     }
-    .offline-result-box {
-      margin-top: 12px; padding: 12px; border-radius: 12px;
-      background: #0B192C; border: 1px solid rgba(34, 197, 94, 0.45);
-      font-size: 13px; line-height: 1.55;
-    }
-
-    .msg { max-width: 95%; padding: 10px 13px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
-    .msg.user { align-self: flex-end; background: #1D4ED8; color: #fff; border-bottom-right-radius: 3px; }
-    .msg.ai { align-self: flex-start; background: #132746; border: 1px solid var(--border); border-bottom-left-radius: 3px; }
     .ref-badge {
       display: inline-block; margin-top: 8px; padding: 4px 9px; border-radius: 7px;
       background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.45);
       color: var(--gold); font-size: 11px; font-weight: 700;
     }
-    .chat-input-row { display: flex; gap: 8px; }
-    .chat-input-row input { flex: 1; }
-    .btn-send {
-      padding: 0 18px; border: none; border-radius: 10px;
-      background: var(--gold); color: #091526; font-weight: 900; font-size: 13px; cursor: pointer;
+
+    .mic-status-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(239, 68, 68, 0.16); border: 1px solid var(--red);
+      color: #FECACA; padding: 8px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 8px;
+    }
+    .sipandai-composer {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(9, 21, 38, 0.95); border: 1px solid var(--border);
+      border-radius: 14px; padding: 6px 8px;
+    }
+    .sipandai-composer input {
+      flex: 1; border: none; background: transparent; padding: 8px 6px;
+    }
+    .sipandai-composer input:focus { outline: none; }
+    .btn-mic {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: #132746; color: #fff;
+      font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-mic.recording {
+      background: var(--red); border-color: #FCA5A5; animation: pulseMic 1s infinite;
+    }
+    @keyframes pulseMic { 50% { transform: scale(1.08); } }
+    .btn-send-circle {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: var(--gold); color: #091526; font-weight: 900; font-size: 15px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
     }
 
     /* SUB-MENU SYSTEM ENGINE & PART NUMBER */
@@ -337,7 +430,19 @@
     .btn-sm.danger { border-color: var(--red); color: #FCA5A5; }
     .btn-sm.liked { border-color: var(--orange); background: rgba(249, 115, 22, 0.2); color: #FDBA74; }
 
-    /* PROFIL */
+    /* RUANG BELAJAR QUIZ */
+    .quiz-q-card {
+      background: #0B192C; border: 1px solid var(--border); border-radius: 11px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .quiz-opt-label {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; margin-top: 6px;
+      background: #071120; border: 1px solid #1E3A63; cursor: pointer; font-size: 12.5px;
+    }
+    .quiz-opt-label:hover { border-color: var(--gold); }
+
+    /* PROFIL, MOTIVASI, PANTUN & STATS (BAGIAN 7) */
     .profile-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
       padding: 16px; margin-bottom: 14px; backdrop-filter: blur(10px);
@@ -345,6 +450,36 @@
     .profile-header {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .motivation-pantun-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    }
+    .motivation-box {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(9, 21, 38, 0.95));
+      border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 12px; padding: 12px;
+    }
+    .pantun-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(9, 21, 38, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 12px; padding: 12px;
+    }
+    .mp-label {
+      font-size: 11.5px; font-weight: 800; color: var(--gold); margin-bottom: 6px;
+    }
+    .pantun-box .mp-label { color: var(--cyan); }
+    .mp-text {
+      font-size: 12.5px; line-height: 1.55; color: #F1F5F9;
+    }
+    .stats-mini-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
+    }
+    .stat-mini-card {
+      background: #091526; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .stat-mini-val {
+      font-size: 18px; font-weight: 900; color: var(--gold);
+    }
+    .stat-mini-lbl {
+      font-size: 11px; color: var(--text-muted); margin-top: 2px;
     }
     .profile-section-title {
       font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 8px;
