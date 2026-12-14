@@ -46,6 +46,7 @@ const PART_LOOKUP_INDEX = [
             appDB = JSON.parse(JSON.stringify(DEFAULT_DB));
             if (typeof updateStatusText === 'function') updateStatusText();
             if (typeof renderHomeSearchResults === 'function') renderHomeSearchResults();
+      renderPartLookupResults();
             if (typeof onCategoryChange === 'function') onCategoryChange();
             if (typeof renderCoolantTable === 'function') renderCoolantTable();
             if (typeof renderDevList === 'function') renderDevList();
@@ -252,7 +253,7 @@ const PART_LOOKUP_INDEX = [
     function switchTab(tabId, btn) {
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      ['tabHome', 'tabDocs', 'tabAI', 'tabProfile', 'tabCoolant', 'tabDev'].forEach(id => {
+      ['tabHome', 'tabDocs', 'tabAI', 'tabProfile', 'tabCoolant', 'tabPart', 'tabDev'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(tabId).classList.remove('hidden');
@@ -366,13 +367,40 @@ const PART_LOOKUP_INDEX = [
         FULL_PART_CATALOG = PART_LOOKUP_INDEX;
       });
 
-    function searchPartCatalog(query) {
+    let selectedPartModel = 'ALL';
+
+    function detectPartModel(item) {
+      const text = `${item.book || ''} ${item.pdf_path || ''} ${item.location || ''} ${item.name || ''}`.toLowerCase();
+      if (text.includes('yat') || text.includes('3516b') || text.includes(' b ') || text.includes('(b)')) return 'YAT';
+      if (text.includes('yas') || text.includes('3516 ta') || text.includes(' ta') || text.includes('(ta)')) return 'YAS';
+      return 'OTHER';
+    }
+
+    function formatModelLabel(modelCode) {
+      if (modelCode === 'YAS') return 'YAS (TA)';
+      if (modelCode === 'YAT') return 'YAT (B)';
+      return 'Umum';
+    }
+
+    function selectPartModel(modelCode, btn) {
+      selectedPartModel = modelCode;
+      document.querySelectorAll('#partModelSubBar .subcat-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.partModel === modelCode);
+      });
+      renderPartLookupResults();
+    }
+
+    function searchPartCatalog(query, modelFilter = selectedPartModel) {
       const source = FULL_PART_CATALOG.length ? FULL_PART_CATALOG : PART_LOOKUP_INDEX;
+      const filteredByModel = source.filter(item => {
+        if (!modelFilter || modelFilter === 'ALL') return true;
+        return detectPartModel(item) === modelFilter;
+      });
       const qLow = String(query || '').toLowerCase().trim();
-      if (!qLow) return source.slice(0, 15);
+      if (!qLow) return filteredByModel.slice(0, 15);
       const tokens = qLow.split(/[^a-z0-9-]+/).filter(t => t.length >= 2);
 
-      return source
+      return filteredByModel
         .map(item => {
           const pairText = `${item.part_no} - ${item.name}`.toLowerCase();
           const pool = `${pairText} ${item.book} ${item.location}`.toLowerCase();
@@ -397,7 +425,7 @@ const PART_LOOKUP_INDEX = [
       return `
         <div class="part-hit-card">
           <div class="part-hit-title">${escapeHtml(hit.part_no)} — ${escapeHtml(hit.name)}</div>
-          <div class="part-hit-meta">📘 ${escapeHtml(hit.book)} (${escapeHtml(hit.pdf_path)}) • Halaman ${hit.page}</div>
+          <div class="part-hit-meta">⚙️ Model: <strong>${escapeHtml(formatModelLabel(detectPartModel(hit)))}</strong> • 📘 ${escapeHtml(hit.book)} (${escapeHtml(hit.pdf_path)}) • Halaman ${hit.page}</div>
           <div class="part-hit-desc"><strong>Letak Komponen:</strong> ${escapeHtml(hit.location)}</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <a href="${pageUrl}" target="_blank" class="btn-sm cyan">📑 Buka Halaman ${hit.page}</a>
@@ -431,7 +459,7 @@ const PART_LOOKUP_INDEX = [
       const q = document.getElementById('partLookupInput')?.value || '';
       const hits = searchPartCatalog(q);
       if (hits.length === 0) {
-        wrap.innerHTML = `<div class="part-hit-card"><div class="part-hit-desc">Part number atau nama komponen "<strong>${escapeHtml(q)}</strong>" belum terdaftar pada indeks cepat. Coba kata kunci seperti <em>gasket oil drain turbo</em>, <em>oil drain</em>, <em>turbo</em>, atau <em>240-6652</em>.</div></div>`;
+        wrap.innerHTML = `<div class="part-hit-card"><div class="part-hit-desc">Part number atau nama komponen "<strong>${escapeHtml(q)}</strong>" belum ditemukan untuk filter <strong>${escapeHtml(formatModelLabel(selectedPartModel))}</strong>. Coba kata kunci seperti <em>gasket oil drain turbo</em>, <em>oil drain</em>, <em>turbo</em>, atau <em>240-6652</em>.</div></div>`;
         return;
       }
       wrap.innerHTML = hits.slice(0, 6).map((h, i) => buildPartPreviewHtml(h, i)).join('');
