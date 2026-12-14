@@ -92,10 +92,10 @@
       <div class="nav-tabs">
         <button id="navHome" class="nav-tab active" onclick="switchTab('tabHome', this)">🏠 Beranda</button>
         <button id="navDocs" class="nav-tab" onclick="switchTab('tabDocs', this)">📚 Database Dokumen & WI</button>
+        <button id="navPart" class="nav-tab" onclick="switchTab('tabPart', this)">🔩 Part Number</button>
         <button id="navAI" class="nav-tab" onclick="switchTab('tabAI', this)">🤖 Asisten</button>
         <button id="navProfile" class="nav-tab" onclick="switchTab('tabProfile', this)">👤 Profil</button>
         <button id="navCoolant" class="nav-tab" onclick="switchTab('tabCoolant', this)">🧪 Coolant & SCA</button>
-        <button id="navPart" class="nav-tab" onclick="switchTab('tabPart', this)">🔩 Part & Komponen</button>
         <button id="devTabBtn" class="nav-tab hidden" onclick="switchTab('tabDev', this)">🛠️ Developer Studio</button>
       </div>
 
@@ -240,7 +240,8 @@
             <option value="System Engine">System Engine</option>
             <option value="Basic Generator">Basic Generator</option>
             <option value="Maintenance">Maintenance</option>
-                      </select>
+            <option value="Part Number">Part Number</option>
+          </select>
         </div>
 
         <!-- SUB-MENU KHUSUS SYSTEM ENGINE (5 MENU) -->
@@ -254,19 +255,6 @@
           <button type="button" class="subcat-btn" data-sys="Electrical System" onclick="selectSystemEngineSub('Electrical System', this)">Electrical System</button>
         </div>
 
-        <!-- PANEL KHUSUS PART NUMBER & GAMBAR LETAK KOMPONEN -->
-        <div id="partNumberPanel" class="part-lookup-panel hidden">
-          <div style="font-size:13.5px;font-weight:900;color:var(--gold);">🔎 Pencarian Part Number & Gambar Letak Komponen (YAS & YAT)</div>
-          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
-            Ketik part number atau nama komponen (contoh: <em>gasket oil drain turbo</em>, <em>oil drain</em>, <em>turbo</em>, atau kode part) untuk langsung menampilkan gambar halaman komponennya.
-          </div>
-          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-            <input type="text" id="partLookupInput" class="form-control" style="flex:1;min-width:220px;" placeholder="Contoh: gasket oil drain turbo" oninput="renderPartLookupResults()" />
-            <button type="button" class="btn-sm gold" onclick="renderPartLookupResults()">Cari Komponen</button>
-          </div>
-          <div id="partLookupResults"></div>
-        </div>
-
         <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:8px;">Daftar Judul</div>
         <div id="docTitleList" class="title-list-wrap"></div>
 
@@ -276,6 +264,21 @@
             <button type="button" class="btn-sm" onclick="clearSelectedTitle()">Tutup Daftar Isi</button>
           </div>
           <div class="doc-grid" id="docGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB PART NUMBER TERPISAH -->
+      <section id="tabPart" class="hidden">
+        <div class="part-lookup-panel">
+          <div style="font-size:13.5px;font-weight:900;color:var(--gold);">🔎 Pencarian Part Number & Gambar Letak Komponen (YAS & YAT)</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+            Ketik part number atau nama komponen (contoh: <em>gasket oil drain turbo</em>, <em>oil drain</em>, <em>turbo</em>, atau kode part) untuk langsung menampilkan gambar halaman komponennya.
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <input type="text" id="partLookupInput" class="form-control" style="flex:1;min-width:220px;" placeholder="Contoh: gasket oil drain turbo" oninput="renderPartLookupResults()" />
+            <button type="button" class="btn-sm gold" onclick="renderPartLookupResults()">Cari Komponen</button>
+          </div>
+          <div id="partLookupResults"></div>
         </div>
       </section>
 
@@ -328,29 +331,6 @@
             </thead>
             <tbody id="coolantTbody"></tbody>
           </table>
-        </div>
-      </section>
-
-      <!-- TAB DEDIKATIF: PART NUMBER & KOMPONEN (YAS [TA] & YAT [B]) -->
-      <section id="tabPart" class="hidden">
-        <div class="part-lookup-panel" style="margin-bottom:0;">
-          <div style="font-size:14.5px;font-weight:900;color:var(--gold);">🔩 Pencarian Part Number & Gambar Letak Komponen</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
-            Pisahkan model <strong>YAS (TA)</strong> dan <strong>YAT (B)</strong>, lalu ketik part number atau nama komponen untuk menampilkan halaman & gambar letak komponen.
-          </div>
-
-          <div class="subcat-bar" id="partModelSubBar" style="margin-top:10px;margin-bottom:10px;padding:8px;">
-            <button type="button" class="subcat-btn active" data-part-model="ALL" onclick="selectPartModel('ALL', this)">Semua Model (YAS & YAT)</button>
-            <button type="button" class="subcat-btn" data-part-model="YAS" onclick="selectPartModel('YAS', this)">YAS (TA)</button>
-            <button type="button" class="subcat-btn" data-part-model="YAT" onclick="selectPartModel('YAT', this)">YAT (B)</button>
-          </div>
-
-          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-            <input type="text" id="partLookupInput" class="form-control" style="flex:1;min-width:220px;" placeholder="Contoh: gasket oil drain turbo, oil drain, turbo, atau kode part..." oninput="renderPartLookupResults()" />
-            <button type="button" class="btn-sm gold" onclick="renderPartLookupResults()">Cari Komponen</button>
-          </div>
-
-          <div id="partLookupResults"></div>
         </div>
       </section>
 

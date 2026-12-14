@@ -46,7 +46,7 @@ const PART_LOOKUP_INDEX = [
             appDB = JSON.parse(JSON.stringify(DEFAULT_DB));
             if (typeof updateStatusText === 'function') updateStatusText();
             if (typeof renderHomeSearchResults === 'function') renderHomeSearchResults();
-      renderPartLookupResults();
+            renderPartLookupResults();
             if (typeof onCategoryChange === 'function') onCategoryChange();
             if (typeof renderCoolantTable === 'function') renderCoolantTable();
             if (typeof renderDevList === 'function') renderDevList();
@@ -248,17 +248,19 @@ const PART_LOOKUP_INDEX = [
       renderCoolantTable();
       renderDevList();
       renderProfileTab();
+      renderPartLookupResults();
     }
 
     function switchTab(tabId, btn) {
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      ['tabHome', 'tabDocs', 'tabAI', 'tabProfile', 'tabCoolant', 'tabPart', 'tabDev'].forEach(id => {
+      ['tabHome', 'tabDocs', 'tabPart', 'tabAI', 'tabProfile', 'tabCoolant', 'tabDev'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(tabId).classList.remove('hidden');
       refreshUserGreetings();
       if (tabId === 'tabProfile') renderProfileTab();
+      if (tabId === 'tabPart') renderPartLookupResults();
     }
 
     /* BERANDA */
@@ -298,7 +300,6 @@ const PART_LOOKUP_INDEX = [
     function onCategoryChange() {
       const cat = document.getElementById('docCatFilter')?.value || 'ALL';
       const sysBar = document.getElementById('systemEngineSubBar');
-      const partPanel = document.getElementById('partNumberPanel');
 
       if (sysBar) {
         if (cat === 'System Engine') sysBar.classList.remove('hidden');
@@ -308,15 +309,6 @@ const PART_LOOKUP_INDEX = [
           document.querySelectorAll('#systemEngineSubBar .subcat-btn').forEach(b => {
             b.classList.toggle('active', b.dataset.sys === 'ALL');
           });
-        }
-      }
-
-      if (partPanel) {
-        if (cat === 'Part Number') {
-          partPanel.classList.remove('hidden');
-          renderPartLookupResults();
-        } else {
-          partPanel.classList.add('hidden');
         }
       }
 
@@ -429,7 +421,7 @@ const PART_LOOKUP_INDEX = [
           <div class="part-hit-desc"><strong>Letak Komponen:</strong> ${escapeHtml(hit.location)}</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <a href="${pageUrl}" target="_blank" class="btn-sm cyan">📑 Buka Halaman ${hit.page}</a>
-            <button type="button" class="btn-sm gold" onclick="toggleInlinePartImg('partFrame_${idx}', '${pageUrl.replace(/'/g, "\\'")}')">🖼️ Tampilkan / Sembunyikan Gambar Letak</button>
+            <button type="button" class="btn-sm gold" onclick="toggleInlinePartImg('partFrame_${idx}', '${pageUrl.replace(/'/g, "\'")}')">🖼️ Tampilkan / Sembunyikan Gambar Letak</button>
           </div>
           <div id="partFrameWrap_${idx}" class="inline-part-preview">
             <div class="pdf-viewer-bar">
