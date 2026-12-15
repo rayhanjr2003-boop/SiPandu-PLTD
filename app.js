@@ -23,7 +23,7 @@ let DEFAULT_DB = {
     ai_model: "gemini-2.5-flash",
     ai_api_key: "",
     ai_endpoint: "",
-    sync_url: "",
+    sync_url: "https://script.google.com/macros/s/AKfycbyyY1qw4Wdtex2JjznBlrOKvAXG96JI_tWjJtkgxjbN5yP2iqVDwjSo4YMJiFXCv0aiOA/exec",
     sync_token: ""
   },
   credentials: {
@@ -327,19 +327,57 @@ function saveLocalAccessLogs(logs) {
   localStorage.setItem(SHARED_APP_LOG_STORE_KEY, JSON.stringify(todayOnly.slice(0, 600)));
 }
 
+function normalizeSheetLogRow(row, idx = 0) {
+  const today = getTodayWitaDate();
+  const tsRaw = row.timestamp || formatWitaDateTime(new Date());
+  const fullName = row.nama_lengkap || row.fullname || row.nama || 'User';
+  const role = row.role || row.peran || 'Operator (Ops Grup)';
+  const deviceId = row.device_id || row.deviceid || '-';
+  const ipAddress = row.ip_address || row.ipaddress || row.ip || 'Offline/Unknown';
+  const action = row.aksi || row.action || 'LOGIN_APLIKASI';
+  const detailFile = row.detail_file || row.detailfile || '-';
+  const rawDate = row.logdate || row.log_date || (typeof tsRaw === 'string' && /^\d{4}-\d{2}-\d{2}/.test(tsRaw) ? tsRaw.slice(0, 10) : today);
+  const parsedEpoch = Date.parse(tsRaw);
+  const epochMs = Number.isFinite(parsedEpoch) ? parsedEpoch : (Date.now() - idx * 1000);
+
+  return {
+    id: row.id || `SHEET-${rawDate}-${idx}-${fullName}-${deviceId}`,
+    epochMs,
+    logDate: rawDate,
+    timestamp: String(tsRaw),
+    fullName: String(fullName),
+    role: String(role),
+    deviceId: String(deviceId),
+    ipAddress: String(ipAddress),
+    accessSource: String(detailFile).toLowerCase().includes('apk') ? 'APK' : 'Link Web',
+    action: String(action),
+    detailFile: String(detailFile),
+    statusSync: 'Synced'
+  };
+}
+
 function mergeIncomingLogs(incomingList) {
   if (!Array.isArray(incomingList) || !incomingList.length) return;
   const today = getTodayWitaDate();
   const current = getLocalAccessLogs();
-  const byId = new Map();
-  current.forEach(item => byId.set(item.id, item));
-  incomingList.forEach(item => {
-    if (!item || !item.id) return;
-    if (!item.logDate || item.logDate === today) {
-      byId.set(item.id, { ...item, statusSync: 'Synced' });
+  const byKey = new Map();
+
+  current.forEach(item => {
+    const k = `${item.timestamp || ''}__${item.fullName || ''}__${item.deviceId || ''}__${item.action || ''}`;
+    byKey.set(k, item);
+  });
+
+  incomingList.forEach((rawItem, idx) => {
+    const norm = (rawItem && rawItem.fullName && rawItem.logDate)
+      ? { ...rawItem, statusSync: 'Synced' }
+      : normalizeSheetLogRow(rawItem, idx);
+    if (!norm.logDate || norm.logDate === today) {
+      const k = `${norm.timestamp || ''}__${norm.fullName || ''}__${norm.deviceId || ''}__${norm.action || ''}`;
+      byKey.set(k, norm);
     }
   });
-  const merged = Array.from(byId.values()).sort((a, b) => (b.epochMs || 0) - (a.epochMs || 0));
+
+  const merged = Array.from(byKey.values()).sort((a, b) => (b.epochMs || 0) - (a.epochMs || 0));
   saveLocalAccessLogs(merged);
 }
 
@@ -412,27 +450,34 @@ async function pushLogsToAppBackend(showAlert = false) {
   if (!cfg.syncUrl || !navigator.onLine) {
     if (showAlert) {
       alert(navigator.onLine
-        ? 'Log tercatat di penyimpanan aplikasi lokal. Isi URL Backend / Cloud Sync di SiPandai -> Koneksi agar log lintas perangkat otomatis terkumpul.'
+        ? 'URL sinkronisasi belum tersedia.'
         : 'Perangkat sedang offline. Antrean akan otomatis dikirim saat online.');
     }
     return;
   }
 
   try {
-    const res = await fetch(cfg.syncUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(cfg.syncToken ? { 'Authorization': `Bearer ${cfg.syncToken}` } : {})
-      },
-      body: JSON.stringify({
-        type: 'BATCH_LOGS',
-        token: cfg.syncToken || '',
-        logDate: getTodayWitaDate(),
-        logs: pending
-      })
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    for (const item of pending) {
+      await fetch(cfg.syncUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          type: 'ADD_LOG',
+          id: item.id,
+          logDate: item.logDate || getTodayWitaDate(),
+          timestamp: item.timestamp,
+          nama_lengkap: item.fullName,
+          role: item.role,
+          device_id: item.deviceId,
+          ip_address: item.ipAddress,
+          aksi: item.action,
+          detail_file: item.detailFile,
+          jalur: item.accessSource
+        })
+      });
+    }
+
     const sentIds = new Set(pending.map(p => p.id));
     const updatedAll = getLocalAccessLogs().map(item =>
       sentIds.has(item.id) ? { ...item, statusSync: 'Synced' } : item
@@ -440,9 +485,9 @@ async function pushLogsToAppBackend(showAlert = false) {
     saveLocalAccessLogs(updatedAll);
     savePendingLogs([]);
     if (isDeveloper()) renderDevAccessLogGroups();
-    if (showAlert) alert(`${pending.length} log aktivitas berhasil dikirim ke server aplikasi.`);
+    if (showAlert) alert(`${pending.length} log aktivitas berhasil dikirim ke Google Sheets.`);
   } catch (err) {
-    if (showAlert) alert(`Gagal mengirim log ke server aplikasi: ${err.message}`);
+    if (showAlert) alert(`Gagal mengirim log ke Google Sheets: ${err.message}`);
   }
 }
 
@@ -459,12 +504,7 @@ async function refreshAllUsersLogsFromApp(silent = false) {
     try {
       const sep = cfg.syncUrl.includes('?') ? '&' : '?';
       const today = getTodayWitaDate();
-      const res = await fetch(`${cfg.syncUrl}${sep}action=getAll&date=${encodeURIComponent(today)}`, {
-        headers: {
-          'x-user-role': 'Developer',
-          ...(cfg.syncToken ? { 'Authorization': `Bearer ${cfg.syncToken}` } : {})
-        }
-      });
+      const res = await fetch(`${cfg.syncUrl}${sep}action=getAll&date=${encodeURIComponent(today)}`);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.logs)) {
@@ -1332,6 +1372,8 @@ function stopVoiceInput() {
   }
 }
 
+const SIPANDU_SYNC_URL = "https://script.google.com/macros/s/AKfycbyyY1qw4Wdtex2JjznBlrOKvAXG96JI_tWjJtkgxjbN5yP2iqVDwjSo4YMJiFXCv0aiOA/exec";
+
 function getOnlineConfig() {
   const meta = appDB.app_meta || {};
   let saved = {};
@@ -1343,7 +1385,7 @@ function getOnlineConfig() {
     model: (saved.model || meta.ai_model || 'gemini-2.5-flash').trim(),
     apiKey: (saved.apiKey || meta.ai_api_key || '').trim(),
     endpoint: (saved.endpoint || meta.ai_endpoint || '').trim(),
-    syncUrl: (saved.syncUrl || meta.sync_url || '').trim(),
+    syncUrl: (saved.syncUrl || meta.sync_url || SIPANDU_SYNC_URL || '').trim(),
     syncToken: (saved.syncToken || meta.sync_token || '').trim()
   };
 }
