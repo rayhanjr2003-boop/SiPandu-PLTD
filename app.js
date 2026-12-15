@@ -198,8 +198,43 @@ function isTrainerOrDev() {
 }
 
 /* =========================================================================
-   BAGIAN 1: KEAMANAN APK, DEVICE ID + IP, ANTREAN OFFLINE & RIWAYAT LOG
+   BAGIAN 1: KEAMANAN WEB/APK, LOG LOGIN REAL-TIME, RESET HARIAN & PDF (DEVELOPER)
    ========================================================================= */
+const DAILY_LOG_DATE_KEY = 'sipandu_log_active_date_v2';
+const DAILY_LOG_ARCHIVE_KEY = 'sipandu_daily_log_archives_v2';
+const SHARED_APP_LOG_STORE_KEY = 'sipandu_shared_app_logs_v2';
+
+function getTodayWitaDate() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Makassar',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
+  } catch (e) {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+function formatWitaDateTime(dateObj = new Date()) {
+  try {
+    return dateObj.toLocaleString('id-ID', { timeZone: 'Asia/Makassar' });
+  } catch (e) {
+    return dateObj.toLocaleString('id-ID');
+  }
+}
+
+function detectAccessSource() {
+  const isStandalone =
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true ||
+    document.URL.startsWith('file:') ||
+    !!window.Capacitor ||
+    !!window.cordova;
+  return isStandalone ? 'APK' : 'Link Web';
+}
+
 function getDeviceId() {
   let id = localStorage.getItem(DEVICE_ID_KEY);
   if (!id) {
@@ -233,16 +268,79 @@ async function refreshPublicIpAddress() {
   return getKnownIpAddress();
 }
 
-function getLocalAccessLogs() {
+function getDailyArchives() {
   try {
-    return JSON.parse(localStorage.getItem(ACCESS_LOGS_KEY) || '[]');
+    return JSON.parse(localStorage.getItem(DAILY_LOG_ARCHIVE_KEY) || '{}');
   } catch (e) {
-    return [];
+    return {};
   }
 }
 
+function saveDailyArchives(archives) {
+  const keys = Object.keys(archives).sort().slice(-30);
+  const trimmed = {};
+  keys.forEach(k => { trimmed[k] = archives[k]; });
+  localStorage.setItem(DAILY_LOG_ARCHIVE_KEY, JSON.stringify(trimmed));
+}
+
+function checkAndRolloverDailyLogs() {
+  const today = getTodayWitaDate();
+  const savedDate = localStorage.getItem(DAILY_LOG_DATE_KEY);
+  let currentLogs = [];
+  try {
+    currentLogs = JSON.parse(localStorage.getItem(ACCESS_LOGS_KEY) || '[]');
+  } catch (e) {
+    currentLogs = [];
+  }
+
+  if (!savedDate) {
+    localStorage.setItem(DAILY_LOG_DATE_KEY, today);
+    return currentLogs;
+  }
+
+  if (savedDate !== today) {
+    if (currentLogs.length > 0) {
+      const archives = getDailyArchives();
+      const existingPrev = Array.isArray(archives[savedDate]) ? archives[savedDate] : [];
+      const mergedMap = new Map();
+      [...existingPrev, ...currentLogs].forEach(item => mergedMap.set(item.id, item));
+      archives[savedDate] = Array.from(mergedMap.values());
+      saveDailyArchives(archives);
+    }
+    localStorage.setItem(ACCESS_LOGS_KEY, JSON.stringify([]));
+    localStorage.setItem(SHARED_APP_LOG_STORE_KEY, JSON.stringify([]));
+    localStorage.setItem(DAILY_LOG_DATE_KEY, today);
+    return [];
+  }
+
+  return currentLogs;
+}
+
+function getLocalAccessLogs() {
+  return checkAndRolloverDailyLogs();
+}
+
 function saveLocalAccessLogs(logs) {
-  localStorage.setItem(ACCESS_LOGS_KEY, JSON.stringify(logs.slice(0, 500)));
+  const today = getTodayWitaDate();
+  const todayOnly = (logs || []).filter(item => !item.logDate || item.logDate === today);
+  localStorage.setItem(ACCESS_LOGS_KEY, JSON.stringify(todayOnly.slice(0, 600)));
+  localStorage.setItem(SHARED_APP_LOG_STORE_KEY, JSON.stringify(todayOnly.slice(0, 600)));
+}
+
+function mergeIncomingLogs(incomingList) {
+  if (!Array.isArray(incomingList) || !incomingList.length) return;
+  const today = getTodayWitaDate();
+  const current = getLocalAccessLogs();
+  const byId = new Map();
+  current.forEach(item => byId.set(item.id, item));
+  incomingList.forEach(item => {
+    if (!item || !item.id) return;
+    if (!item.logDate || item.logDate === today) {
+      byId.set(item.id, { ...item, statusSync: 'Synced' });
+    }
+  });
+  const merged = Array.from(byId.values()).sort((a, b) => (b.epochMs || 0) - (a.epochMs || 0));
+  saveLocalAccessLogs(merged);
 }
 
 function getPendingLogs() {
@@ -267,16 +365,23 @@ function updatePendingBadge() {
 
 async function recordActivityLog(actionType, detailFile = '-') {
   if (!currentUser) return;
-  const nowIso = new Date().toLocaleString('id-ID');
+  checkAndRolloverDailyLogs();
+  const today = getTodayWitaDate();
+  const nowStr = formatWitaDateTime(new Date());
   const ip = navigator.onLine ? await refreshPublicIpAddress() : getKnownIpAddress();
+  const sourceChannel = detectAccessSource();
+
   const entry = {
     id: 'LOG-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-    timestamp: nowIso,
+    epochMs: Date.now(),
+    logDate: today,
+    timestamp: nowStr,
     fullName: getActiveUserName(),
     role: currentUser.role,
     deviceId: getDeviceId(),
     ipAddress: ip,
-    action: actionType, // 'BUKA_APLIKASI' atau 'BUKA_FILE'
+    accessSource: sourceChannel,
+    action: actionType,
     detailFile: detailFile || '-',
     statusSync: navigator.onLine ? 'Synced' : 'Pending'
   };
@@ -290,25 +395,25 @@ async function recordActivityLog(actionType, detailFile = '-') {
   savePendingLogs(pending);
 
   if (navigator.onLine) {
-    syncPendingLogsToSheets(false);
+    await pushLogsToAppBackend(false);
   }
   if (isDeveloper()) {
     renderDevAccessLogGroups();
   }
 }
 
-async function syncPendingLogsToSheets(showAlert = false) {
+async function pushLogsToAppBackend(showAlert = false) {
   const pending = getPendingLogs();
   const cfg = getOnlineConfig();
   if (!pending.length) {
-    if (showAlert) alert('Tidak ada antrean log offline yang tertunda.');
+    if (showAlert) alert('Semua riwayat login & akses sudah tersinkron di aplikasi.');
     return;
   }
   if (!cfg.syncUrl || !navigator.onLine) {
     if (showAlert) {
       alert(navigator.onLine
-        ? 'URL Google Apps Script belum diatur di menu SiPandai -> Koneksi.'
-        : 'Perangkat masih offline. Antrean akan otomatis dikirim saat jaringan kembali.');
+        ? 'Log tercatat di penyimpanan aplikasi lokal. Isi URL Backend / Cloud Sync di SiPandai -> Koneksi agar log lintas perangkat otomatis terkumpul.'
+        : 'Perangkat sedang offline. Antrean akan otomatis dikirim saat online.');
     }
     return;
   }
@@ -316,10 +421,14 @@ async function syncPendingLogsToSheets(showAlert = false) {
   try {
     const res = await fetch(cfg.syncUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(cfg.syncToken ? { 'Authorization': `Bearer ${cfg.syncToken}` } : {})
+      },
       body: JSON.stringify({
         type: 'BATCH_LOGS',
         token: cfg.syncToken || '',
+        logDate: getTodayWitaDate(),
         logs: pending
       })
     });
@@ -331,59 +440,201 @@ async function syncPendingLogsToSheets(showAlert = false) {
     saveLocalAccessLogs(updatedAll);
     savePendingLogs([]);
     if (isDeveloper()) renderDevAccessLogGroups();
-    if (showAlert) alert(`${pending.length} log aktivitas berhasil dikirim ke Google Sheets.`);
+    if (showAlert) alert(`${pending.length} log aktivitas berhasil dikirim ke server aplikasi.`);
   } catch (err) {
-    if (showAlert) alert(`Gagal mengirim log ke Google Sheets: ${err.message}`);
+    if (showAlert) alert(`Gagal mengirim log ke server aplikasi: ${err.message}`);
   }
 }
 
-async function fetchLogsFromCloud() {
-  const cfg = getOnlineConfig();
-  if (!cfg.syncUrl) {
-    alert('Isi URL Google Apps Script terlebih dahulu di tab SiPandai -> Koneksi.');
+async function refreshAllUsersLogsFromApp(silent = false) {
+  if (!isDeveloper()) {
+    if (!silent) alert('Akses ditolak: Hanya Developer yang dapat melihat riwayat log.');
     return;
   }
-  try {
-    const sep = cfg.syncUrl.includes('?') ? '&' : '?';
-    const res = await fetch(`${cfg.syncUrl}${sep}action=getAll`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (Array.isArray(data.logs)) {
-      saveLocalAccessLogs(data.logs);
+  checkAndRolloverDailyLogs();
+  await pushLogsToAppBackend(false);
+
+  const cfg = getOnlineConfig();
+  if (cfg.syncUrl && navigator.onLine) {
+    try {
+      const sep = cfg.syncUrl.includes('?') ? '&' : '?';
+      const today = getTodayWitaDate();
+      const res = await fetch(`${cfg.syncUrl}${sep}action=getAll&date=${encodeURIComponent(today)}`, {
+        headers: {
+          'x-user-role': 'Developer',
+          ...(cfg.syncToken ? { 'Authorization': `Bearer ${cfg.syncToken}` } : {})
+        }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.logs)) {
+          mergeIncomingLogs(data.logs);
+        }
+        if (Array.isArray(data.materi) && data.materi.length) {
+          localStorage.setItem(TRAINING_MATERI_KEY, JSON.stringify(data.materi));
+        }
+        if (Array.isArray(data.soal) && data.soal.length) {
+          localStorage.setItem(TRAINING_SOAL_KEY, JSON.stringify(data.soal));
+        }
+        if (Array.isArray(data.scores) && data.scores.length) {
+          localStorage.setItem(OPERATOR_SCORES_KEY, JSON.stringify(data.scores));
+        }
+        if (Array.isArray(data.feedback) && data.feedback.length) {
+          localStorage.setItem(FEEDBACK_LIST_KEY, JSON.stringify(data.feedback));
+        }
+      }
+    } catch (err) {
+      if (!silent) alert(`Gagal memuat log lintas perangkat: ${err.message}`);
     }
-    if (Array.isArray(data.materi) && data.materi.length) {
-      localStorage.setItem(TRAINING_MATERI_KEY, JSON.stringify(data.materi));
-    }
-    if (Array.isArray(data.soal) && data.soal.length) {
-      localStorage.setItem(TRAINING_SOAL_KEY, JSON.stringify(data.soal));
-    }
-    if (Array.isArray(data.scores) && data.scores.length) {
-      localStorage.setItem(OPERATOR_SCORES_KEY, JSON.stringify(data.scores));
-    }
-    if (Array.isArray(data.feedback) && data.feedback.length) {
-      localStorage.setItem(FEEDBACK_LIST_KEY, JSON.stringify(data.feedback));
-    }
-    renderDevAccessLogGroups();
-    renderMengajarList();
-    renderBelajarList();
-    renderProfileTab();
-    alert('Data Log, Materi, Soal, Skor & Kritik Saran berhasil dimuat dari Google Sheets.');
-  } catch (err) {
-    alert(`Gagal memuat data dari Google Sheets: ${err.message}`);
   }
+
+  renderDevAccessLogGroups();
+  renderMengajarList();
+  renderBelajarList();
+  renderProfileTab();
+  if (!silent) {
+    alert(`Riwayat log hari ini (${getTodayWitaDate()}) berhasil diperbarui di aplikasi.`);
+  }
+}
+
+function populateArchiveDateDropdown() {
+  const sel = document.getElementById('archiveDateSelect');
+  if (!sel) return;
+  const archives = getDailyArchives();
+  const dates = Object.keys(archives).sort().reverse();
+  if (!dates.length) {
+    sel.innerHTML = `<option value="">-- Belum ada arsip hari sebelumnya --</option>`;
+    return;
+  }
+  sel.innerHTML = dates.map(d =>
+    `<option value="${escapeHtml(d)}">${escapeHtml(d)} (${archives[d].length} aktivitas)</option>`
+  ).join('');
+}
+
+function generatePdfFromLogs(logsList, targetDate) {
+  if (!isDeveloper()) {
+    alert('Akses ditolak: Hanya Developer yang dapat mengunduh PDF riwayat log.');
+    return false;
+  }
+  if (!logsList || !logsList.length) {
+    alert(`Belum ada data riwayat log pada tanggal ${targetDate}.`);
+    return false;
+  }
+
+  const jspdfNs = window.jspdf;
+  if (!jspdfNs || !jspdfNs.jsPDF) {
+    alert('Library PDF sedang dimuat atau perangkat offline. Pastikan koneksi internet aktif saat pertama kali memuat halaman.');
+    return false;
+  }
+
+  const { jsPDF } = jspdfNs;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  doc.setFontSize(14);
+  doc.setTextColor(15, 23, 42);
+  doc.text('SIPANDU PLTD — LAPORAN RIWAYAT LOG AKSES HARIAN', 14, 16);
+
+  doc.setFontSize(9.5);
+  doc.setTextColor(71, 85, 105);
+  doc.text('PT Sumberdaya Sewatama • PLTD Tarakan', 14, 22);
+  doc.text(`Tanggal Log: ${targetDate} (WITA) | Total Aktivitas: ${logsList.length} | Developer: ${getActiveUserName()}`, 14, 27);
+
+  const actionLabelMap = {
+    LOGIN_APLIKASI: 'Login Aplikasi',
+    BUKA_APLIKASI: 'Buka Aplikasi',
+    BUKA_FILE: 'Buka File'
+  };
+
+  const rows = logsList.map((item, idx) => [
+    idx + 1,
+    item.fullName || 'User',
+    item.role || '-',
+    item.accessSource || 'Link Web',
+    actionLabelMap[item.action] || item.action || 'Login',
+    item.detailFile && item.detailFile !== '-' ? item.detailFile : 'SIPANDU PLTD',
+    `${item.deviceId || '-'} / ${item.ipAddress || '-'}`,
+    item.timestamp || '-'
+  ]);
+
+  if (typeof doc.autoTable === 'function') {
+    doc.autoTable({
+      startY: 32,
+      head: [['No', 'Nama Lengkap', 'Peran', 'Jalur', 'Aktivitas', 'Keterangan / File', 'Device / IP', 'Waktu (WITA)']],
+      body: rows,
+      styles: { fontSize: 7.5, cellPadding: 2 },
+      headStyles: { fillColor: [11, 25, 44], textColor: [245, 158, 11] },
+      alternateRowStyles: { fillColor: [241, 245, 249] }
+    });
+  } else {
+    let y = 35;
+    rows.forEach(r => {
+      doc.text(`${r[0]}. ${r[1]} (${r[2]}) [${r[3]}] - ${r[4]} - ${r[7]}`, 14, y);
+      y += 6;
+    });
+  }
+
+  doc.save(`Log_Akses_SIPANDU_${targetDate}.pdf`);
+  return true;
+}
+
+function downloadDailyLogPDF(resetAfterDownload = false) {
+  if (!isDeveloper()) {
+    alert('Akses ditolak: Hanya Developer yang dapat mengunduh PDF riwayat log.');
+    return;
+  }
+  const today = getTodayWitaDate();
+  const logs = getLocalAccessLogs();
+  const ok = generatePdfFromLogs(logs, today);
+  if (!ok) return;
+
+  if (resetAfterDownload) {
+    if (!confirm(`File PDF tanggal ${today} sudah diunduh.
+
+Lanjutkan mereset riwayat log hari ini ke 0? (Salinan tetap tersimpan di Arsip Harian)`)) {
+      return;
+    }
+    const archives = getDailyArchives();
+    archives[today] = logs;
+    saveDailyArchives(archives);
+    saveLocalAccessLogs([]);
+    renderDevAccessLogGroups();
+    alert(`Riwayat log tanggal ${today} berhasil di-reset ke 0.`);
+  }
+}
+
+function downloadArchivedDatePDF() {
+  if (!isDeveloper()) return;
+  const targetDate = document.getElementById('archiveDateSelect')?.value;
+  if (!targetDate) {
+    alert('Pilih tanggal arsip terlebih dahulu.');
+    return;
+  }
+  const archives = getDailyArchives();
+  generatePdfFromLogs(archives[targetDate] || [], targetDate);
 }
 
 function renderDevAccessLogGroups() {
   const wrap = document.getElementById('devAccessLogGroups');
   if (!wrap) return;
-  updatePendingBadge();
-  const logs = getLocalAccessLogs();
-  if (!logs.length) {
-    wrap.innerHTML = `<div class="profile-item"><span class="doc-sum">Belum ada catatan aktivitas buka aplikasi atau buka file.</span></div>`;
+  if (!isDeveloper()) {
+    wrap.innerHTML = '';
     return;
   }
 
-  // Kelompokkan berdasarkan Nama Lengkap + Device ID / IP
+  const today = getTodayWitaDate();
+  const dateBadge = document.getElementById('activeLogDateBadge');
+  if (dateBadge) {
+    dateBadge.textContent = `Tanggal Log Aktif: ${today} (WITA) • Reset Otomatis Pukul 00.00 WITA`;
+  }
+  populateArchiveDateDropdown();
+  updatePendingBadge();
+
+  const logs = getLocalAccessLogs();
+  if (!logs.length) {
+    wrap.innerHTML = `<div class="profile-item"><span class="doc-sum">Belum ada riwayat login atau akses pada tanggal ${escapeHtml(today)}.</span></div>`;
+    return;
+  }
+
   const groups = new Map();
   logs.forEach(item => {
     const key = `${(item.fullName || 'User').toLowerCase()}__${item.deviceId || 'DEV'}__${item.ipAddress || 'IP'}`;
@@ -393,6 +644,7 @@ function renderDevAccessLogGroups() {
         role: item.role || '-',
         deviceId: item.deviceId || '-',
         ipAddress: item.ipAddress || 'Offline/Unknown',
+        accessSource: item.accessSource || 'Link Web',
         lastActive: item.timestamp,
         items: []
       });
@@ -401,11 +653,14 @@ function renderDevAccessLogGroups() {
   });
 
   wrap.innerHTML = Array.from(groups.values()).map(g => {
-    const openAppCount = g.items.filter(x => x.action === 'BUKA_APLIKASI').length;
+    const loginCount = g.items.filter(x => x.action === 'LOGIN_APLIKASI' || x.action === 'BUKA_APLIKASI').length;
     const openFileCount = g.items.filter(x => x.action === 'BUKA_FILE').length;
-    const recentDetails = g.items.slice(0, 6).map(x => {
+    const recentDetails = g.items.slice(0, 8).map(x => {
       const badgeColor = x.statusSync === 'Synced' ? 'var(--green)' : 'var(--orange)';
-      const actLabel = x.action === 'BUKA_FILE' ? `📄 Buka File: ${escapeHtml(x.detailFile)}` : '📱 Buka Aplikasi';
+      const srcTag = x.accessSource === 'APK' ? '📲 APK' : '🌐 Link Web';
+      let actLabel = `🔑 Login Aplikasi (${srcTag})`;
+      if (x.action === 'BUKA_APLIKASI') actLabel = `📱 Buka Aplikasi (${srcTag})`;
+      if (x.action === 'BUKA_FILE') actLabel = `📄 Buka File: ${escapeHtml(x.detailFile)}`;
       return `<div style="font-size:11.5px;color:#CBD5E1;padding:4px 0;border-top:1px dashed #1E3A63;display:flex;justify-content:space-between;gap:8px;">
         <span>${actLabel}</span>
         <span style="color:${badgeColor};white-space:nowrap;">${escapeHtml(x.timestamp)} (${escapeHtml(x.statusSync)})</span>
@@ -417,9 +672,9 @@ function renderDevAccessLogGroups() {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <div style="font-size:13.5px;font-weight:900;color:#fff;">👤 ${escapeHtml(g.fullName)} <span style="font-size:11px;color:var(--gold);">(${escapeHtml(g.role)})</span></div>
-            <div style="font-size:11px;color:var(--cyan);">Device: ${escapeHtml(g.deviceId)} • IP: ${escapeHtml(g.ipAddress)} • Terakhir: ${escapeHtml(g.lastActive)}</div>
+            <div style="font-size:11px;color:var(--cyan);">Jalur: ${escapeHtml(g.accessSource)} • Device: ${escapeHtml(g.deviceId)} • IP: ${escapeHtml(g.ipAddress)} • Terakhir: ${escapeHtml(g.lastActive)}</div>
           </div>
-          <span class="badge-role">Buka Apk: ${openAppCount}x • File: ${openFileCount}x</span>
+          <span class="badge-role">Masuk/Login: ${loginCount}x • File: ${openFileCount}x</span>
         </div>
         <div style="margin-top:6px;">${recentDetails}</div>
       </div>
@@ -498,7 +753,8 @@ function handleLogin(e) {
   if (document.getElementById('rememberMe').checked) {
     localStorage.setItem(SESSION_KEY, JSON.stringify(matched));
   }
-  enterApp();
+  recordActivityLog('LOGIN_APLIKASI', `Login via ${detectAccessSource()}`);
+  enterApp(true);
 }
 
 function logout() {
@@ -509,7 +765,7 @@ function logout() {
   onLoginRoleChange();
 }
 
-function enterApp() {
+function enterApp(fromFreshLogin = false) {
   document.getElementById('loginScreen').classList.add('hidden');
   document.getElementById('mainApp').classList.remove('hidden');
   document.getElementById('roleBadge').textContent = currentUser.role.toUpperCase();
@@ -551,10 +807,15 @@ function enterApp() {
   renderBelajarList();
   renderMengajarList();
   populateLocalDocDropdown();
-  if (isDeveloper()) renderDevAccessLogGroups();
+  if (isDeveloper()) {
+    renderDevAccessLogGroups();
+    refreshAllUsersLogsFromApp(true);
+  }
 
-  // Catat aksi buka aplikasi
-  recordActivityLog('BUKA_APLIKASI', 'SIPANDU PLTD');
+  // Catat aksi buka aplikasi jika sesi tersimpan (bukan double dengan LOGIN_APLIKASI)
+  if (!fromFreshLogin) {
+    recordActivityLog('BUKA_APLIKASI', `Buka Sesi via ${detectAccessSource()}`);
+  }
 }
 
 function handleRuangMengajarNav(btn) {
@@ -647,6 +908,7 @@ function switchTab(tabId, btn) {
   }
   if (tabId === 'tabDev' && isDeveloper()) {
     renderDevAccessLogGroups();
+    refreshAllUsersLogsFromApp(true);
     renderDevList();
   }
 }
@@ -1775,7 +2037,7 @@ async function submitFeedbackToDeveloper() {
 }
 
 function syncAllPendingQueues(showAlert = false) {
-  syncPendingLogsToSheets(showAlert);
+  pushLogsToAppBackend(showAlert);
 }
 
 /* =========================================================================
