@@ -669,9 +669,20 @@ function renderDevAccessLogGroups() {
   populateArchiveDateDropdown();
   updatePendingBadge();
 
-  const logs = getLocalAccessLogs();
+  const kwFilter = (document.getElementById('devLogSearchInput')?.value || '').toLowerCase().trim();
+  const roleFilter = document.getElementById('devLogRoleFilter')?.value || 'ALL';
+  const sourceFilter = document.getElementById('devLogSourceFilter')?.value || 'ALL';
+
+  const logs = getLocalAccessLogs().filter(item => {
+    const matchRole = roleFilter === 'ALL' || (item.role || '').toLowerCase().includes(roleFilter.toLowerCase());
+    const matchSrc = sourceFilter === 'ALL' || (item.accessSource || 'Link Web') === sourceFilter;
+    const hay = `${item.fullName || ''} ${item.role || ''} ${item.deviceId || ''} ${item.ipAddress || ''} ${item.detailFile || ''}`.toLowerCase();
+    const matchKw = !kwFilter || hay.includes(kwFilter);
+    return matchRole && matchSrc && matchKw;
+  });
+
   if (!logs.length) {
-    wrap.innerHTML = `<div class="profile-item"><span class="doc-sum">Belum ada riwayat login atau akses pada tanggal ${escapeHtml(today)}.</span></div>`;
+    wrap.innerHTML = `<div class="profile-item"><span class="doc-sum">Belum ada riwayat login atau akses yang cocok pada tanggal ${escapeHtml(today)}.</span></div>`;
     return;
   }
 
@@ -693,13 +704,19 @@ function renderDevAccessLogGroups() {
   });
 
   wrap.innerHTML = Array.from(groups.values()).map(g => {
-    const loginCount = g.items.filter(x => x.action === 'LOGIN_APLIKASI' || x.action === 'BUKA_APLIKASI').length;
+    const loginCount = g.items.filter(x => x.action === 'LOGIN_APLIKASI').length;
+    const openSessionCount = g.items.filter(x => x.action === 'BUKA_APLIKASI').length;
     const openFileCount = g.items.filter(x => x.action === 'BUKA_FILE').length;
-    const recentDetails = g.items.slice(0, 8).map(x => {
+    const hasPending = g.items.some(x => x.statusSync !== 'Synced');
+    const syncBadge = hasPending
+      ? `<span style="color:var(--orange);font-weight:700;">⏳ Sebagian Pending</span>`
+      : `<span style="color:var(--green);font-weight:700;">✅ Synced</span>`;
+
+    const recentDetails = g.items.slice(0, 10).map(x => {
       const badgeColor = x.statusSync === 'Synced' ? 'var(--green)' : 'var(--orange)';
       const srcTag = x.accessSource === 'APK' ? '📲 APK' : '🌐 Link Web';
-      let actLabel = `🔑 Login Aplikasi (${srcTag})`;
-      if (x.action === 'BUKA_APLIKASI') actLabel = `📱 Buka Aplikasi (${srcTag})`;
+      let actLabel = `🔑 Login Akun (${srcTag})`;
+      if (x.action === 'BUKA_APLIKASI') actLabel = `📱 Buka Sesi (${srcTag})`;
       if (x.action === 'BUKA_FILE') actLabel = `📄 Buka File: ${escapeHtml(x.detailFile)}`;
       return `<div style="font-size:11.5px;color:#CBD5E1;padding:4px 0;border-top:1px dashed #1E3A63;display:flex;justify-content:space-between;gap:8px;">
         <span>${actLabel}</span>
@@ -712,9 +729,9 @@ function renderDevAccessLogGroups() {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <div style="font-size:13.5px;font-weight:900;color:#fff;">👤 ${escapeHtml(g.fullName)} <span style="font-size:11px;color:var(--gold);">(${escapeHtml(g.role)})</span></div>
-            <div style="font-size:11px;color:var(--cyan);">Jalur: ${escapeHtml(g.accessSource)} • Device: ${escapeHtml(g.deviceId)} • IP: ${escapeHtml(g.ipAddress)} • Terakhir: ${escapeHtml(g.lastActive)}</div>
+            <div style="font-size:11px;color:var(--cyan);">Jalur: ${escapeHtml(g.accessSource)} • Device: ${escapeHtml(g.deviceId)} • IP: ${escapeHtml(g.ipAddress)} • ${syncBadge}</div>
           </div>
-          <span class="badge-role">Masuk/Login: ${loginCount}x • File: ${openFileCount}x</span>
+          <span class="badge-role">Login: ${loginCount}x • Buka Sesi: ${openSessionCount}x • File: ${openFileCount}x</span>
         </div>
         <div style="margin-top:6px;">${recentDetails}</div>
       </div>
@@ -1075,21 +1092,31 @@ function searchPartCatalog(query, modelFilter = selectedPartModel) {
 }
 
 function buildPartPreviewHtml(hit, idx) {
-  const pageUrl = `${encodeURI(hit.pdf_path)}#page=${hit.page}`;
+  const pageUrl = `${encodeURI(hit.pdf_path)}#page=${hit.page}&view=FitH`;
+  const rawPdfUrl = encodeURI(hit.pdf_path);
   return `
     <div class="part-hit-card">
-      <div class="part-hit-title">${escapeHtml(hit.part_no)} — ${escapeHtml(hit.name)}</div>
-      <div class="part-hit-meta">⚙️ Model: <strong>${escapeHtml(formatModelLabel(detectPartModel(hit)))}</strong> • 📘 ${escapeHtml(hit.book)} (${escapeHtml(hit.pdf_path)}) • Halaman ${hit.page}</div>
-      <div class="part-hit-desc"><strong>Letak Komponen:</strong> ${escapeHtml(hit.location)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+        <div class="part-hit-title">${escapeHtml(hit.part_no)} — ${escapeHtml(hit.name)}</div>
+        <span class="badge-role">Hal. ${escapeHtml(hit.page)} • ${escapeHtml(formatModelLabel(detectPartModel(hit)))}</span>
+      </div>
+      <div class="part-hit-meta">📘 ${escapeHtml(hit.book)} (<code>${escapeHtml(hit.pdf_path)}</code>)</div>
+      <div class="part-hit-desc" style="background:#091526;border-left:3px solid var(--gold);padding:8px 10px;border-radius:8px;margin-top:6px;">
+        <strong style="color:var(--gold);">📍 Letak Komponen:</strong> ${escapeHtml(hit.location)}
+      </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <a href="${pageUrl}" target="_blank" onclick="recordActivityLog('BUKA_FILE', '${escapeHtml(hit.pdf_path)} (Hal. ${hit.page})')" class="btn-sm cyan">📑 Buka Halaman ${hit.page}</a>
-        <button type="button" class="btn-sm gold" onclick="toggleInlinePartImg('partFrame_${idx}', '${pageUrl.replace(/'/g, "\\'")}', '${escapeHtml(hit.pdf_path)} (Hal. ${hit.page})')">🖼️ Tampilkan / Sembunyikan Gambar Letak</button>
+        <a href="${pageUrl}" target="_blank" rel="noopener" onclick="recordActivityLog('BUKA_FILE', '${escapeHtml(hit.pdf_path)} (Hal. ${hit.page})')" class="btn-sm cyan">📑 Buka PDF Halaman ${escapeHtml(hit.page)} (Layar Penuh)</a>
+        <button type="button" class="btn-sm gold" onclick="toggleInlinePartImg('partFrame_${idx}', '${pageUrl.replace(/'/g, "\\'")}', '${escapeHtml(hit.pdf_path)} (Hal. ${hit.page})')">🖼️ Pratinjau Inline</button>
       </div>
       <div id="partFrameWrap_${idx}" class="inline-part-preview">
         <div class="pdf-viewer-bar">
-          <span>Gambar Halaman Komponen — ${escapeHtml(hit.book)} (Hal. ${hit.page})</span>
+          <span>Pratinjau Komponen — ${escapeHtml(hit.book)} (Hal. ${hit.page})</span>
+          <a href="${rawPdfUrl}" target="_blank" rel="noopener" style="color:var(--gold);font-size:11px;font-weight:800;text-decoration:none;">Buka Penuh ↗</a>
         </div>
-        <iframe id="partFrame_${idx}" src="${pageUrl}" title="Letak Komponen ${escapeHtml(hit.part_no)}"></iframe>
+        <iframe id="partFrame_${idx}" src="${pageUrl}" title="Letak Komponen ${escapeHtml(hit.part_no)}" loading="lazy"></iframe>
+        <div style="font-size:11px;color:var(--text-muted);padding:6px 10px;background:#081220;border-top:1px solid #1E3A63;">
+          💡 Jika layar HP menampilkan tombol <em>"Buka"</em> bawaan browser, ketuk <strong>Buka PDF Halaman ${escapeHtml(hit.page)} (Layar Penuh)</strong> di atas untuk memperbesar gambar skema.
+        </div>
       </div>
     </div>
   `;
@@ -1769,6 +1796,16 @@ function deleteTrainingMateri(materiId) {
   saveTrainingSoalList(getTrainingSoalList().filter(s => s.materiId !== materiId));
   renderMengajarList();
   renderBelajarList();
+  syncTrainingToCloud(false);
+}
+
+function deleteTrainingSoal(soalId) {
+  if (!isTrainerOrDev()) return;
+  if (!confirm('Hapus butir soal ini?')) return;
+  saveTrainingSoalList(getTrainingSoalList().filter(s => s.id !== soalId));
+  renderMengajarList();
+  renderBelajarList();
+  syncTrainingToCloud(false);
 }
 
 function renderMengajarList() {
@@ -1778,9 +1815,14 @@ function renderMengajarList() {
   const wrap = document.getElementById('mengajarMateriList');
 
   if (sel) {
+    const prevVal = sel.value;
     sel.innerHTML = materiList.length
-      ? materiList.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.title)}</option>`).join('')
+      ? materiList.map(m => {
+          const cnt = soalList.filter(s => s.materiId === m.id).length;
+          return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.title)} (${cnt} Soal)</option>`;
+        }).join('')
       : `<option value="">-- Buat materi terlebih dahulu di atas --</option>`;
+    if (prevVal && materiList.some(m => m.id === prevVal)) sel.value = prevVal;
   }
 
   if (!wrap) return;
@@ -1790,17 +1832,31 @@ function renderMengajarList() {
   }
 
   wrap.innerHTML = materiList.map(m => {
-    const qCount = soalList.filter(s => s.materiId === m.id).length;
+    const mQuestions = soalList.filter(s => s.materiId === m.id);
+    const qListHtml = mQuestions.length
+      ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed #1E3A63;display:flex;flex-direction:column;gap:5px;">
+          ${mQuestions.map((q, idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#081220;padding:6px 8px;border-radius:8px;font-size:11.5px;">
+              <span style="color:#E2E8F0;"><strong>${idx + 1}.</strong> ${escapeHtml(q.question)} <span style="color:var(--green);">(Kunci: ${escapeHtml(q.answer)})</span></span>
+              <button type="button" class="btn-sm danger" style="padding:3px 7px;font-size:10.5px;white-space:nowrap;" onclick="deleteTrainingSoal('${q.id}')">Hapus Soal</button>
+            </div>
+          `).join('')}
+        </div>`
+      : `<div style="margin-top:6px;font-size:11px;color:var(--text-muted);">Belum ada butir soal untuk materi ini.</div>`;
+
     return `
-      <div class="profile-item">
-        <div>
-          <div style="font-size:13.5px;font-weight:800;color:#fff;">${escapeHtml(m.title)}</div>
-          <div style="font-size:11px;color:var(--cyan);">${escapeHtml(m.category)} • ${qCount} Soal Latihan • Oleh: ${escapeHtml(m.createdBy)} (${escapeHtml(m.createdAt)})</div>
+      <div class="profile-item" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:#fff;">${escapeHtml(m.title)}</div>
+            <div style="font-size:11px;color:var(--cyan);">${escapeHtml(m.category)} • ${mQuestions.length} Soal Latihan • Oleh: ${escapeHtml(m.createdBy)} (${escapeHtml(m.createdAt)})</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-sm gold" onclick="openBelajarMateri('${m.id}', true)">Pratinjau</button>
+            <button type="button" class="btn-sm danger" onclick="deleteTrainingMateri('${m.id}')">Hapus Materi</button>
+          </div>
         </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="btn-sm gold" onclick="openBelajarMateri('${m.id}', true)">Pratinjau</button>
-          <button type="button" class="btn-sm danger" onclick="deleteTrainingMateri('${m.id}')">Hapus</button>
-        </div>
+        ${qListHtml}
       </div>
     `;
   }).join('');
@@ -1986,7 +2042,8 @@ async function syncTrainingToCloud(showAlert = true) {
   try {
     await fetch(cfg.syncUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         type: 'SYNC_TRAINING',
         materi: getTrainingMateriList(),
@@ -2005,7 +2062,8 @@ async function syncScoreToCloud(scoreEntry) {
   try {
     await fetch(cfg.syncUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ type: 'ADD_SCORE', score: scoreEntry })
     });
   } catch (e) {}
@@ -2068,7 +2126,8 @@ async function submitFeedbackToDeveloper() {
     try {
       await fetch(cfg.syncUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ type: 'ADD_FEEDBACK', feedback: fbItem })
       });
     } catch (e) {}
@@ -2470,11 +2529,28 @@ function closeModal() {
 function renderCoolantTable() {
   const tbody = document.getElementById('coolantTbody');
   if (!tbody) return;
+  const kw = (document.getElementById('coolantSearchInput')?.value || '').toLowerCase().trim();
+  const typeFilter = document.getElementById('coolantTypeFilter')?.value || 'ALL';
+
+  const rows = (appDB.coolant_table || []).filter(r => {
+    const matchType = typeFilter === 'ALL' || (r.type || '').toLowerCase() === typeFilter.toLowerCase();
+    const hay = `${r.prefix || ''} ${r.type || ''} ${r.kva || ''} ${r.maker || ''} ${r.spec || ''}`.toLowerCase();
+    const matchKw = !kw || hay.includes(kw);
+    return matchType && matchKw;
+  });
+
   tbody.innerHTML = '';
-  appDB.coolant_table.forEach(r => {
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="12" style="color:var(--text-muted);text-align:center;padding:12px;">Data unit tidak ditemukan untuk filter tersebut.</td></tr>`;
+    return;
+  }
+
+  rows.forEach(r => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>${r.no}</td><td><strong>${escapeHtml(r.prefix)}</strong></td><td>${escapeHtml(r.type)}</td><td>${r.kva}</td>
+      <td style="position:sticky;left:0;z-index:2;background:#0F213A;">${r.no}</td>
+      <td style="position:sticky;left:36px;z-index:2;background:#0F213A;box-shadow:2px 0 6px rgba(0,0,0,0.45);white-space:nowrap;"><strong>${escapeHtml(r.prefix)}</strong></td>
+      <td>${escapeHtml(r.type)}</td><td>${r.kva}</td>
       <td>${r.engine}</td><td>${r.radiator}</td><td style="color:var(--gold);font-weight:800;">${r.total}</td>
       <td style="color:var(--green);font-weight:800;">${r.sca}</td><td>${r.ac_rad}</td><td>${r.ac_sca}</td>
       <td>${escapeHtml(r.maker)}</td><td>${escapeHtml(r.spec)}</td>

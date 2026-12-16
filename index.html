@@ -588,12 +588,22 @@
             Syarat air baku: pH 5.5–9.0 | TDS maks 340 ppm | Debit isi maks 19 L/menit | Suhu buka cap &le; 50 °C.<br/>
             <strong>Referensi File:</strong> 0924_SS_WI_ABO_PM3_Penggantian Coolant Radiator (1).pdf (SS/WI004/ABO/012)
           </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <input type="text" id="coolantSearchInput" class="form-control" style="flex:1;min-width:200px;" placeholder="Cari tipe mesin / prefiks / maker (misal: YAS, YAT, ORCA, Mits)..." oninput="renderCoolantTable()" />
+            <select id="coolantTypeFilter" class="form-control" style="max-width:170px;" onchange="renderCoolantTable()">
+              <option value="ALL">Semua Tipe Unit</option>
+              <option value="Container">Container</option>
+              <option value="Open">Open</option>
+            </select>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap" style="overflow-x:auto;position:relative;">
+          <table class="coolant-sticky-table">
             <thead>
               <tr>
-                <th>No</th><th>Prefiks</th><th>Type</th><th>kVA</th><th>Engine (L)</th><th>Radiator (L)</th><th>Total (L)</th><th>SCA (L)</th><th>AC Rad (L)</th><th>AC SCA (L)</th><th>Maker</th><th>Spec</th>
+                <th style="position:sticky;left:0;z-index:3;background:#0B192C;">No</th>
+                <th style="position:sticky;left:36px;z-index:3;background:#0B192C;box-shadow:2px 0 6px rgba(0,0,0,0.45);">Prefiks</th>
+                <th>Type</th><th>kVA</th><th>Engine (L)</th><th>Radiator (L)</th><th>Total (L)</th><th>SCA (L)</th><th>AC Rad (L)</th><th>AC SCA (L)</th><th>Maker</th><th>Spec</th>
               </tr>
             </thead>
             <tbody id="coolantTbody"></tbody>
@@ -628,6 +638,21 @@
                 </select>
                 <button type="button" class="btn-sm gold" onclick="downloadArchivedDatePDF()">⬇️ Unduh PDF Arsip</button>
               </div>
+            </div>
+
+            <div style="margin-bottom:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+              <input type="text" id="devLogSearchInput" class="form-control" style="padding:7px 10px;font-size:12px;" placeholder="🔍 Cari nama user / device / file..." oninput="renderDevAccessLogGroups()" />
+              <select id="devLogRoleFilter" class="form-control" style="padding:7px 10px;font-size:12px;" onchange="renderDevAccessLogGroups()">
+                <option value="ALL">Semua Peran</option>
+                <option value="Operator">Operator</option>
+                <option value="Trainer">Trainer / Site Leader</option>
+                <option value="Developer">Developer</option>
+              </select>
+              <select id="devLogSourceFilter" class="form-control" style="padding:7px 10px;font-size:12px;" onchange="renderDevAccessLogGroups()">
+                <option value="ALL">Semua Jalur (Web &amp; APK)</option>
+                <option value="APK">📲 APK</option>
+                <option value="Link Web">🌐 Link Web</option>
+              </select>
             </div>
 
             <div id="devAccessLogGroups" class="profile-list"></div>
